@@ -78,13 +78,93 @@ src/client/unittest
     └── services
 ```
 
-key files:
-* serviceRegistry.ts
-* types.ts
-* common/constants.ts
-* 
-* \*/main.ts
-* 
+files: external API
+```
+src/client/unittest
+├── serviceRegistry.ts
+└── types.ts
+```
+
+files: top-level code
+```
+src/client/unittest
+├── common
+│   ├── argumentsHelper.ts
+│   ├── constants.ts
+│   ├── debugLauncher.ts
+│   ├── managers
+│   │   ├── baseTestManager.ts
+│   │   └── testConfigurationManager.ts
+│   ├── runner.ts
+│   ├── services
+│   │   ├── configSettingService.ts
+│   │   ├── storageService.ts
+│   │   ├── testManagerService.ts
+│   │   ├── testResultsService.ts
+│   │   ├── unitTestDiagnosticService.ts
+│   │   └── workspaceTestManagerService.ts
+│   ├── testUtils.ts
+│   ├── testVisitors
+│   │   ├── flatteningVisitor.ts
+│   │   ├── folderGenerationVisitor.ts
+│   │   └── resultResetVisitor.ts
+│   ├── types.ts
+│   └── xUnitParser.ts
+└── main.ts
+```
+
+files: configuration:
+```
+src/client/unittest
+├── configurationFactory.ts
+├── configuration.ts
+├── nosetest
+│   └── testConfigurationManager.ts
+├── pytest
+│   └── testConfigurationManager.ts
+└── unittest
+    └── testConfigurationManager.ts
+```
+
+files: testing frameworks:
+```
+src/client/unittest
+├── nosetest
+│   ├── main.ts
+│   ├── runner.ts
+│   └── services
+│       ├── argsService.ts
+│       ├── discoveryService.ts
+│       └── parserService.ts
+├── pytest
+│   ├── main.ts
+│   ├── runner.ts
+│   └── services
+│       ├── argsService.ts
+│       ├── discoveryService.ts
+│       ├── parserService.ts
+│       └── testMessageService.ts
+└── unittest
+    ├── helper.ts
+    ├── main.ts
+    ├── runner.ts
+    ├── services
+    │   ├── argsService.ts
+    │   ├── discoveryService.ts
+    │   └── parserService.ts
+    └── socketServer.ts
+```
+
+files: UI features
+```
+src/client/unittest
+├── codeLenses
+│   ├── main.ts
+│   └── testFiles.ts
+└── display
+    ├── main.ts
+    └── picker.ts
+```
 
 ### components
 
