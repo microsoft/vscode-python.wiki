@@ -7,7 +7,7 @@
 
 #### About the Codebase
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
-* [VSCode Extension API](https://github.com/Microsoft/vscode-python/wiki/Extension-API)
+* [VSCode Extension API](https://github.com/Microsoft/vscode-python/wiki/VSCode-Extension-API)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection)
 
