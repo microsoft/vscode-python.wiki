@@ -7,7 +7,10 @@
 
 #### About the Codebase
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
+* [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection)
 
 ##### Components
+* ...
 * ["Unit" Tests](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
+* ...
