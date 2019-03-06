@@ -69,7 +69,7 @@ The available channels are:
 * [CondaInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/condaInstaller.ts)
 * [PoetryInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/poetryInstaller.ts)
 
-#### Adding a new installation channel
+#### How to add a new installation channel
 
 * Add a new installer class similar to [PipEnvInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/pipEnvInstaller.ts)
 * [Register it in the IoC container](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/serviceRegistry.ts)
