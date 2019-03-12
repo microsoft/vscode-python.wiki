@@ -5,6 +5,24 @@ The VCS Commands infrastructure is used within the Python Extension to implement
 ## Guidelines
 
 * Use `pub-sub` pattern for loose coupling.
+* When adding a new command or invoking a new VS Code command, ensure the corresponding entry exists in the following type:
+```typescript
+// Add items in here only for commands that do not have any arguments
+interface ICommandNameWithoutArgumentTypeMapping {
+    [Commands.Set_Interpreter]: [];
+    [Commands.Run_Linter]: [];
+}
+
+// Add items in here for commands that have arguments, and add the type definitions for the arguments as well.
+export interface ICommandNameArgumentTypeMapping extends ICommandNameWithoutArgumentTypeMapping {
+    ['setContext']: [string, boolean];
+    ['revealLine']: [{ lineNumber: number; at: 'top' | 'center' | 'bottom' }];
+    [Commands.Sort_Imports]: [undefined, Uri];
+    [Commands.Exec_In_Terminal]: [undefined, Uri];
+    [Commands.Tests_ViewOutput]: [undefined, CommandSource];
+    [Commands.Tests_Stop]: [undefined, Uri];
+}
+```
 * When adding handlers for custom commands, try to leave an empty first argument of `undefined`.
 	* **Why:**
 	* Assume a command is hooked to a UI element such as Tree Node (File Explorer, Test Explorer, etc)
