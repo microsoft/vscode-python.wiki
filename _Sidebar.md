@@ -13,5 +13,6 @@
 * Components:
   * ...
   * ["Unit" Tests](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
-  * ...
+* Common Components:
+  * [Commands](https://github.com/Microsoft/vscode-python/wiki/Commands)
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
