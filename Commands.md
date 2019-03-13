@@ -128,4 +128,6 @@ commandManager.executeCommand('HelloWorld', false, 'Bye');	// Compiler will thro
 * Intellisense for the command handlers
 * Intellisense for the command arguments
 
-See below, for samples on intellisense for command handlers and when passing arguments:
+**See below, for samples on intellisense for command handlers and when passing arguments:**
+<img width="989" alt="Screen Shot 2019-03-12 at 4 52 56 PM" src="https://user-images.githubusercontent.com/1948812/54244032-fc261880-44e7-11e9-8e07-4955c0c661da.png">
+<img width="991" alt="Screen Shot 2019-03-12 at 4 53 05 PM" src="https://user-images.githubusercontent.com/1948812/54244033-fc261880-44e7-11e9-9ca1-1d6d6489d32c.png">
