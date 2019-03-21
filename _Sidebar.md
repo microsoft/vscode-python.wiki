@@ -4,6 +4,8 @@
 #### Contributing
 * [Contribution](https://github.com/Microsoft/vscode-python/blob/master/CONTRIBUTING.md)  
 * [Coding Standards](https://github.com/Microsoft/vscode-python/blob/master/CODING_STANDARDS.md)
+* [Profiling](https://github.com/Microsoft/vscode-python/wiki/profiling)
+
 
 #### About the Codebase
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
