@@ -1,5 +1,5 @@
 # Goal 
-	* If we have major changes, then review overall archicccccccccccccccccctecture
+	* If we have major changes, then review overall architecture of the extension.
 	* 
 
 ## Data Models
