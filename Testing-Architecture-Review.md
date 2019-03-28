@@ -1,5 +1,5 @@
 # Goal 
-	* If we have major changes, then review overall archictecture
+	* If we have major changes, then review overall archicccccccccccccccccctecture
 	* 
 
 ## Data Models
