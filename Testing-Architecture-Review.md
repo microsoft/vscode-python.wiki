@@ -19,6 +19,14 @@ result: {
 },
 ```
 
+Adapter = Event<test, result>
+Model = Event<test, result>
+
+ViewModel handle event
+	- Model
+
+Tree
+
 ## Adapter for discovery, running & debugging
 * Use of python code instead of scraping stdout.
 	* Python code to build, parse CLI args.
