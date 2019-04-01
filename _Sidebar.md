@@ -5,11 +5,12 @@
 * [Contribution](https://github.com/Microsoft/vscode-python/blob/master/CONTRIBUTING.md)  
 * [Coding Standards](https://github.com/Microsoft/vscode-python/blob/master/CODING_STANDARDS.md)
 * [Profiling](https://github.com/Microsoft/vscode-python/wiki/profiling)
-
+* [Guidelines](https://github.com/Microsoft/vscode-python/wiki/Coding-Guidelines)
 
 #### About the Codebase
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
 * [VSCode Extension API](https://github.com/Microsoft/vscode-python/wiki/VSCode-Extension-API)
+* [Activation/Startup](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection)
 * Components:
