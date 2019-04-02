@@ -2,8 +2,15 @@
 
 The VCS Commands infrastructure is used within the Python Extension to implement the `publish-subsribe` messaging pattern. (the primary benefit is decoupled architecture).
 
+## Registration
+
+* [CommandRegistry]() in (src/client/common/commandRegistry.ts)
+A convenient location for registering of commands with their respective handlers.
+Note: This class implements the [IExtensionActivationService]() interface. See [Activation](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation#activation) for further information.
+
 ## Guidelines
 
+* Register commands with their handlers in the above [CommandRegistry]() class.
 * Use `pub-sub` pattern for loose coupling.
 * When adding a new command or invoking a new VS Code command, ensure the corresponding entry exists in the following type:
 ```typescript
