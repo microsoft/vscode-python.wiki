@@ -26,7 +26,7 @@ Now you have debug bits installed.
 #### Running the profiler
 
 Follow the directions here:
-https://github.com/Microsoft/vscode/wiki/Performance-Issues
+https://github.com/Microsoft/vscode/wiki/Performance-Issues#profile-the-running-extensions
 
 You should generate a profile and save it. You can then load it into any Chrome javscript profiler and look at the results. 
 
