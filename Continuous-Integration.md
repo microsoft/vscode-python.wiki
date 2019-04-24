@@ -1,0 +1,40 @@
+# [Azure Pipelines](https://azure.microsoft.com/en-us/services/devops/pipelines)
+
+All of the tests run on Azure Pipelines and the results are publicly visible [here](https://dev.azure.com/ms/vscode-python/_build/results).
+We have three build pipelines, namely:
+### 1. PR Validation
+* The goals of this pipeline are:
+	* Perform high level validation of a PR.
+	* Ensure this pipeline completes quickly.
+* If this pipeline fails for a PR, the PR is blocked until the issues are resolved.
+* Tests are limited to:
+	* Python 3.7 and Python 2.7
+	* Mac and Linux
+* Smoke tests, Unit tests, Functional tests and Single Workspace Integration tests.	
+### 2. CI
+* The goals of this pipeline are:
+	* Validate the overall health of the master/release branches.
+	* Run more tests than those that run in the [PR Validation](PR Validation) pipeline.
+	* Store the build output (extension) as an [artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/artifacts-overview?view=azure-devops) named `VSIX`.
+* As and when commits are pushed to the master/release branches, this pipeline kicks in.
+* Tests are limited to:
+	* Python 3.7, 3.6
+	* All OS (Mac, Linux and Windows)
+	* All tests
+### 3. Nightly Build
+* The goals of this pipeline are:
+	* Validate the overall health of the master/release branches.
+	* Run more tests than those that run in the [CI](CI) pipeline.
+* As and when commits are pushed to the master/release branches, this pipeline kicks in.
+* Tests are limited to:
+	* Python 3.7, 3.6, 3.5 and 2.7
+	* All OS (Mac, Linux and Windows)
+	* All tests
+
+## Flaky Tests
+* What is a flaky test?
+	* A test that passes at least once or fails randomly.
+* What do we do with flaky tests?
+	* When a flaky test is identified and is known to fail on the [PR Validation] or [CI] pipeline, we:
+	* Disable the test
+	* Create an issue with a label of `P0` on GitHub with details of the disabled test
