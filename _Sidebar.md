@@ -20,3 +20,7 @@
   * [Commands](https://github.com/Microsoft/vscode-python/wiki/Commands)
   * [Telemetry](https://github.com/Microsoft/vscode-python/wiki/Telemetry)
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
+
+#### CI/CD
+* [Continuous Integration](https://github.com/Microsoft/vscode-python/wiki/Continuous-Integration)
+* [Continuous Deployment]()
