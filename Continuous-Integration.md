@@ -38,3 +38,13 @@ We have three build pipelines, namely:
 	* When a flaky test is identified and is known to fail on the [PR Validation] or [CI] pipeline, we:
 	* Disable the test
 	* Create an issue with a label of `P0` on GitHub with details of the disabled test
+
+### Logs
+* On CI:
+	* All logging output is sent to a text file named `vsc.log`
+		* This is controlled by the environment variable `VSC_PYTHON_LOG_FILE`
+		* This env variable needs to point to the path of the log file.
+	* All `console` logging output is sent to the above log file
+		* This is controlled by the environment variable `VSC_PYTHON_FORCE_LOGGING`
+	* The above log file is included as an `artificat`.
+	* The name of this `artifact` is the same as the name of the CI `Job`
