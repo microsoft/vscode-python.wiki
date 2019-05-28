@@ -39,3 +39,8 @@ I.e. `vsix` was uploaded into `Blob store`.
 
 **Note: Notice the `Upload` & `Publish` stages in each release.**
 <img width="1250" alt="Screen Shot 2019-05-28 at 15 11 52" src="https://user-images.githubusercontent.com/1948812/58515891-1ec8e480-815b-11e9-95b3-0a87c570b7a4.png">
+
+
+# Notes:
+* At the time of writing this WIKI & building the Pipelines, we do not have support for Yaml Release definitions.
+* Amendment - Release definitions can be defined in `yaml` however `checks` cannot (i.e. we cannot add an approval/manual stage for uploading extensions to marketplace). 
