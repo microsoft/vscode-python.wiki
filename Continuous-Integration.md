@@ -52,9 +52,12 @@ We have three build pipelines, namely:
 ### Artifacts
 * Every test job in the CI will output some logs, and they are uploaded as `artificats.
 * The name of each `artifact` corresponds to the name of the `job` that generated the logs.
-* Every CI has a `build` job that builds the `.vsix` extension file. This is used in 
+* Every CI has a `build` job that builds the `.vsix` extension file (the artifcate is named `VSIX`). This is used in 
 	* Smoke tests
 	* Uploaded as a development build of the extension (when running CI on master branch)
 	* Uploaded as a release build of the extension (when running CI on release branch)
-<img width="816" alt="Screen Shot 2019-05-28 at 15 27 20" src="https://user-images.githubusercontent.com/1948812/58516573-34d7a480-815d-11e9-82c5-71ac72cb6ce3.png">
+
+**Note: Notice the artifact, containing the logs for the tests.**
 <img width="823" alt="Screen Shot 2019-05-28 at 15 27 32" src="https://user-images.githubusercontent.com/1948812/58516574-34d7a480-815d-11e9-92c8-207de2169b3f.png">
+**Note: Notice the `VSIX` artifact, containing the `.vsix` for the extension.**
+<img width="816" alt="Screen Shot 2019-05-28 at 15 27 20" src="https://user-images.githubusercontent.com/1948812/58516573-34d7a480-815d-11e9-82c5-71ac72cb6ce3.png">
