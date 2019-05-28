@@ -23,4 +23,4 @@
 
 #### CI/CD
 * [Continuous Integration](https://github.com/Microsoft/vscode-python/wiki/Continuous-Integration)
-* [Continuous Deployment]()
+* [Continuous Deployment](https://github.com/microsoft/vscode-python/wiki/Continuous-Deployment)
