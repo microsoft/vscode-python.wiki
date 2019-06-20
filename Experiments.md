@@ -1,4 +1,4 @@
-Implemention of A/B testing to perform staged rollouts of new functionality. Please check [wiki](https://en.wikipedia.org/wiki/A/B_testing) for more details. Few key specs are include but are not limited to,
+Implemention of A/B testing to perform staged rollouts of new functionality (see [implementation](https://github.com/microsoft/vscode-python/blob/master/src/client/common/experiments.ts)). Please check [wiki](https://en.wikipedia.org/wiki/A/B_testing) for more details on A/B experiments. Few key specs include but are not limited to,
 
 - [ ] Experiment groups are logged in the beginning just when extension loads
 - [ ] If user is in experiment, ensure that experiments are used in the first session itself
