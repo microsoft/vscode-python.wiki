@@ -8,7 +8,7 @@ Implemention of A/B testing to perform staged rollouts of new functionality. Ple
 If InExperiment (“LS – enabled”) and jedi is using default configuration, then
  Extension activates with language server
 - [ ] Logic for checking if you are in an experiment: In Experiment(foo) =`HASH`>=min and < max.
-To verify this, you must know the value of `HASH` for your machine. See below for how to get that.
+To verify this, you must know the value of `HASH` (depends on machineId and experiment salt). See below for how to get that.
 - [ ] Currently we have two experiments set up,
 - * LS - enabled, LS - control
 - * AlwaysDisplayTestExplorer - enabled, AlwaysDisplayTestExplorer - control
