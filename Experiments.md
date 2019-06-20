@@ -21,7 +21,7 @@ To verify this, you must know the value of `HASH` (depends on machineId and expe
         "name": "LS - control",
         "salt": "LS",
         "min": 0,
-        "max": 10
+        "max": 15
     },
     {
         "name": "LS - enabled",
@@ -39,7 +39,7 @@ To verify this, you must know the value of `HASH` (depends on machineId and expe
         "name": "AlwaysDisplayTestExplorer - control",
         "salt": "LS",
         "min": 40,
-        "max": 50
+        "max": 60
     }
 ]
 ```
