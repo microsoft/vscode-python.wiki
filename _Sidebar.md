@@ -11,6 +11,7 @@
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
 * [VSCode Extension API](https://github.com/Microsoft/vscode-python/wiki/VSCode-Extension-API)
 * [Activation/Startup](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation)
+* [Experiments](https://github.com/microsoft/vscode-python/wiki/Experiments)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection)
 * Components:
