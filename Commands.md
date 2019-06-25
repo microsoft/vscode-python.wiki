@@ -1,6 +1,6 @@
 # [Overview](https://code.visualstudio.com/api/extension-guides/command)
 
-The VCS Commands infrastructure is used within the Python Extension to implement the `publish-subsribe` messaging pattern. (the primary benefit is decoupled architecture).
+The VCS Commands infrastructure is used within the Python Extension to implement the `publish-subscribe` messaging pattern. (the primary benefit is decoupled architecture).
 
 ## Registration
 
