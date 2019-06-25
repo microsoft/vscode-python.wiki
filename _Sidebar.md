@@ -13,7 +13,7 @@
 * [Activation/Startup](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation)
 * [Experiments](https://github.com/microsoft/vscode-python/wiki/Experiments)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
-* [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection)
+* [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection-With-Inversify)
 * Components:
   * ...
   * ["Unit" Tests](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
