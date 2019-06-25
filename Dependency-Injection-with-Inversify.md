@@ -28,13 +28,13 @@ A general rule of thumb is that we only add classes to the container with an int
 
 1. For each class we define, it should implement an interface which specifies the public API for that class. 
 * Using the `InteractiveWindow` class, defined in [interactiveWindow.ts](https://github.com/microsoft/vscode-python/blob/master/src/client/datascience/interactive-window/interactiveWindow.ts) as our example:
-```
+```typescript
 class InteractiveWindow implements IInteractiveWindow {
 ```
 * The interface` IInteractiveWindow` is defined in [types.ts](https://github.com/microsoft/vscode-python/blob/master/src/client/datascience/types.ts), which is where we put all our interface definitions. 
 * We declare a symbol that is used as the service identifier for the interface:
 
-```
+```typescript
 export const IInteractiveWindow = Symbol('IInteractiveWindow');
 ```
 
@@ -42,7 +42,7 @@ export const IInteractiveWindow = Symbol('IInteractiveWindow');
 * NB: The VS Code Python extension codebase has multiple serviceRegistry.ts files. We have a custom-defined `ServiceManager` class which calls the Inversify `container.bind()` method under the hood.
 * We bind the `InteractiveWindow` class constructor to its service identifier, `IInteractiveWindow`, in the [serviceRegistry.ts](https://github.com/microsoft/vscode-python/blob/master/src/client/datascience/serviceRegistry.ts) file:
 
-```
+```typescript
 serviceManager.add<IInteractiveWindow>(IInteractiveWindow, InteractiveWindow);
 ```
 * NB: An interface can only be bound to one implementing class at any point in an application.
@@ -50,13 +50,13 @@ serviceManager.add<IInteractiveWindow>(IInteractiveWindow, InteractiveWindow);
 3. Each class we define is annotated with the Inversify decorator function `@injectable()`.
 * The `InteractiveWindow` class is made injectable as follows: 
 
-```
+```typescript
 @injectable()
 export class InteractiveWindow extends WebViewHost<IInteractiveWindowMapping> implements IInteractiveWindow {
 ```
 		
 4. Within each class's constructor, instead of instantiating objects that the constructor depends on by calling their constructors directly, we inject them in the constructor signature, as follows. Each injected dependency is typed as an interface rather than the class itself:
-```
+```typescript
 constructor(
 	@multiInject(IInteractiveWindowListener) private readonly listeners: IInteractiveWindowListener[],
 	@inject(ILiveShareApi) private liveShare : ILiveShareApi,
