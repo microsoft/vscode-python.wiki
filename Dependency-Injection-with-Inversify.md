@@ -5,7 +5,7 @@ The VS Code extension for Python uses [Inversify](https://github.com/inversify/I
 The **dependency inversion principle** (DIP) refers to depending on abstractions (i.e. interfaces) instead of concretions (i.e. classes). This is a design pattern that is part of the SOLID principles, and is not specific to Inversify and Typescript. Under DIP, each class we define implements an interface. But rather than being a blind reflection of what's already in the class, the interface should be thought of as a policy or contract that establishes expectations of the class and how other parts of the code should be able to use it. The interface should only contain the public properties and methods that we want to expose, and variables should be typed using the interface rather than the concrete class.
 
 **Dependency injection** (DI) refers to the technique of passing dependencies that a class needs to the class. This is one form of the broader technique of inversion of control. Inversify helps with dependency injection, but it's not the only way that you can inject dependencies into a class. Any class whose dependencies are explicitly passed in could also be said to employ dependency injection. 
-There are two primary styles of [dependency injection](http://dillonbuchanan.com/programming/dependency-injection-constructor-vs-property/):
+There are [two primary styles](http://dillonbuchanan.com/programming/dependency-injection-constructor-vs-property/) of dependency injection:
 1. Constructor injection: injecting dependencies into the class' constructor signature
 2. Property injection: injecting dependencies into a class property after instantiation.
 * NB: Our codebase uses constructor injection.
