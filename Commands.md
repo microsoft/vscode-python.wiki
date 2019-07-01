@@ -1,16 +1,16 @@
 # [Overview](https://code.visualstudio.com/api/extension-guides/command)
 
-The VCS Commands infrastructure is used within the Python Extension to implement the `publish-subscribe` messaging pattern. (the primary benefit is decoupled architecture).
+The VCS Commands infrastructure is used within the Python Extension to implement the `publish-subscribe` messaging pattern. (The primary benefit is decoupled architecture).
 
 ## Registration
 
-* [CommandRegistry]() in (src/client/common/commandRegistry.ts)
+* [CommandRegistry](https://github.com/microsoft/vscode-python/src/client/common/commandRegistry.ts) in (src/client/common/commandRegistry.ts)
 A convenient location for registering of commands with their respective handlers.
-Note: This class implements the [IExtensionActivationService]() interface. See [Activation](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation#activation) for further information.
+Note: This class implements the [IExtensionActivationService](https://github.com/microsoft/vscode-python/src/client/activation/types.ts) interface. See [Activation](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation#activation) for further information.
 
 ## Guidelines
 
-* Register commands with their handlers in the above [CommandRegistry]() class.
+* Register commands with their handlers in the above [CommandRegistry](https://github.com/microsoft/vscode-python/src/client/common/commandRegistry.ts) class.
 * Use `pub-sub` pattern for loose coupling.
 * When adding a new command or invoking a new VS Code command, ensure the corresponding entry exists in the following type:
 ```typescript
@@ -40,7 +40,7 @@ export interface ICommandNameArgumentTypeMapping extends ICommandNameWithoutArgu
 
 ## Strong Typing
 
-The VSC API sits behind an interface named [ICommandManager](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/application/types.ts#L337) 
+The VSC API sits behind an interface named [ICommandManager](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/application/types.ts#L337).
 
 Unfortunately the methods used to execute a command (`executeCommand`) and adding of handlers (`callbacks`) for commands are not strongly typed (see below). This has lead to a few bugs in the past.
 ```typescript
@@ -89,7 +89,7 @@ type HelloWorldArguments = [string, number];
 ```
 
 ### Mapping of command and arguments:
-* Next step, we keep track of the command and the argument types
+* Next step, we keep track of the command and the argument types.
 * The mapped list is maintained in a simple `type` dictionary (`an interface`).
 * Note: It cannot be done in a literal dictionary, as typing (type hints) are compile time, not run time.
 * This is achieved today as follows:
@@ -110,7 +110,7 @@ export interface ICommandNameArgumentTypeMapping extends ICommandNameWithoutArgu
     [Commands.Tests_Stop]: [undefined, Uri];
 }
 ```
-* The interface `ICommandNameWithoutArgumentTypeMapping` keeps track of all commands that do not have any arguments
+* The interface `ICommandNameWithoutArgumentTypeMapping` keeps track of all commands that do not have any arguments.
 * The interface `ICommandNameArgumentTypeMapping` keeps track of all commands along with their argument definitions.
 	* As we have commands that have arguments, this is a super set of `ICommandNameWithoutArgumentTypeMapping` (hence the inheritance).
 	* Not having arguments is the same as having an arguments length of `0`, hence the empty array `[]`
