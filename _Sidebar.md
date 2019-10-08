@@ -10,6 +10,7 @@
 #### About the Codebase
 * [Structure](https://github.com/Microsoft/vscode-python/wiki/Codebase-Structure)
 * [VSCode Extension API](https://github.com/Microsoft/vscode-python/wiki/VSCode-Extension-API)
+  * [Commands](https://github.com/Microsoft/vscode-python/wiki/Commands)
 * [Activation/Startup](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation)
 * [Experiments](https://github.com/microsoft/vscode-python/wiki/Experiments)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
@@ -17,8 +18,7 @@
 * [Components](https://github.com/Microsoft/vscode-python/wiki/Components):
   * ...
   * ["Unit" Tests](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
-* Common Components:
-  * [Commands](https://github.com/Microsoft/vscode-python/wiki/Commands)
+* Internal Utilities:
   * [Telemetry](https://github.com/Microsoft/vscode-python/wiki/Telemetry)
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
 
