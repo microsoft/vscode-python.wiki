@@ -16,4 +16,21 @@ The functionality of the Python extension can partitioned along those lines.  Th
 * linters
 * ...
 
-Note: we may, at some point, split out different components of the extension into independent npm packages or even sub-extensions.
+----
+
+Note: we may, at some point, split out different components of the extension into independent npm packages or even sub-extensions.  They may or may not have their own repositories and issue trackers.
+
+Candidates:
+
+* managing interpreter environments ("python-interpreter"?)
+* each of the interpreter environments (conda, virtualenv, venv, pipenv, pyenv, system-installed)
+* testing, including the test adapter script
+* each of the testing frameworks (unittest, pytest, nose2)
+* formatting
+* each of the formatters (black, yapf, autopep8)
+* linting
+* each of the linters (pylint, etc.)
+* language server
+* terminal support (e.g. run-in-terminal)
+
+Fundamental language config, etc. would stay in the main extension.
