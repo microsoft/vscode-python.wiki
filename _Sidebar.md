@@ -16,10 +16,11 @@
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection-With-Inversify)
 * [Components](https://github.com/Microsoft/vscode-python/wiki/Components):
+  * [Testing](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
   * ...
-  * ["Unit" Tests](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
 * Internal Utilities:
   * [Telemetry](https://github.com/Microsoft/vscode-python/wiki/Telemetry)
+  * ...
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
 
 #### CI/CD
