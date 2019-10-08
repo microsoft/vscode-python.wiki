@@ -1,8 +1,23 @@
-The Python extension for VS Code provides functionality to users through the VS Code UI.  This involves heavy use of [the VS Code API](https://github.com/microsoft/vscode-python/wiki/VSCode-Extension-API).  That API can be divided into various components (as implied by the various registered handlers in the API).  Those components are:
+The Python extension for VS Code provides functionality to users through the VS Code UI.  This involves heavy use of [the VS Code API](https://github.com/microsoft/vscode-python/wiki/VSCode-Extension-API).  That API can be divided into [various components](https://code.visualstudio.com/api/language-extensions/programmatic-language-features).  Those components are:
 
 * [language services](https://github.com/Microsoft/vscode-python/wiki/Component:-Language-Services) / Language Server
+  * [declarative](https://code.visualstudio.com/api/language-extensions/overview#declarative-language-features):
+    * syntax highlighting
+    * snippet completion
+    * bracket matching
+    * bracket autoclosing
+    * bracket autosurrounding
+    * comment toggling
+    * auto indentation
+    * folding (by markers)
+  * [programatic](https://code.visualstudio.com/api/language-extensions/overview#programmatic-language-features) ([see also ...](https://code.visualstudio.com/api/language-extensions/programmatic-language-features)):
+    * hover
+    * auto completion
+    * jump to definition
+    * error checking
     * formatting
-    * auto-indent
+    * refactoring
+    * folding
     * ...
 * [debugging](https://github.com/Microsoft/vscode-python/wiki/Component:-Debugging)
 * terminal
