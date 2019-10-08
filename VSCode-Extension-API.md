@@ -10,3 +10,7 @@ In addition to that concrete API, VS Code defines several other ways that extens
 * Language Servers (via "LSP") consolidate much of the language-specific functionality provided by registered handlers in the VS Code API, effectively replacing those handlers.  As with debug adapters, this allows such language services to be more independent from VS Code and its extensions.
 
 The Python extension for VS Code takes adavantage of all of the above.
+
+----
+
+Note: hypothetically, an extension could be written in Python, either directly or with a light typescript wrapper around the VS Code API.  I'm just saying...
