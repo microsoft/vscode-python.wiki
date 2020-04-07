@@ -22,6 +22,9 @@ The Python extension for VS Code provides functionality to users through the VS 
 * [debugging](https://github.com/Microsoft/vscode-python/wiki/Component:-Debugging)
 * terminal
 * [testing](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
+* [ipywidget support](https://github.com/Microsoft/vscode-python/wiki/Component:-IPyWidgets)
+
+
 * ...
 
 The functionality of the Python extension can partitioned along those lines.  The extension also has a number of extra components, in part relative to internal functionality.  They are:
