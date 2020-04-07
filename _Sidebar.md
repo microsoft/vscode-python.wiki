@@ -19,6 +19,7 @@
   * [Language Services](https://github.com/Microsoft/vscode-python/wiki/Component:-Language-Services)
   * [Testing](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
   * [Debugging](https://github.com/microsoft/vscode-python/wiki/Component:-Debugging)
+  * [IPyWidgets](https://github.com/microsoft/vscode-python/wiki/Component:-IPyWidgets)
   * ...
 * Internal Utilities:
   * [Telemetry](https://github.com/Microsoft/vscode-python/wiki/Telemetry)
