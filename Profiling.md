@@ -40,7 +40,7 @@ https://medium.com/@paul_irish/debugging-node-js-nightlies-with-chrome-devtools-
 
 Essentially I did this:
 1. Open chrome://inspect in chrome
-1. Run `node --inspect-brk .\node_modules\mocha\bin\mocha --require source-map-support/register --opts ./build/.mocha.functional.opts "--grep=Simple text"` 
+1. Run `node .\node_modules\mocha\bin\mocha --inspect-brk --require source-map-support/register --opts ./build/.mocha.functional.opts "--grep=Simple text"` 
 1. In the chrome inspector, wait for the node process to show up
 1. Click the 'Open Dedicated DevTools for Node'
 1. Debug breakpoint on entry should hit
