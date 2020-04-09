@@ -33,3 +33,16 @@ You should generate a profile and save it. You can then load it into any Chrome 
 I found using the 'Chart' view and searching (CTRL+F) for classes/functions I thought might be expensive was a good way to start:
 
 ![JavascriptProfiler](https://raw.githubusercontent.com/microsoft/vscode-python/master/images/JavascriptProfiler.png)
+
+## Profiling tests
+Based on the instructions here, you can also use chrome to profile the mocha tests:
+https://medium.com/@paul_irish/debugging-node-js-nightlies-with-chrome-devtools-7c4a1b95ae27
+
+Essentially I did this:
+1. Open chrome://inspect in chrome
+1. Run `node --inspect-brk .\node_modules\mocha\bin\mocha --require source-map-support/register --opts ./build/.mocha.functional.opts "--grep=Simple text"` 
+1. In the chrome inspector, wait for the node process to show up
+1. Click the 'Open Dedicated DevTools for Node'
+1. Debug breakpoint on entry should hit
+1. Switch to profiler and start profiling
+1. Once done the profile can be inspected in that window or saved and opened in another chrome window.
