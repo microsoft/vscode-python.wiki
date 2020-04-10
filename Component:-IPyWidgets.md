@@ -50,7 +50,10 @@ Besides kernel syncing, IPyWidgets requires loading JS files into the UI that ar
 1. Try loading the widget from where jupyter finds it as best we can (this has problems with dependencies not getting loaded)
 1. Try loading the widget from remote Jupyter Notebook (<url>/nbextensions/<widget>/index.js). Though this doesn't work with Jupyter Labs.
 
+
 **Notes:**
+* The widget sources located from (CDN/localFS/remote jupyter) needs to be registered with `requirejs`.
+	* IPyWidgets uses `requirejs` to locate/load widget sources.
 * Loading from local file system (widgets located in `<python sysprefix>/share/jupyter/nbextensions/<widget>`) does not always work due to the fact that:
     * Widgets might have other dependencies defined in `extension.js`.
     * Widgets might have style sheets embedded in `extension.js` file.
@@ -59,6 +62,8 @@ Besides kernel syncing, IPyWidgets requires loading JS files into the UI that ar
 		* These files can add module dependencies only available in jupyter lab/notebooks `require(["jupyterlab/ui", etc])`
 		* These files expect DOM elements to be available that are available in jupyter lab/notebooks.
 		* Some widgets do not have plain js in `extension.js`, they have js as strings that gets evaluated.
+* Loading from remote Jupyter server doesn't work in the case of Jupyter Labs.
+	* Jupyter labs creates new bundles as and when widgest (python packages) are installed.
 
 
 ### Debugging this mess
