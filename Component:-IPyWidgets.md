@@ -50,6 +50,64 @@ Besides kernel syncing, IPyWidgets requires loading JS files into the UI that ar
 1. Try loading the widget from where jupyter finds it as best we can (this has problems with dependencies not getting loaded)
 1. Try loading the widget from remote Jupyter Notebook (<url>/nbextensions/<widget>/index.js). Though this doesn't work with Jupyter Labs.
 
+**Loading Widgets and registering with requirejs**
+<details><summary>Diagram</summary>
+<p>
+```mermaid
+sequenceDiagram
+    participant WidgetManager
+    participant Notebook (WebView)
+    Notebook (WebView)->>WidgetManager: Render Widget
+    WidgetManager->>Notebook (WebView): Request Widget Source
+    Notebook (WebView)->>IPyWidgetScriptSource: Request Widget Source
+    IPyWidgetScriptSource->>Notebook (WebView): Return Widget Source
+    loop RequireJs
+        Notebook (WebView)->>Notebook (WebView): Register Scripts with requirejs
+    end
+    Notebook (WebView)->>WidgetManager: Return Widget Source
+    loop Load Widget
+        WidgetManager->>WidgetManager: Load using requirejs
+    end
+    Note right of WidgetManager: If widget is not <br/>registered, then <br/>loading will fail, <br/>and error displayed.
+```
+</p>
+</details>
+
+![Screen Shot 2020-04-10 at 12 58 37](https://user-images.githubusercontent.com/1948812/79019372-0f604900-7b2b-11ea-97d8-0f58f2ae50ba.png)
+
+**Loading from various sources**
+<details><summary>Diagram</summary>
+<p>
+```mermaid
+sequenceDiagram
+    participant IPyWidgetScriptSource
+    participant CDN
+    participant LocalFS
+    participant RemoteJupyter
+    IPyWidgetScriptSource->>CDN: Request Widget Source
+    loop Look for Widget
+        CDN->>CDN: jsDelivr.com
+        CDN->>CDN: unpkg.com
+    end
+    CDN->>IPyWidgetScriptSource: Return Widget Source
+    Note right of IPyWidgetScriptSource: If we got everything <br/>return to WebView. <br/>Else try others.
+    IPyWidgetScriptSource->>LocalFS: Request Widget Source
+    loop Look for Widget
+        LocalFS->>LocalFS: Look for widgets in <python> folder.
+    end
+    Note right of LocalFS: If widgest are found<br/>copy .js to <br/><extenions>/tmp <br/>folder. Requirement <br/>of WebView
+    LocalFS->>IPyWidgetScriptSource: Return Widget Source
+    Note right of IPyWidgetScriptSource: If we got everything <br/>return to WebView. <br/>Else try others.
+    IPyWidgetScriptSource->>RemoteJupyter: Request Widget Source
+    loop Look for Widget
+        RemoteJupyter->>RemoteJupyter: Look for widgets in <br/><url>/nbextension/<widget>/index.js
+    end
+    RemoteJupyter->>IPyWidgetScriptSource: Return Widget Source
+```
+</p>
+</details>
+
+![Screen Shot 2020-04-10 at 12 58 50](https://user-images.githubusercontent.com/1948812/79019377-0ff8df80-7b2b-11ea-8784-0bb0a653129b.png)
 
 **Notes:**
 * The widget sources located from (CDN/localFS/remote jupyter) needs to be registered with `requirejs`.
