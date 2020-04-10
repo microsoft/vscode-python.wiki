@@ -44,10 +44,22 @@ The IPyWidgetMessageDispatcher takes messages from the extension's kernel and fo
 
 Besides kernel syncing, IPyWidgets requires loading JS files into the UI that are not shipped with our extension. We handle this with some special hooks when we create our UI side WidgetManager.
 
-These hooks essentially do the following:
+**These hooks essentially do the following:**
 1. Try loading the widget source from memory. This works for the standard jupyter widgets. 
-1. Try loading the widget source from a known CDN (as of right now we're using https://www.jsdelivr.com/) if the user is okay with that
+1. Try loading the widget source from a known CDN (as of right now we're using https://www.jsdelivr.com/ & https://unpkg.com) if the user is okay with that.
 1. Try loading the widget from where jupyter finds it as best we can (this has problems with dependencies not getting loaded)
+1. Try loading the widget from remote Jupyter Notebook (<url>/nbextensions/<widget>/index.js). Though this doesn't work with Jupyter Labs.
+
+**Notes:**
+* Loading from local file system (widgets located in `<python sysprefix>/share/jupyter/nbextensions/<widget>`) does not always work due to the fact that:
+    * Widgets might have other dependencies defined in `extension.js`.
+    * Widgets might have style sheets embedded in `extension.js` file.
+	* Loading `extension.js` is not possible due to the following reasons:
+		* It is specific to jupyter lab/notebooks.
+		* These files can add module dependencies only available in jupyter lab/notebooks `require(["jupyterlab/ui", etc])`
+		* These files expect DOM elements to be available that are available in jupyter lab/notebooks.
+		* Some widgets do not have plain js in `extension.js`, they have js as strings that gets evaluated.
+
 
 ### Debugging this mess
 If for some reason ipywidgets isn't working, the way to debug this is to :
