@@ -1,5 +1,12 @@
 [IPyWidgets](https://ipywidgets.readthedocs.io/en/latest/user_guide.html) (both the default and custom widgets) are supported.
 
+**TOC**
+* [Basic classes involved](#basic-classes-involved)
+    * [Extension side](#extension-side)
+* [Kernel Syncing](#kernel-syncing)
+* [Loading 3rd party source](#loading-3rd-party-source)
+* [Debugging this mess](#debugging-this-mess)
+
 # Basic classes involved
 There are some basic parts involved in IPyWidgets support
 
