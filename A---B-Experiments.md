@@ -4,25 +4,35 @@ The DeprecatePythonPath experiment changes how the Python extension stores, and 
 
 ## Experience
 With the DeprecatePythonPath experiment the experience around setting and storing the interpreter path has changed in the following ways: 
+
 •	The path to the interpreter will now be stored in VS Code’s persistent storage instead of the settings.json file. 
+
 •	For users that want to set a default interpreter for a Workspace, you can use the new User setting python.defaultInterpreterPath. 
+
 •	For 3rd party extensions that need access to the Python path, it can be retrieved using the command $(command:interpreterPath}.
+
 •	When using the Python: Select Interpreter command on the Command Palette, a new option exists to specify an interpreter path.
 
 ## Related Issues
 •	https://github.com/microsoft/vscode-python/issues/2125
 
 ## FAQ
-**Q:** Can I opt out of the experiment?
-**A: **You can opt out of any experiment by opening the user settings.json file (View > Command Palette… and run Preferences: Open Settings (JSON)) and set the “python.experiments.optOutFrom” setting to [“All”], or to specific experiments you wish to opt out from.
+**Q: Can I opt out of the experiment?**
 
-**Q: **How do I know if I’m part of the experiment?
+**A:** You can opt out of any experiment by opening the user settings.json file (View > Command Palette… and run Preferences: Open Settings (JSON)) and set the “python.experiments.optOutFrom” setting to [“All”], or to specific experiments you wish to opt out from.
+
+**Q: How do I know if I’m part of the experiment?**
+
 **A:** To see if you are part of an experiment, you can check the first lines in the Python extension output channel.
 
-**Q:** How do I add myself to the experiment?
-**A: **You can opt in to this functionality by adding the following line to your User settings. First, run Preferences: Open Settings (JSON) and then, once you’ve added the line, reload the window by running Developer: Reload Window.
+
+**Q: How do I add myself to the experiment?**
+
+**A:** You can opt in to this functionality by adding the following line to your User settings. First, run Preferences: Open Settings (JSON) and then, once you’ve added the line, reload the window by running Developer: Reload Window.
 "python.experiments.optInto": ["DeprecatePythonPath - experiment"]
 
-**Q:** How do I report a problem I’m having with this experiment?
+
+**Q: How do I report a problem I’m having with this experiment?** 
+
 **A:** If you’re having a problem with the experiment or wish to provide feedback, please log an issue at https://github.com/Microsoft/vscode-python/issues.
 
