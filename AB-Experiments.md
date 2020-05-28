@@ -9,7 +9,7 @@ With the DeprecatePythonPath experiment the experience around setting and storin
 
 •	For users that want to set a default interpreter for a Workspace, you can use the new User setting python.defaultInterpreterPath. 
 
-•	For 3rd party extensions that need access to the Python path, it can be retrieved using the command $(command:interpreterPath}.
+•	For 3rd party extensions that need access to the Python path, starting on the June release it will be possible to retrieved it using the command ${command:python.interpreterPath}. 
 
 •	When using the Python: Select Interpreter command on the Command Palette, a new option exists to specify an interpreter path.
 
