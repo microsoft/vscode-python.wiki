@@ -7,7 +7,7 @@ The ms-python.python extension has a number of extensibility points for external
 
 Some of the sub parts of that API are described in more detail below.
 
-# Datascience:registerRemoteServerProvider
+## Datascience:registerRemoteServerProvider
 
 This api is called by an external extension to register a remote Jupyter server URI provider. This provider has the capability to inject UI into this command here:
 ![azure compute example](https://user-images.githubusercontent.com/19672699/86057203-967ada00-ba13-11ea-80eb-aebb2a24c361.png)
