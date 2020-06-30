@@ -17,11 +17,18 @@ This api is called by an external extension to register a remote Jupyter server 
 
 When implementing the ```IJupyterUriQuickPicker```, you have a number of responsibilities:
 
-1. Call ```registerRemoteServerProvider``` in your extension's ```activate``` function.
-1. Provide an entry point for the dialog above. You do this with the call to ```getQuickPickEntryItems```. 
-1. Provide ```handleNextSteps```. This function is called if the user picks one of your entries you provided in ```getQuickPickEntryItems```.
-1. ```handleNextSteps``` can put up more UI to ask the user to pick from a number of choices. Its end result should be a handle to a choice. 
-1. ```getServerUri``` should be able to take a handle returned from ```handleNextSteps``` and provide an authorization header and a URL for final connection to a Jupyter server.
+1. Add a ```pythonRemoteServerProvider``` to your package.json ```contributes``` section. Like so:
+```
+	"contributes": {
+		"pythonRemoteServerProvider": []
+	},
+
+```
+2. Call ```registerRemoteServerProvider``` in your extension's ```activate``` function.
+2. Provide an entry point for the dialog above. You do this with the call to ```getQuickPickEntryItems```. 
+2. Provide ```handleNextSteps```. This function is called if the user picks one of your entries you provided in ```getQuickPickEntryItems```.
+2. ```handleNextSteps``` can put up more UI to ask the user to pick from a number of choices. Its end result should be a handle to a choice. 
+2. ```getServerUri``` should be able to take a handle returned from ```handleNextSteps``` and provide an authorization header and a URL for final connection to a Jupyter server.
 
 An example of implementing ```IJupyterUriQuickPicker``` can be found here:
 
