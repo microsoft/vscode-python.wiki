@@ -1,20 +1,30 @@
 # Experiment - DeprecatePythonPath 
+## TL;DR
+In short,
+- `python.pythonPath` setting is being removed from all 3 scopes - User, workspace, workspace folder.
+- A new _user_ setting `python.defaultInterpreterPath` is introduced which is meant as a replacement for `python.pythonPath` in user scope, but not in workspace scope.
+- A VSCode internal storage is introduced which will now store the settings in the workspace & workspace folder scope. i.e workspace settings are no longer stored in `settings.json`, but an internal storage.
+  - You can change the value stored using `Python: Select Interpreter` command.
+  - See the Python output channel to check the value of the interpreter selected.
+
 ## Description
-The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the python.pythonPath setting, as specified in the settings.json file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s settings.json in version control difficult.
+The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult. There're some security concerns for storing workspace interpreter path in `settings.json` as well. Please see 
+[Related Issues](https://github.com/microsoft/vscode-python/wiki/AB-Experiments/_edit#related-issues) section for more details.
 
 ## Experience
 With the DeprecatePythonPath experiment the experience around setting and storing the interpreter path has changed in the following ways: 
 
-•	The path to the interpreter will now be stored in VS Code’s persistent storage instead of the settings.json file. 
+•	The path to the workspace interpreter will now be stored in VS Code’s persistent storage instead of the `settings.json` file. 
 
-•	For users that want to set a default interpreter for a Workspace, you can use the new User setting python.defaultInterpreterPath. 
+•	For users that want to set a default interpreter for all Workspaces, you can use the new User setting `python.defaultInterpreterPath`. 
 
-•	For 3rd party extensions that need access to the Python path, starting on the June release it will be possible to retrieve it using the command ${command:python.interpreterPath}. 
+•	For 3rd party extensions that need access to the Python path, starting on the June release it will be possible to retrieve it using the command `${command:python.interpreterPath}`. 
 
-•	When using the Python: Select Interpreter command on the Command Palette, a new option exists to specify an interpreter path.
+•	You can change workspace-specific value using `Python: Select Interpreter` command. When using the command on the Command Palette, a new option exists to specify an interpreter path.
 
 ## Related Issues
 •	https://github.com/microsoft/vscode-python/issues/2125
+•	https://github.com/microsoft/vscode-python/issues/7805
 
 ## FAQ
 **Q: Can I opt out of the experiment?**
