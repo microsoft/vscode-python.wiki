@@ -8,8 +8,8 @@ In short,
   - See the Python output channel to check the value of the interpreter selected.
 
 ## Description
-The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult. There're some security concerns for storing workspace interpreter path in `settings.json` as well. Please see 
-[Related Issues](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#related-issues) section for more details.
+The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult. There're some security concerns regarding storing workspace interpreter path in `settings.json` as well. Please see 
+[Related Issues](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#related-issues) for more details.
 
 ## Experience
 With the DeprecatePythonPath experiment the experience around setting and storing the interpreter path has changed in the following ways: 
