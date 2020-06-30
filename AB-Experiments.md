@@ -18,12 +18,13 @@ With the DeprecatePythonPath experiment the experience around setting and storin
 
 •	For users that want to set a default interpreter for all Workspaces, you can use the new User setting `python.defaultInterpreterPath`. 
 
-•	For 3rd party extensions that need access to the Python path, starting on the June release it will be possible to retrieve it using the command `${command:python.interpreterPath}`. 
+•	For 3rd party extensions that need access to the Python path, you can retrieve it using the [extension API](https://github.com/microsoft/vscode-python/issues/12596). Starting on the June release it will be possible to retrieve it using the command `${command:python.interpreterPath}`. 
 
 •	You can change workspace-specific value using `Python: Select Interpreter` command. When using the command on the Command Palette, a new option exists to specify an interpreter path.
 
 ## Related Issues
 •	https://github.com/microsoft/vscode-python/issues/2125
+
 •	https://github.com/microsoft/vscode-python/issues/7805
 
 ## FAQ
