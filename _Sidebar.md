@@ -25,7 +25,7 @@
   * [Telemetry](https://github.com/Microsoft/vscode-python/wiki/Telemetry)
   * ...
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
-* [Extensibility](https://github.com/Microsoft/vscode-python/wiki/ExtensibilityPoints)
+* [Extensibility](https://github.com/microsoft/vscode-python/wiki/Extensibility-for-other-extensions)
 
 #### CI/CD
 * [Continuous Integration](https://github.com/Microsoft/vscode-python/wiki/Continuous-Integration)
