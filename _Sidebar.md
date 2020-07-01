@@ -13,6 +13,7 @@
   * [Commands](https://github.com/Microsoft/vscode-python/wiki/Commands)
 * [Activation/Startup](https://github.com/Microsoft/vscode-python/wiki/Extension-Activation)
 * [Experiments](https://github.com/microsoft/vscode-python/wiki/Experiments)
+  * [Deprecate PythonPath experiment](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#experiment---deprecatepythonpath)
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection-With-Inversify)
 * [Components](https://github.com/Microsoft/vscode-python/wiki/Components):
