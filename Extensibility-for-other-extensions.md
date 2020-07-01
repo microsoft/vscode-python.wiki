@@ -27,8 +27,8 @@ When implementing the ```IJupyterUriQuickPicker```, you have a number of respons
 2. Call ```registerRemoteServerProvider``` in your extension's ```activate``` function.
 2. Provide an entry point for the dialog above. You do this with the call to ```getQuickPickEntryItems```. 
 2. Provide ```handleQuickPick```. This function is called if the user picks one of your entries you provided in ```getQuickPickEntryItems```.
-2. ```handleQuickPick``` can put up more UI to ask the user to pick from a number of choices. Its end result should be a handle to a choice or 'back'. 
-2. ```getServerUri``` should be able to take a handle returned from ```handleNextSteps``` and provide an authorization header and a URL for final connection to a Jupyter server.
+2. ```handleQuickPick``` can put up more UI to ask the user to pick from a number of choices. Its end result should be a handle to a choice or 'back'. That handle is a string value that will be used later to identify the choices the user made in your UI.
+2. ```getServerUri``` should be able to take a handle returned from ```handleNextSteps``` and provide an authorization header and a URL for final connection to a Jupyter server. At this point you might ask for a user name/password.
 
 An example of implementing ```IJupyterUriQuickPicker``` can be found here:
 
