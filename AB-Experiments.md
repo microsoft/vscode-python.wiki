@@ -6,6 +6,7 @@ In short,
 - A VSCode internal storage is introduced which will now store the settings in the workspace & workspace folder scope. i.e workspace settings are no longer stored in `settings.json`, but an internal storage.
   - You can change the value stored using `Python: Select Interpreter` command.
   - See the Python output channel to check the value of the interpreter selected.
+  - You can clear the value stored using `Python: Clear Workspace Interpreter Setting` command.
 
 ## Description
 The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult. There're some security concerns regarding storing workspace interpreter path in `settings.json` as well. Please see 
@@ -21,6 +22,8 @@ With the DeprecatePythonPath experiment the experience around setting and storin
 •	For 3rd party extensions that need access to the Python path, you can retrieve it using the [extension API](https://github.com/microsoft/vscode-python/issues/12596). Starting on the June release it will be possible to retrieve it using the command `${command:python.interpreterPath}`. 
 
 •	You can change workspace-specific value using `Python: Select Interpreter` command. When using the command on the Command Palette, a new option exists to specify an interpreter path.
+
+•	You can clear the value stored in workspace settings using `Python: Clear Workspace Interpreter Setting` command.
 
 ## Related Issues
 •	https://github.com/microsoft/vscode-python/issues/2125
