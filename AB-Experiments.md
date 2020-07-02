@@ -3,7 +3,7 @@
 In short,
 - `python.pythonPath` setting is being removed from all 3 scopes - User, workspace, workspace folder.
 - A new _user_ setting `python.defaultInterpreterPath` is introduced which is meant as a replacement for `python.pythonPath` in user scope, but not in workspace scope.
-- A VSCode internal storage is introduced which will now store the settings in the workspace & workspace folder scope. i.e workspace settings are no longer stored in `settings.json`, but an internal storage.
+- A VSCode internal storage is introduced which will now store the interpreter settings in the workspace & workspace folder scope. i.e workspace settings are no longer stored in `settings.json`, but an internal storage.
   - You can change the value stored using `Python: Select Interpreter` command.
   - See the Python output channel to check the value of the interpreter selected.
   - You can clear the value stored using `Python: Clear Workspace Interpreter Setting` command.
