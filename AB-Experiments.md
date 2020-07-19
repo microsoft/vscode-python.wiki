@@ -1,4 +1,6 @@
-# Experiment - DeprecatePythonPath 
+# Experiment - DeprecatePythonPath
+Hi👋 If you're one of the random people chosen in this experiment, this page is for you. We encourage you to provide feedback.
+
 ## TL;DR
 In short,
 - `python.pythonPath` setting is being removed from all 3 scopes - User, workspace, workspace folder.
@@ -8,9 +10,11 @@ In short,
   - See the Python output channel to check the value of the interpreter selected.
   - You can clear the value stored using `Python: Clear Workspace Interpreter Setting` command.
 
+_**Note this means that you'll no longer be able to share or commit the workspace interpreter setting (formerly known as `python.pythonPath` setting). Please look at the [FAQ](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#faq) on how to opt out of this experiment if you need to.**_
+
 ## Description
 The DeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult. There're some security concerns regarding storing workspace interpreter path in `settings.json` as well. Please see 
-[Related Issues](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#related-issues) for more details.
+[Related Issues](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#related-issues) which explains the reasoning on why we went this solution.
 
 ## Experience
 With the DeprecatePythonPath experiment the experience around setting and storing the interpreter path has changed in the following ways: 
@@ -26,9 +30,9 @@ With the DeprecatePythonPath experiment the experience around setting and storin
 •	You can clear the value stored in workspace settings using `Python: Clear Workspace Interpreter Setting` command.
 
 ## Related Issues
-•	https://github.com/microsoft/vscode-python/issues/2125
-
 •	https://github.com/microsoft/vscode-python/issues/7805
+
+•	https://github.com/microsoft/vscode-python/issues/2125
 
 ## FAQ
 **Q: Can I opt out of the experiment?**
@@ -48,5 +52,5 @@ With the DeprecatePythonPath experiment the experience around setting and storin
 
 **Q: How do I report a problem I’m having with this experiment?** 
 
-**A:** If you’re having a problem with the experiment or wish to provide feedback, please log an issue at https://github.com/Microsoft/vscode-python/issues.
+**A:** If you’re having a problem with the experiment or wish to provide feedback, please create a new issue at https://github.com/Microsoft/vscode-python/issues.
 
