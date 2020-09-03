@@ -6,7 +6,7 @@ E.g. when using `flake8`, the extension attempt to use `flake8`, if there are er
 
 # Products and Product Types
 Each tool is treated as a separate product within the extension:
-https://github.com/Microsoft/vscode-python/blob/master/src/client/common/types.ts
+https://github.com/Microsoft/vscode-python/blob/main/src/client/common/types.ts
 ```typescript
 export enum Product {
     pytest = 1,
@@ -47,30 +47,30 @@ If one of these modules (also called a `product`) then we install them on behalf
 
 ## Installer
 
-The installation of the packages (`product`) is done via the installers defined in https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts.
+The installation of the packages (`product`) is done via the installers defined in https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts.
 
 We have multiple installers:
 * [BaseInstaller](https://github.com/Microsoft/vscode-python/blob/269eab80af849f1e56acfea58a3aef3848154942/src/client/common/installer/productInstaller.ts#L27)
-* [CTagsInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L110)
-* [FormatterInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L137)
-* [LinterInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L175)
-* [TestFrameworkInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L248)
-* [RefactoringLibraryInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L266)
-* [ProductInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/productInstaller.ts#L275)
+* [CTagsInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L110)
+* [FormatterInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L137)
+* [LinterInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L175)
+* [TestFrameworkInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L248)
+* [RefactoringLibraryInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L266)
+* [ProductInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/productInstaller.ts#L275)
 
 ## Installation Channels
 
 Python packages can be installed a number of ways, `pip`, `pipenv`, `conda`, `poetry`.
-The class [InstallationChannelManager](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/channelManager.ts) is what will made the decision on what channel is to be used when installing a python module.
+The class [InstallationChannelManager](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/channelManager.ts) is what will made the decision on what channel is to be used when installing a python module.
 
 The available channels are:
-* [PipInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/pipInstaller.ts)
-* [PipEnvInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/pipEnvInstaller.ts)
-* [CondaInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/condaInstaller.ts)
-* [PoetryInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/poetryInstaller.ts)
+* [PipInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/pipInstaller.ts)
+* [PipEnvInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/pipEnvInstaller.ts)
+* [CondaInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/condaInstaller.ts)
+* [PoetryInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/poetryInstaller.ts)
 
 ## How to add a new installation channel
 
-* Add a new installer class similar to [PipEnvInstaller](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/pipEnvInstaller.ts)
-* [Register it in the IoC container](https://github.com/Microsoft/vscode-python/blob/master/src/client/common/installer/serviceRegistry.ts)
+* Add a new installer class similar to [PipEnvInstaller](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/pipEnvInstaller.ts)
+* [Register it in the IoC container](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/installer/serviceRegistry.ts)
 * That's it.
