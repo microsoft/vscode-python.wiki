@@ -2,12 +2,12 @@
 
 There are two types of deployments:
 ## 1. Development builds of extension
-* This happens on every commit to the `master` branch.
-* When ever the [CI](https://dev.azure.com/ms/vscode-python/_build/latest?definitionId=88&branchName=master) goes green on the `master` branch, the `release` pipeline named `Development` is triggered.
+* This happens on every commit to the `main` branch.
+* When ever the [CI](https://dev.azure.com/ms/vscode-python/_build/latest?definitionId=88&branchName=main) goes green on the `main` branch, the `release` pipeline named `Development` is triggered.
 * [Development Pipeline](https://dev.azure.com/ms/vscode-python/_release?definitionId=3)
 	* This is where the `vsix` built in the `CI` pipeline is downloaded from the [CI Artifact](https://github.com/microsoft/vscode-python/wiki/Continuous-Integration/_edit#2-ci) and uploaded into the blob store.
 	* The link to the `.vsix` on the blob store is [ms-python-insiders.vsix](https://pvsc.blob.core.windows.net/extension-builds/ms-python-insiders.vsix) 
-* The extension is not built here, instead it is downloaded from the artificat of the last [CI](https://dev.azure.com/ms/vscode-python/_build/latest?definitionId=88&branchName=master) of the master branch
+* The extension is not built here, instead it is downloaded from the artifact of the last [CI](https://dev.azure.com/ms/vscode-python/_build/latest?definitionId=88&branchName=main) of the main branch
 
 **Note: Notice the `Upload` stage in each release.**
 I.e. `vsix` was uploaded into `Blob store`.
