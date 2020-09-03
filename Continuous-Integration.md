@@ -13,19 +13,19 @@ We have three build pipelines, namely:
 * Smoke tests, Unit tests, Functional tests and Single Workspace Integration tests.	
 ### 2. CI
 * The goals of this pipeline are:
-	* Validate the overall health of the master/release branches.
+	* Validate the overall health of the main/release branches.
 	* Run more tests than those that run in the [PR Validation](PR Validation) pipeline.
 	* Store the build output (extension) as an [artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/artifacts-overview?view=azure-devops) named `VSIX`.
-* As and when commits are pushed to the master/release branches, this pipeline kicks in.
+* As and when commits are pushed to the main/release branches, this pipeline kicks in.
 * Tests are limited to:
 	* Python 3.7, 3.6
 	* All OS (Mac, Linux and Windows)
 	* All tests
 ### 3. Nightly Build
 * The goals of this pipeline are:
-	* Validate the overall health of the master/release branches.
+	* Validate the overall health of the main/release branches.
 	* Run more tests than those that run in the [CI](CI) pipeline.
-* As and when commits are pushed to the master/release branches, this pipeline kicks in.
+* As and when commits are pushed to the main/release branches, this pipeline kicks in.
 * Tests are limited to:
 	* Python 3.7, 3.6, 3.5 and 2.7
 	* All OS (Mac, Linux and Windows)
@@ -54,7 +54,7 @@ We have three build pipelines, namely:
 * The name of each `artifact` corresponds to the name of the `job` that generated the logs.
 * Every CI has a `build` job that builds the `.vsix` extension file (the artifcate is named `VSIX`). This is used in 
 	* Smoke tests
-	* Uploaded as a development build of the extension (when running CI on master branch)
+	* Uploaded as a development build of the extension (when running CI on main branch)
 	* Uploaded as a release build of the extension (when running CI on release branch)
 
 **Note: Notice the artifact, containing the logs for the tests.**
