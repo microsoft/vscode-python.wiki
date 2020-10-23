@@ -6,7 +6,7 @@ If you find yourself with the need to profile the extension, here's some steps y
 1. npm run package <- This will generate a vsix of your development bits
 1. Close VS code
 1. Navigate to your user/.vscode/extensions directory
-1. Delete all ms-toolsai.jupyter directories there. 
+1. Delete all ms-python directories there. 
 1. Open VS Code and run the 'Install From VSIX' command to install the vsix you just generated.
 
 This gets your bits (and only your bits) installed as a package inside of VS Code without having to run the debugger.
