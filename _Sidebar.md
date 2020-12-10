@@ -17,6 +17,7 @@
 * [Testing](https://github.com/Microsoft/vscode-python/wiki/testing)
 * [Dependency Injection](https://github.com/Microsoft/vscode-python/wiki/Dependency-Injection-With-Inversify)
 * [Components](https://github.com/Microsoft/vscode-python/wiki/Components):
+  * [Python Environments](https://github.com/Microsoft/vscode-python/wiki/Component:-Python-Environments)
   * [Language Services](https://github.com/Microsoft/vscode-python/wiki/Component:-Language-Services)
   * [Testing](https://github.com/Microsoft/vscode-python/wiki/Component:-Test-Management)
   * [Debugging](https://github.com/microsoft/vscode-python/wiki/Component:-Debugging)
