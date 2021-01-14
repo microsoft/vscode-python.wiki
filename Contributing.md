@@ -1,0 +1,1 @@
+See https://github.com/microsoft/vscode-python/blob/main/CONTRIBUTING.md and https://github.com/microsoft/vscode-python/blob/main/CODING_STANDARDS.md.
