@@ -7,7 +7,7 @@
 
 # Development
 
-This wiki is focused on documenting the development of the extension. It is broken down into sections that cover different aspects of maintaining this project.
+This wiki is focused on documenting the development of the extension. It is broken down into sections that cover different aspects of maintaining this project. You are expected to have read the section's main page before reading any sub-pages.
 
 If a wiki page cannot be reached via links from this page then it should be considered orphaned and thus out-of-date.
 
