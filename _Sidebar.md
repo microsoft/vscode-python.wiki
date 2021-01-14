@@ -28,12 +28,3 @@
   * ...
 * [Product/Package Management](https://github.com/Microsoft/vscode-python/wiki/Product-(Package)-Management)
 * [Extensibility](https://github.com/microsoft/vscode-python/wiki/Extensibility-for-other-extensions)
-
-#### CI/CD
-* [Continuous Integration](https://github.com/Microsoft/vscode-python/wiki/Continuous-Integration)
-* [Continuous Deployment](https://github.com/microsoft/vscode-python/wiki/Continuous-Deployment)
-* [Publish to Marketplace](https://github.com/microsoft/vscode-python/wiki/Release)
-
-#### WIP
-* Custom Editor
-* [VS Code Notebooks](https://github.com/microsoft/vscode-python/wiki/VS-Code-Notebooks)
