@@ -1,3 +1,5 @@
+# ⚠ THIS IS APPROACH IS DEPRECATED! ⚠
+
 We have A/B testing in the extension to perform staged rollouts of new functionality.
 If a user belongs to an experiment group, they will see some special features which are visible only to the users of that group. This way we can test a new feature on a subset of users and making sure it's stable, before releasing it to all users. Check out [Wikipedia](https://en.wikipedia.org/wiki/A/B_testing) for more details on A/B experiments. 
 
