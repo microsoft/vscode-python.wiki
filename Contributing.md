@@ -10,7 +10,7 @@
 - **Do** write tests against a live system as much as possible.
 - **Do not** use mocks if you can avoid it; they tend to lead to tests that are brittle in the face of refactoring.
 - **Do not** use stubs if you can help it; better to test real code than fake code.
-- **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled.
+- **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled to the implementation.
 
 # More …
 
