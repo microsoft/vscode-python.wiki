@@ -1,41 +1,6 @@
-# Coding Guidelines
+# Coding
 
-- **Do** lean into TypeScript's types; typing is good. 😄 
-- **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
-- **Do not** rely on the `!` operator, if possible; assume the typing is correct.
-- **Do** use `undefined` when necessary; **do not** use `null`.
-
-# Testing
-
-- **Do** write tests against a live system as much as possible.
-- **Do not** use mocks if you can avoid it; they tend to lead to tests that are brittle in the face of refactoring.
-- **Do not** use stubs if you can help it; better to test real code than fake code.
-- **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled to the implementation.
-
-***
-
-
-# To be updated
-
-# Contributing to the Python extension for Visual Studio Code
-
----
-
--   [![codecov](https://codecov.io/gh/microsoft/vscode-python/branch/main/graph/badge.svg)](https://codecov.io/gh/microsoft/vscode-python)
--   [Development build](https://pvsc.blob.core.windows.net/extension-builds/ms-python-insiders.vsix)
-
----
-
-The following projects have their own repositories:
-
--   [Pylance](https://github.com/microsoft/pylance-release)
--   [debugpy](https://github.com/microsoft/debugpy)
--   [Jupyter](https://github.com/microsoft/vscode-jupyter)
--   [Microsoft Python Language Server](https://github.com/Microsoft/python-language-server)
-
-## Contributing a pull request
-
-### Prerequisites
+## Prerequisites
 
 1. [Node.js](https://nodejs.org/) 12.20
 1. [Python](https://www.python.org/) 2.7 or later
@@ -44,17 +9,23 @@ The following projects have their own repositories:
 1. The following VS Code extensions:
     - [ESlint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
     - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-    - [EditorConfig for VS Code](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 1. Have an issue which has a "needs PR" label (feel free to indicate you would like to provide a PR for the issue so others don't work on it as well)
 
-### Setup
+## Guidelines
+
+- **Do** lean into TypeScript's types; typing is good. 😄 
+- **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
+- **Do not** rely on the `!` operator, if possible; assume the typing is correct.
+- **Do** use `undefined` when necessary; **do not** use `null`.
+
+## Building
 
 ```shell
 git clone https://github.com/microsoft/vscode-python
 cd vscode-python
 npm ci
 python3 -m venv .venv
-# Activate the virtual environment as appropriate for your shell, For example, on bash it's ...
+# Activate the virtual environment as appropriate for your shell, For example, on bash/zsh it's ...
 source .venv/bin/activate
 # The Python code in the extension is formatted using Black.
 python3 -m pip install black
@@ -85,18 +56,20 @@ npm run compile
 Sometimes you will need to run `npm run clean` and even `rm -r out`.
 This is especially true if you have added or removed files.
 
-### Errors and Warnings
+# Testing
 
-TypeScript errors and warnings will be displayed in the `Problems` window of Visual Studio Code.
+[![codecov](https://codecov.io/gh/microsoft/vscode-python/branch/main/graph/badge.svg)](https://codecov.io/gh/microsoft/vscode-python)
 
-### Run dev build and validate your changes
+## Guidelines
 
-To test changes, open the `vscode-python` folder in VSCode, and select the workspace titled `vscode-python`.
-Then, open the debug panel by clicking the `Run and Debug` icon on the sidebar, select the `Extension`
-option from the top menu, and click start. A new window will launch with the title
-`[Extension Development Host]`.
+- **Do** write tests against a live system as much as possible.
+- **Do not** use mocks if you can avoid it; they tend to lead to tests that are brittle in the face of refactoring.
+- **Do not** use stubs if you can help it; better to test real code than fake code.
+- **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled to the implementation.
 
-### Running Unit Tests
+## Running tests
+
+### Unit Tests
 
 Note: Unit tests are those in files with extension `.unit.test.ts`.
 
@@ -124,7 +97,7 @@ Alter the `launch.json` file in the `"Debug Unit Tests"` section by setting the 
 
 ...this will only run the suite with the tests you care about during a test run (be sure to set the debugger to run the `Debug Unit Tests` launcher).
 
-### Running Functional Tests
+### Functional Tests
 
 Functional tests are those in files with extension `.functional.test.ts`.
 These tests are similar to system tests in scope, but are run like unit tests.
@@ -134,7 +107,7 @@ You can run functional tests in a similar way to that for unit tests:
 -   via the "Functional Tests" launch option, or
 -   on the command line via `npm run test:functional`
 
-### Running System Tests
+### System Tests
 
 Note: System tests are those in files with extension `.test*.ts` but which are neither `.functional.test.ts` nor `.unit.test.ts`.
 
@@ -151,7 +124,7 @@ npm run testSingleWorkspace  # will launch the VSC UI
 npm run testMultiWorkspace  # will launch the VSC UI
 ```
 
-#### Customising the Test Run
+### Customising the Test Run
 
 If you want to change which tests are run or which version of Python is used,
 you can do this by setting environment variables. The same variables work when
@@ -193,7 +166,7 @@ environment variable is ignored. If that happens then you will need to
 temporarily modify the `const grep =` line in
 [`src/test/index.ts`](https://github.com/Microsoft/vscode-python/blob/84f9c7a174111/src/test/index.ts#L64).
 
-_Launching from VSCode_
+_Launching from VS Code_
 
 In order to set environment variables when launching the tests from VSCode you
 should edit the `launch.json` file. For example you can add the following to the
@@ -232,97 +205,25 @@ To run only the functional tests:
 
 `python3 -m pythonFiles.tests --functional`
 
-### Standard Debugging
+## Debugging
 
-Clone the repo into any directory, open that directory in VSCode, and use the `Extension` launch option within VSCode.
+### The extension itself
 
-### Debugging the Python Extension Debugger
+Clone the repo into any directory, open that directory in V SCode, and use the `Extension` launch option within VS Code.
+
+## debugpy integration
 
 The easiest way to debug the Python Debugger (in our opinion) is to clone this git repo directory into [your](https://code.visualstudio.com/docs/extensions/install-extension#_your-extensions-folder) extensions directory.
 From there use the `Extension + Debugger` launch option.
 
-### Coding Standards
 
-Information on our coding standards can be found [here](https://github.com/Microsoft/vscode-python/blob/main/CODING_STANDARDS.md).
-We have CI tests to ensure the code committed will adhere to the above coding standards. \*You can run this locally by executing the command `npx gulp precommit` or use the `precommit` Task.
+# Releasing
 
-Messages displayed to the user must be localized using/created constants from/in the [localize.ts](https://github.com/Microsoft/vscode-python/blob/main/src/client/common/utils/localize.ts) file.
-
-## Development process
-
-To effectively contribute to this extension, it helps to know how its
-development process works. That way you know not only why the
-project maintainers do what they do to keep this project running
-smoothly, but it allows you to help out by noticing when a step is
-missed or to learn in case someday you become a project maintainer as
-well!
-
-### Helping others
-
-First and foremost, we try to be helpful to users of the extension.
-We monitor
-[Stack Overflow questions](https://stackoverflow.com/questions/tagged/visual-studio-code+python)
-to see where people might need help. We also try to respond to all
-issues in some way in a timely manner (typically in less than one
-business day, definitely no more than a week). We also answer
-questions that reach us in other ways, e.g. Twitter.
-
-For pull requests, we aim to review any externally contributed PR no later
-than the next sprint from when it was submitted (see
-[Release Cycle](#release-cycle) below for our sprint schedule).
-
-### Release cycle
-
-Planning is done as one week sprints. We start a sprint every Thursday.
-All [P0](https://github.com/Microsoft/vscode-python/labels/P0) issues are expected
-to be fixed in the current sprint, else the next release will be blocked.
-[P1](https://github.com/Microsoft/vscode-python/labels/P1) issues are a
-top-priority and we try to close before the next release. All other issues are
-considered best-effort for that sprint.
-
-The extension aims to do a new release once a month. A
+Overall steps for releasing are covered in the
 [release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan)
-is created for each release to help track anything that requires a
-person to do (long-term this project aims to automate as much of the
-development process as possible).
+([template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
 
-All development is actively done in the `main` branch of the
-repository. This allows us to have a
-[development build](#development-build) which is expected to be stable at
-all times. Once we reach a release candidate, it becomes
-our [release branch](https://github.com/microsoft/vscode-python/branches).
-At that point only what is in the release branch will make it into the next
-release.
-
-### Issue triaging
-
-#### Classifying issues
-
-To help actively track what stage
-[issues](https://github.com/Microsoft/vscode-python/issues)
-are at, various labels are used. The following label types are expected to
-be set on all open issues (otherwise the issue is not considered triaged):
-
-1. `needs`/`triage`/`classify`
-1. `feature`
-1. `type`
-
-These labels cover what is blocking the issue from closing, what is affected by
-the issue, and what kind of issue it is. (The `feature` label should be `feature-*` if the issue doesn't fit into any other `feature` label appropriately.)
-
-It is also very important to make the title accurate. People often write very brief, quick titles or ones that describe what they think the problem is. By updating the title to be appropriately descriptive for what _you_ think the issue is, you not only make finding older issues easier, but you also help make sure that you and the original reporter agree on what the issue is.
-
-#### Post-classification
-
-Once an issue has been appropriately classified, there are two keys ways to help out. One is to go through open issues that
-have a merged fix and verify that the fix did in fact work. The other is to try to fix issues marked as `needs PR`.
-
-### Pull requests
-
-Key details that all pull requests are expected to handle should be
-in the [pull request template](https://github.com/Microsoft/vscode-python/blob/main/.github/PULL_REQUEST_TEMPLATE.md). We do expect CI to be passing for a pull request before we will consider merging it.
-
-### Versioning
+## Versioning
 
 Starting in 2018, the extension switched to
 [calendar versioning](http://calver.org/) since the extension
@@ -333,17 +234,11 @@ release count for that year, and the build number is a number that increments
 for every build.
 For example the first release made in 2020 is `2020.1.<build number>`.
 
-## Releasing
-
-Overall steps for releasing are covered in the
-[release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan)
-([template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
-
-### Building a release
+## Building
 
 To create a release _build_, follow the steps outlined in the [release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan) (which has a [template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
 
-## Local Build
+### Local Build
 
 Steps to build the extension on your machine once you've cloned the repo:
 
@@ -371,6 +266,28 @@ If you would like to use the latest version of the extension as committed to `ma
 
 You may also download and install the extension manually from the latest successful run of the ["Insiders Build" workflow](https://github.com/microsoft/vscode-python/actions?query=workflow%3A%22Insiders+Build%22).
 
+
+
+***
+
+
+# To be updated
+
+# Contributing to the Python extension for Visual Studio Code
+
+---
+
+-   [![codecov](https://codecov.io/gh/microsoft/vscode-python/branch/main/graph/badge.svg)](https://codecov.io/gh/microsoft/vscode-python)
+-   [Development build](https://pvsc.blob.core.windows.net/extension-builds/ms-python-insiders.vsix)
+
+---
+
+The following projects have their own repositories:
+
+-   [Pylance](https://github.com/microsoft/pylance-release)
+-   [debugpy](https://github.com/microsoft/debugpy)
+-   [Jupyter](https://github.com/microsoft/vscode-jupyter)
+-   [Microsoft Python Language Server](https://github.com/Microsoft/python-language-server)
 
 ***
 
