@@ -240,23 +240,7 @@ To create a release _build_, follow the steps outlined in the [release plan](htt
 
 ### Local Build
 
-Steps to build the extension on your machine once you've cloned the repo:
-
-```bash
-> npm install -g vsce
-# Perform the next steps in the vscode-python folder.
-> npm ci
-> python3 -m pip --disable-pip-version-check install -t ./pythonFiles/lib/python --no-cache-dir --implementation py --no-deps --upgrade -r requirements.txt
-# For python 3.6 and lower use this command to install the debugger
-> python3 -m pip --disable-pip-version-check install -t ./pythonFiles/lib/python --no-cache-dir --implementation py --no-deps --upgrade --pre debugpy
-# For python 3.7 and greater use this command to install the debugger
-> python3 -m pip --disable-pip-version-check install -r build/debugger-install-requirements.txt
-> python3 ./pythonFiles/install_debugpy.py
-> npm run clean
-> npm run package # This step takes around 10 minutes.
-```
-
-Resulting in a `ms-python-insiders.vsix` file in your `vscode-python` folder.
+Look at the appropriate GitHub Actions workflow for the steps to do a build manually.
 
 ⚠️ If you made changes to `package.json`, run `npm install` (instead of `npm ci`) to update `package-lock.json` and install dependencies all at once.
 
