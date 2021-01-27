@@ -1,6 +1,4 @@
-# Coding
-
-## Prerequisites
+# Prerequisites
 
 1. [Node.js](https://nodejs.org/) 12.20
 1. [Python](https://www.python.org/) 2.7 or later
@@ -11,14 +9,14 @@
     - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 1. Have an issue which has a "needs PR" label (feel free to indicate you would like to provide a PR for the issue so others don't work on it as well)
 
-## Guidelines
+# Guidelines
 
 - **Do** lean into TypeScript's types; typing is good. 😄 
 - **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
 - **Do not** rely on the `!` operator, if possible; assume the typing is correct.
 - **Do** use `undefined` when necessary; **do not** use `null`.
 
-## Building
+# Building
 
 ```shell
 git clone https://github.com/microsoft/vscode-python
@@ -37,7 +35,7 @@ npx gulp installPythonLibs
 
 If you see warnings that `The engine "vscode" appears to be invalid.`, you can ignore these.
 
-### Incremental Build
+## Incremental Build
 
 Run the `Compile` build task from the [Run Build Task...](https://code.visualstudio.com/docs/editor/tasks) command picker (short cut `CTRL+SHIFT+B` or `⇧⌘B`). This will leave build task running in the background and which will re-run as files are edited and saved. You can see the output from either task in the Terminal panel (use the selector to choose which output to look at).
 
