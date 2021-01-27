@@ -1,9 +1,5 @@
 
-
-***
-
-
-# To be updated
+# (Potentially) Out of Date / To Be Integrated
 
 # Contributing to the Python extension for Visual Studio Code
 
