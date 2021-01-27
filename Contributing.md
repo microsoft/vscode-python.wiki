@@ -1,3 +1,5 @@
+See the sidebar of this wiki for the up-to-date pages related to contributing.
+
 
 # (Potentially) Out of Date / To Be Integrated
 
