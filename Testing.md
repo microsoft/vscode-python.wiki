@@ -1,17 +1,15 @@
-# Testing
-
 [![codecov](https://codecov.io/gh/microsoft/vscode-python/branch/main/graph/badge.svg)](https://codecov.io/gh/microsoft/vscode-python)
 
-## Guidelines
+# Guidelines
 
 - **Do** write tests against a live system as much as possible.
 - **Do not** use mocks if you can avoid it; they tend to lead to tests that are brittle in the face of refactoring.
 - **Do not** use stubs if you can help it; better to test real code than fake code.
 - **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled to the implementation.
 
-## Running tests
+# Running tests
 
-### Unit Tests
+## Unit Tests
 
 Note: Unit tests are those in files with extension `.unit.test.ts`.
 
@@ -39,7 +37,7 @@ Alter the `launch.json` file in the `"Debug Unit Tests"` section by setting the 
 
 ...this will only run the suite with the tests you care about during a test run (be sure to set the debugger to run the `Debug Unit Tests` launcher).
 
-### Functional Tests
+## Functional Tests
 
 Functional tests are those in files with extension `.functional.test.ts`.
 These tests are similar to system tests in scope, but are run like unit tests.
@@ -49,7 +47,7 @@ You can run functional tests in a similar way to that for unit tests:
 -   via the "Functional Tests" launch option, or
 -   on the command line via `npm run test:functional`
 
-### System Tests
+## System Tests
 
 Note: System tests are those in files with extension `.test*.ts` but which are neither `.functional.test.ts` nor `.unit.test.ts`.
 
@@ -66,7 +64,7 @@ npm run testSingleWorkspace  # will launch the VSC UI
 npm run testMultiWorkspace  # will launch the VSC UI
 ```
 
-### Customising the Test Run
+## Customising the Test Run
 
 If you want to change which tests are run or which version of Python is used,
 you can do this by setting environment variables. The same variables work when
@@ -131,7 +129,7 @@ setting a single variable for a subprocess:
 VSC_PYTHON_CI_TEST_GREP=Sorting npm run testSingleWorkspace
 ```
 
-### Testing Python Scripts
+## Testing Python Scripts
 
 The extension has a number of scripts in ./pythonFiles. Tests for these
 scripts are found in ./pythonFiles/tests. To run those tests:
@@ -147,9 +145,9 @@ To run only the functional tests:
 
 `python3 -m pythonFiles.tests --functional`
 
-## Debugging
+# Debugging
 
-### The extension itself
+## The extension itself
 
 Clone the repo into any directory, open that directory in V SCode, and use the `Extension` launch option within VS Code.
 
