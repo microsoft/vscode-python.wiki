@@ -16,7 +16,7 @@ There are a couple of issues with this design:
 
 This version of the interpreters and environment discovery module attempts to provide a scoped API to get the interpreters for use with the rest of the extension. This design exposes APIs via the `IComponentAdapter` interface. `IComponentAdapter` was added to allow integrating with the rest of the extension which uses dependency injection to acquire dependencies. This component depends only on platform APIs like file system, processes, OS specific features, and settings passed in when the component is created. Implementation of `IComponentAdapter` can depend on `vscode` APIs if needed. `IComponentAdapter` acts as a bridge between the APIs exposed by the component and the rest of the extension.
 
-![getInterpreters call flow with and without experiment flag set](images\getinterpreters-with-and-without-experiment.png "getInterpreters call flow with and without experiment flag set")
+![getInterpreters call flow with and without experiment flag set](https://raw.githubusercontent.com/wiki/microsoft/vscode-python/images/getinterpreters-with-and-without-experiment.png "getInterpreters call flow with and without experiment flag set")
 
 One issue with the old locator code was the the internal of the environment specific locators were exposed to the rest of the extension. This made testing difficult due to extension taking dependencies on concrete implementation rather than abstractions. With the new component all code flows through the component adapter that exposes a well defined API.
 
@@ -44,7 +44,7 @@ APIs marked temporary will be either removed or we already have equivalents in t
 
 On activation the component adapter loads the known environments from cache and performs a background refresh to find any new environments. If any new environment is discovered, this will trigger a cache update once we have enough details about the environment. See `CachingLocator` for implementation.
 
-![Environment data flow through locators](images\environment-data-flow-through-locators.png "Environment data flow through locators")
+![Environment data flow through locators](https://raw.githubusercontent.com/wiki/microsoft/vscode-python/images/environment-data-flow-through-locators.png "Environment data flow through locators")
 
 Once a environment is found, we reduce the number of environments detected to a distinct set of environments. This reduction is done to prevent cases where same interpreter binary might have symlinks that exist in the same folder with a slightly different name. The comparison rule is if the versions and the parent directory of the python binary match, then it is likely the same python environment.
 
