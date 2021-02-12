@@ -23,17 +23,19 @@ git clone https://github.com/microsoft/vscode-python
 cd vscode-python
 npm ci
 python3 -m venv .venv
-# Activate the virtual environment as appropriate for your shell, For example, on bash/zsh it's ...
+# Activate the virtual environment as appropriate for your shell, For example, If you're on cmd, you can use...
+# ".venv/Scripts/activate.bat"
+# On bash/zsh it's ...
 source .venv/bin/activate
 # The Python code in the extension is formatted using Black.
 python3 -m pip install black
-# Install Python dependencies using `python3`.
+# Install Python dependencies using `python3`. If it fails, it'll fallback to using `python` instead which also works.
 # If you want to use a different interpreter then specify it in the
 # CI_PYTHON_PATH environment variable.
 npx gulp installPythonLibs
 ```
 
-If you see warnings that `The engine "vscode" appears to be invalid.`, you can ignore these.
+If you see warnings that `The engine "vscode" appears to be invalid.`, you can ignore these. If `python3` is not available for some reason, you can use `python` instead.
 
 ## Incremental Build
 
