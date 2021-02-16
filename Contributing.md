@@ -76,3 +76,6 @@ Use single quotes for strings.
 -   `else` goes on the same line from the closing curly brace.
 -   Use 4 spaces per indentation.
 -   All files must end with an empty line.
+
+### Note
+We highly appreciate contributions to the project! We also need to be mindful of big changes that will affect our entire user base. For that reason, please note that depending on how high-risk or widespread the contribution is, we might end up putting it behind an A/B experiment so we can test the change before we ship it to everyone.  
