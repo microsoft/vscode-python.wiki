@@ -1,3 +1,5 @@
+The Python extension often uses A/B testing for new features. To see if you are part of an experiment, you can check the first lines in the Python extension output channel. If you wish to opt-out of A/B testing, you can open the user settings.json file (View > Command Palette… and run Preferences: Open Settings (JSON)) and set the `python.experiments.enabled` setting to `false`.
+
 # Experiment - DeprecatePythonPath
 Hi👋 If you're one of the random people chosen in this experiment, this page is for you. We encourage you to provide feedback.
 
