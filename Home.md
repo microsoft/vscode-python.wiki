@@ -2,7 +2,7 @@
 
 * [VS Code Marketplace listing](https://aka.ms/pvsc-marketplace)
 * [Documentation](https://aka.ms/pvsc-docs)
-* [Stack Overflow](https://stackoverflow.com/questions/tagged/visual-studio-code+python)
+* [Help/Support](https://github.com/microsoft/vscode-python/discussions/categories/q-a)
 * [Report an issue](https://github.com/microsoft/vscode-python/issues)
 
 # Development
