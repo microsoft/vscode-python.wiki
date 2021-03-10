@@ -1,7 +1,7 @@
 ## Motivation
 
 <!--What problem are we trying to solve and how do is this tied to our business objectives? Why do we think this particular feature is going to further the objectives?-->
-Support for poetry environments is currently our [highest upvoted feature request on github](https://github.com/microsoft/vscode-python/issues/8372). It attempts to solve problems with all predating tools to manage Python packages: virtualenv, pip, pipenv, etc using just one tool, and hence is becoming increasingly popular.
+Support for poetry environments is currently our [highest upvoted feature request on github](https://github.com/microsoft/vscode-python/issues/8372). It attempts to solve problems with all predating tools to manage Python packages: virtualenv, pip, pipenv, etc by being an all-in-one tool, and hence is becoming increasingly popular.
 
 ## Scope
 
