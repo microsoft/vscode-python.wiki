@@ -1,5 +1,3 @@
-# Poetry support
-
 ## Motivation
 
 What problem are we trying to solve and how do is this tied to our business objectives? Why do we think this particular feature is going to further the objectives?
