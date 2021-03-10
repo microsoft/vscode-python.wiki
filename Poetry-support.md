@@ -1,4 +1,4 @@
-# XXX Poetry support
+# Poetry support
 
 ## Motivation
 
