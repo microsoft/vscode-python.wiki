@@ -2,6 +2,11 @@ Overall steps for releasing are covered in the
 [release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan)
 ([template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
 
+In general:
+
+1. Download the latest `.vsix` file build from CI for the release branch.
+2. Go to the [VS Code Marketplace console](https://marketplace.visualstudio.com/manage/publishers/ms-python) and upload the `.vsix`.
+
 # Versioning
 
 Starting in 2018, the extension switched to
@@ -15,7 +20,9 @@ For example the first release made in 2020 is `2020.1.<build number>`.
 
 # Building
 
-To create a release _build_, follow the steps outlined in the [release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan) (which has a [template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
+## CI
+
+Use the latest [Release Build](https://github.com/microsoft/vscode-python/actions/workflows/release.yml) from GitHub Actions to get the `.vsix` file.
 
 ## Local Build
 
