@@ -5,7 +5,36 @@ Support for poetry environments is currently our [highest upvoted feature reques
 
 ## Scope
 
-For the feature, are there specific goals we want to meet, and non-goals that we have decided we do not need to address?
+<!--For the feature, are there specific goals we want to meet, and non-goals that we have decided we do not need to address?-->
+- Discover environments created using Poetry
+- Identify if a provided custom interpreter path belongs to a Poetry environment
+- Install dev tools using Poetry when related poetry environment is selected
+
+Things we decided we need not address,
+- _Activate environment using poetry CLI:_
+
+    `poetry shell` command is similar to `pipenv shell`, which has its issues [#4404](https://github.com/microsoft/vscode-python/issues/4404). Besides, we don't need to activate these environments via poetry, as it manages `venv`/`virtualenv` environments which can directly be activated using the activate scripts.
+- _Run scripts using poetry CLI_:
+
+    `poetry run` command can be useful to run scripts if for some reason activating poetry environment doesn't work properly. But that is not the case observed with these environments for now, so we need not use it.
+
+## Design
+
+### Identification
+
+- Global poetry environments
+- Local poetry environments
+
+### Discovery
+
+- Global poetry locator
+- Workspace poetry locator
+
+Each locator extends `FSWatchingLocator` for file watching, and will use the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131)
+
+### Installer
+
+
 
 ## Alternative Considered
 
