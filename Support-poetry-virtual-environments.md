@@ -48,7 +48,7 @@ Location for poetry environments is decided by the `virtualenvs.path` setting. I
 - **Local config:** Stored in `poetry.toml` which is located besides `pyproject.toml`.
 - **Global config:** Stored in in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
 
-_Unfortunately poetry doesn't allow us individually query for these 3 types of configs._
+_Unfortunately poetry CLI doesn't provide APIs individually query for these 3 types of configs._
 
 We have two locators to search for all these locations for,
 
