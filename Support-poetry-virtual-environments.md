@@ -65,13 +65,15 @@ We have two locators to search for all these locations for,
     - Local `cache-dir` setting
     - Looks into `.venv` folder if it exists
 
-Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details. Each locator extends `FSWatchingLocator` for file watching, and uses the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131).
+Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details.
+
+**API:** Each locator extends `FSWatchingLocator` for file watching, and uses the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131).
 
 ### Installer
 
 <img src="https://user-images.githubusercontent.com/13199757/110987563-205d9f80-8324-11eb-8629-b352f14da54f.png" width="400">
 
-It uses the existing [IModuleInstaller interface](https://github.com/microsoft/vscode-python/blob/74bc29d9673be065ff305fba815fa591c57af1c4/src/client/common/installer/types.ts#L11) which exposes two methods:
+**API:** It uses the existing [IModuleInstaller interface](https://github.com/microsoft/vscode-python/blob/74bc29d9673be065ff305fba815fa591c57af1c4/src/client/common/installer/types.ts#L11) which exposes two methods:
 
 * **isSupported**: Returns whether we can install dev tools using `poetry` for a particular resource. If the selected environment for the resource is the active poetry environment which was created for the resource, return true, otherwise return false. Steps,
 
@@ -82,18 +84,20 @@ It uses the existing [IModuleInstaller interface](https://github.com/microsoft/v
 
 * **installModule**: Use `poetry add --dev <moduleName>` to install dev tools. Add `--allow-prereleases` for packages for which released version is not available yet. ([Example, black](https://github.com/microsoft/vscode-python/issues/5756))
 
-## APIs
-
-If this new work exposes public APIs for consumption by others, document them here. Note that the APIs may be emergent (TDD can help with this), so this section may be updated later, unless delaying the final design of the APIs would be blocking clients of the APIs, in which case we may need to front-load the work in this section. Sometimes APIs are documented separately in reference documentation, but it makes sense to start with the design doc while the API is still being agreed on.
-
 ## Special Considerations
 
-Discussion of novel algorithms used or designed, cryptography usage, threat model, privacy (including use of PII), scalability, resource requirements, etc.
+We're depending on certain internal implementation details of poetry where appropriate poetry CLI is not available:
+- The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`.
+- Location and name of global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
+- Location and name of local config file: `poetry.toml`.
+- Default value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting.
+
+All the locations are different per OS, with different environment variables to rely upon.
 
 ## Telemetry and Experimentation
 
-How will we measure success of the feature? Are there experiments we want to conduct that we need to account for during implementation? What telemetry might we need? Are we going to want dashboards for product health and feature usage, and will we have the data for those?
+Except for `poetry check`, we do not run additional commands for discovery. So it should be just like locators and doesn't require specific telemetry. Success of the feature can be measured along with other locators using the `pythonDiscoveryModule` experiment.
 
 ## Testing Strategy
 
-How will the feature be tested? Where are the right “seams” for unit testing? Are there integration test concerns? Will manual testing be required, and who will carry that out at what cadence? How will coverage data be collected and processed?
+For discovery, unit tests uses real files to mock the file system, set the environment variables, and stubs shell execution. The corresponding `ILocator` APIs are then called to verify if we're getting all the environments. For installation, we have unit tests to stub shell execution, active interpreter and verify the implementation.
