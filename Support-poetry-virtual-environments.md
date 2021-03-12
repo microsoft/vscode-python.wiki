@@ -24,7 +24,7 @@ Things we decided we need not address,
 ```
 <sanitized_env_name>-<cwd_hash>-py<major>.<micro>
 ```
-Implementation details behind `<sanitized_env_name>` and `<hash of cwd>` are too much to rely upon, so for our purposes the best we can do is verify if the pattern matches:
+Implementation details behind `<sanitized_env_name>` and `<cwd_hash>` are too much to rely upon, so for our purposes the best we can do is verify if the pattern matches:
 ```
 <anything>-<anything>-py<number>.<number>
 ```
