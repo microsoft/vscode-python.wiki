@@ -46,7 +46,7 @@ If this doesn't work well, we can follow other alternatives mentioned in the [sp
 Location for poetry environments is decided by the `virtualenvs.path` setting. It defaults to `{cache-dir}/virtualenvs` where `{cache-dir}` is another setting with its own defaults. Poetry looks at the following entries in order to get a setting,
 - **Environment variable:** Every setting key has an associated environment variable which begins with `POETRY_` ([more](https://python-poetry.org/docs/configuration/#using-environment-variables)). For eg. for the `virtualenvs.path` setting the environment variable to look into is `POETRY_VIRTUALENVS_PATH`.
 - **Local config:** Stored in `poetry.toml` which is located besides `pyproject.toml`.
-- **Global config:** Stored in in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
+- **Global config:** Stored in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
 
 _Unfortunately poetry CLI doesn't provide APIs individually query for these 3 types of configs._
 
