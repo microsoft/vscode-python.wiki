@@ -37,7 +37,7 @@ If this doesn't work well, we can follow other alternatives mentioned in the [sp
 - Environment folder is named `.venv`
 - One of the parent directories contain `pyproject.toml` which contains a poetry section.
     - We can directly run `poetry check` to verify this assumption. 
-    - If running command for every `.venv`-named folder turns out to be expensive, look for `pyproject.toml` file in the current workspace folder. If found, read the file and see if contains the string `[tool.poetry]`.
+    - If running command for every `.venv`-named folder turns out to be expensive, look for `pyproject.toml` file alongside the `.venv` folder. If found, read the file and see if contains the string `[tool.poetry]`.
 
 ### Discovery
 
