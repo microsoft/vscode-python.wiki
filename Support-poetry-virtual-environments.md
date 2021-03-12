@@ -88,12 +88,16 @@ Use identifier, `pyvenv.cfg` files and other utils to get type, version and othe
 ## Special Considerations
 
 We're depending on certain internal implementation details of poetry where appropriate poetry CLI is not available:
-- The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`.
-- Location and name of global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
-- Location and name of local config file: `poetry.toml`.
-- Default value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting.
+- The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`. 
 
-All the locations are different per OS, with different environment variables to rely upon.
+    **Possible resolution:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we a similar feature for poetry we need not rely on the internal env naming pattern.
+- For every OS, location and name of
+    - global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
+    - local config file: `poetry.toml`.
+
+    **Possible resolution:** Current [`poetry config`](https://python-poetry.org/docs/cli/#config) commands allow us to get the final value of the setting. Having commands to query for local and global settings separately would help here.
+
+- Default location value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting for each OS.
 
 ## Telemetry and Experimentation
 
