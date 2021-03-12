@@ -91,7 +91,7 @@ We're depending on certain internal implementation details of poetry where appro
     - global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
     - local config file: `poetry.toml`.
 
-    **Possible resolution:** Current [`poetry config`](https://python-poetry.org/docs/cli/#config) commands allow us to get the final value of the setting. Having commands to query for local and global settings separately would help here.
+    **Possible resolution:** Current [`poetry config`](https://python-poetry.org/docs/cli/#config) commands only allow us to get the final value of the setting. Having commands to query for local and global settings separately would help here.
 
 - Default location value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting for each OS.
 
