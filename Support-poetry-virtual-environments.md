@@ -20,8 +20,6 @@ Things we decided we need not address,
 
 **Global poetry environments**
 
-_Poetry environments doesn't have a [`.project` file equivalent like Pipenv](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created; hence we can't say for sure whether it's poetry environment by just looking at the environment path._
-
 - Our best guess is to use the environment name pattern which Global poetry environments follow, as evident from [the code](https://github.com/python-poetry/poetry/blob/cddd6759f707d5a9d4865d07fddb0ff8107670e3/poetry/utils/env.py#L746) here:
 ```
 <sanitized_env_name>-<cwd_hash>-py<major>.<micro>
@@ -48,8 +46,6 @@ Location for poetry environments is decided by the `virtualenvs.path` setting. I
 - **Local config:** Stored in `poetry.toml` which is located besides `pyproject.toml`.
 - **Global config:** Stored in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
 - **Default value**
-
-_Unfortunately poetry CLI doesn't provide APIs individually query for these 3 types of configs._
 
 We have two locators to search for all these locations for,
 
@@ -85,12 +81,12 @@ Use identifier, `pyvenv.cfg` files and other utils to get type, version and othe
 
 * **installModule**: Use `poetry add --dev <moduleName>` to install dev tools. Add `--allow-prereleases` for packages for which released version is not available yet. ([Example, black](https://github.com/microsoft/vscode-python/issues/5756))
 
-## Special Considerations
+## Special Considerations and possible poetry asks
 
 We're depending on certain internal implementation details of poetry where appropriate poetry CLI is not available:
 - The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`. 
 
-    **Possible resolution:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we a similar feature for poetry we need not rely on the internal env naming pattern.
+    **Possible resolution:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we have a similar feature for poetry we need not rely on the internal env naming pattern.
 - For every OS, location and name of
     - global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
     - local config file: `poetry.toml`.
@@ -98,6 +94,7 @@ We're depending on certain internal implementation details of poetry where appro
     **Possible resolution:** Current [`poetry config`](https://python-poetry.org/docs/cli/#config) commands allow us to get the final value of the setting. Having commands to query for local and global settings separately would help here.
 
 - Default location value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting for each OS.
+
 
 ## Telemetry and Experimentation
 
