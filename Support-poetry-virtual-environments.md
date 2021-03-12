@@ -63,20 +63,24 @@ We have two locators to search for all these locations for,
 - **Workspace poetry locator**
     - Local `virtualenvs.path` setting
     - Local `cache-dir` setting
+    - Looks into `.venv` folder if it exists
 
-Use identifier and `pyvenv.cfg` files to get version and other details. Each locator extends `FSWatchingLocator` for file watching, and will use the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131)
+Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details. Each locator extends `FSWatchingLocator` for file watching, and uses the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131).
 
 ### Installer
 
+<img src="https://user-images.githubusercontent.com/13199757/110987563-205d9f80-8324-11eb-8629-b352f14da54f.png" width="400">
 
+It uses the existing [IModuleInstaller interface](https://github.com/microsoft/vscode-python/blob/74bc29d9673be065ff305fba815fa591c57af1c4/src/client/common/installer/types.ts#L11) which exposes two methods:
 
-## Alternative Considered
+* **isSupported**: Returns whether we can install dev tools using `poetry` for a particular resource. If the selected environment for the resource is the active poetry environment which was created for the resource, return true, otherwise return false. Steps,
 
-There is almost always more than one way to solve a problem. What alternatives were considered? Why did we choose the approach in this doc? This section is important to ensure we have done due diligence and considered alternatives. We would often look at space/time tradeoffs here, or constraints imposed by existing architecture or resulting from dependencies outside of our control.
+    * Get the associated poetry environment for the resource using `poetry env info -p` command.
+    * Verify if it's the same as the selected environment for the resource.
 
-## Architecture
+    Running command here is not expensive as we already have the extension activated, and this only happens after user-consent. But we can use [other alternatives](https://github.com/microsoft/vscode-python-internalbacklog/issues/86) if for some reason this doesn't work out. Users can specify the poetry executable to use using the `python.poetryPath` setting.
 
-What is the high-level architecture of the proposed solution? This is a good time to make sure we are not over-engineering and subscribing to pattern-it is. We can typically describe the architecture primarily in the form of one or more diagrams. See the C4 model for a good way to do this. Note that for a simpler component this section may not be required.
+* **installModule**: Use `poetry add --dev <moduleName>` to install dev tools. Add `--allow-prereleases` for packages for which released version is not available yet. ([Example, black](https://github.com/microsoft/vscode-python/issues/5756))
 
 ## APIs
 
