@@ -22,7 +22,7 @@ Things we decided we need not address,
 
 _Poetry environments doesn't have a [`.project` file equivalent like Pipenv](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created; hence we can't say for sure whether it's poetry environment by just looking at the environment path._
 
-- Global poetry environments follow a project name pattern, as evident from [the code](https://github.com/python-poetry/poetry/blob/cddd6759f707d5a9d4865d07fddb0ff8107670e3/poetry/utils/env.py#L746) here:
+- Our best guess is to use the environment name pattern which Global poetry environments follow, as evident from [the code](https://github.com/python-poetry/poetry/blob/cddd6759f707d5a9d4865d07fddb0ff8107670e3/poetry/utils/env.py#L746) here:
 ```
 <sanitized_env_name>-<cwd_hash>-py<major>.<micro>
 ```
