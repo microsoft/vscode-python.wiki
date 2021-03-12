@@ -53,7 +53,7 @@ We have two locators to search for all these locations for,
     - Env variable `POETRY_VIRTUALENVS_PATH`
     - Global `virtualenvs.path` setting
     
-    Now we look at `{cache-dir}/virtualenvs`, possible `{cache-dir}` values are,
+    Now we look at `{cache-dir}/virtualenvs`, possible `{cache-dir}` too look into:
     - Env variable `POETRY_CACHE_DIR`
     - Global `cache-dir` setting
     - [Default setting value based on OS](https://python-poetry.org/docs/configuration/#cache-dir-string)
