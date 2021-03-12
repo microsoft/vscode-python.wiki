@@ -16,17 +16,51 @@ Things we decided we need not address,
 
 ## Design
 
-### Identification
+### Identifier
 
-- Global poetry environments
-- Local poetry environments
+**Global poetry environments**
+
+_Poetry environments doesn't have a [`.project` file equivalent like Pipenv](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created; hence we can't say for sure whether it's poetry environment by just looking at the environment path._
+
+- Global poetry environments follow a project name pattern, as evident from [the code](https://github.com/python-poetry/poetry/blob/cddd6759f707d5a9d4865d07fddb0ff8107670e3/poetry/utils/env.py#L746) here: `<sanitized_env_name>-<hash of cwd>-py<major>.<micro>` version. Implementation details behind `<sanitized_env_name>` and `<hash of cwd>` are too much rely upon, so for our purposes the best we can do is verify if the pattern matches:
+```
+<anything>-<anything>-py<number>.<number>
+```
+- Should be a `virtualenv`/`venv` type environment.
+
+If this doesn't work well, we can follow other alternatives mentioned in the [spike](https://github.com/microsoft/vscode-python-internalbacklog/issues/84).
+
+**Local poetry environments**
+
+- Environment folder is named `.venv`
+- One of the parent directories contain `pyproject.toml` which contains a poetry section.
+    - We can directly run `poetry check` to verify this assumption. 
+    - If running command for every `.venv`-named folder turns out to be expensive (probably won't be), look for `pyproject.toml` file in the current workspace folder. (the correct thing would be to look up all the parent directories as well, but that is expensive). If found, read the file and see if contains the string `[tool.poetry]`.
 
 ### Discovery
 
-- Global poetry locator
-- Workspace poetry locator
+Location for poetry environments is decided by the `virtualenvs.path` setting. It defaults to `{cache-dir}/virtualenvs` where `{cache-dir}` is another setting with its own defaults. Poetry looks at the following entries in order to get a setting,
+- **Environment variable:** Every setting key has an associated environment variable which begins with `POETRY_` ([more](https://python-poetry.org/docs/configuration/#using-environment-variables)). For eg. for the `virtualenvs.path` setting the environment variable to look into is `POETRY_VIRTUALENVS_PATH`.
+- **Local config:** Stored in `poetry.toml` which is located besides `pyproject.toml`.
+- **Global config:** Stored in in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
 
-Each locator extends `FSWatchingLocator` for file watching, and will use the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131)
+_Unfortunately poetry doesn't allow us individually query for these 3 types of configs._
+
+We have two locators to search for all these locations for,
+
+- **Global poetry locator**:
+    - Env variable `POETRY_VIRTUALENVS_PATH`
+    - Global `virtualenvs.path` setting
+    
+    Now we look at `{cache-dir}/virtualenvs`, possible `{cache-dir}` values are,
+    - Env variable `POETRY_CACHE_DIR`
+    - Global `cache-dir` setting
+    - [Default setting value based on OS](https://python-poetry.org/docs/configuration/#cache-dir-string)
+- **Workspace poetry locator**
+    - Local `virtualenvs.path` setting
+    - Local `cache-dir` setting
+
+Use identifier and `pyvenv.cfg` files to get version and other details. Each locator extends `FSWatchingLocator` for file watching, and will use the existing [`ILocator` interface](https://github.com/microsoft/vscode-python/blob/ddf3b3fbe3c72e39481318fef8328428e5642186/src/client/pythonEnvironments/base/locator.ts#L131)
 
 ### Installer
 
@@ -38,7 +72,7 @@ There is almost always more than one way to solve a problem. What alternatives w
 
 ## Architecture
 
-What is the high-level architecture of the proposed solution? This is a good time to make sure we are not over-engineering and subscribing to pattern-itis. We can typically describe the architecture primarily in the form of one or more diagrams. See the C4 model for a good way to do this. Note that for a simpler component this section may not be required.
+What is the high-level architecture of the proposed solution? This is a good time to make sure we are not over-engineering and subscribing to pattern-it is. We can typically describe the architecture primarily in the form of one or more diagrams. See the C4 model for a good way to do this. Note that for a simpler component this section may not be required.
 
 ## APIs
 
