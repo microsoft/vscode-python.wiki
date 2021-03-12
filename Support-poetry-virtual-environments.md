@@ -77,9 +77,11 @@ Use identifier, `pyvenv.cfg` files and other utils to get type, version and othe
     * Get the associated poetry environment for the resource using `poetry env info -p` command.
     * Verify if it's the same as the selected environment for the resource.
 
-    Running command here is not expensive as we already have the extension activated, and this only happens after user-consent. But we can use [other alternatives](https://github.com/microsoft/vscode-python-internalbacklog/issues/86) if for some reason this doesn't work out. Users can specify the poetry executable to use using the `python.poetryPath` setting.
+    Running command here is not expensive as we already have the extension activated, and this only happens after user-consent. But we can use [other alternatives](https://github.com/microsoft/vscode-python-internalbacklog/issues/86) if for some reason this doesn't work out.
 
 * **installModule**: Use `poetry add --dev <moduleName>` to install dev tools. Add `--allow-prereleases` for packages for which released version is not available yet. ([Example, black](https://github.com/microsoft/vscode-python/issues/5756))
+
+Note that users can specify the poetry executable to use using the `python.poetryPath` setting.
 
 ## Special Considerations and possible poetry asks
 
