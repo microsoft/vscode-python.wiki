@@ -35,7 +35,7 @@ If this doesn't work well, we can follow other alternatives mentioned in the [sp
 **Local poetry environments**
 
 - Environment folder is named `.venv`
-- The directory alongside the `.venv` folder `pyproject.toml` which is valid and contains a poetry section. We can either,
+- The `pyproject.toml` alongside the `.venv` folder is valid and contains a poetry section. We can either,
     - Run `poetry check` to verify this assumption. 
     - Directly look for `pyproject.toml` file alongside the `.venv` folder. If found, read the file and see if contains the string `[tool.poetry]`. Or to be more strict, we can parse the `toml` file using using npm package [toml](https://www.npmjs.com/package/toml) and get the key `tool.poetry` instead.
 
