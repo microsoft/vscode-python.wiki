@@ -1,7 +1,7 @@
 ## Motivation
 
 <!--What problem are we trying to solve and how do is this tied to our business objectives? Why do we think this particular feature is going to further the objectives?-->
-Support for poetry environments is currently our [highest upvoted feature request on github](https://github.com/microsoft/vscode-python/issues/8372). It attempts to solve problems with all predating tools to manage Python packages: virtualenv, pip, pipenv, etc by being an all-in-one tool, and hence is becoming increasingly popular.
+Support for poetry environments is currently our [highest upvoted feature request on GitHub](https://github.com/microsoft/vscode-python/issues/8372). The extension attempts to solve problems with all popular tools used to manage Python packages: virtualenv, pip, pipenv, etc. by being an all-in-one tool, and hence is becoming increasingly popular. Thus adding Poetry support to the extension makes sense.
 
 ## Scope
 
@@ -10,9 +10,9 @@ Support for poetry environments is currently our [highest upvoted feature reques
 - Identify if a provided custom interpreter path belongs to a Poetry environment
 - Install dev tools using Poetry when related poetry environment is selected
 
-Things we decided we need not address,
-- **Activate environment using poetry CLI:** `poetry shell` command is similar to `pipenv shell`, which has its issues [#4404](https://github.com/microsoft/vscode-python/issues/4404). Besides, we don't need to activate these environments via poetry, as it manages `venv`/`virtualenv` environments which can directly be activated using the activate scripts.
-- **Run scripts using poetry CLI:** `poetry run` command can be useful to run scripts if for some reason activating poetry environment doesn't work properly. But that is not the case observed with these environments for now, so we need not use it.
+Things we decided we need not address:
+- **Activate environment using poetry CLI:** `poetry shell` command is similar to `pipenv shell`, which has its issues [#4404](https://github.com/microsoft/vscode-python/issues/4404). Besides, we don't need to activate these environments via poetry, as it manages `venv`/`virtualenv` environments which can directly be activated using the pre-existing activation scripts.
+- **Run scripts using poetry CLI:** `poetry run` command can be useful to run scripts if for some reason activating poetry environment doesn't work properly. But that is not the case observed with virtual/Poetry environments for now, so we need not use it.
 
 ## Design
 
