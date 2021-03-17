@@ -49,7 +49,7 @@ Our hypothesis is that users likely don’t use poetry environments created for 
 
 We have one workspace locator which looks into each workspace folder:
 - Run [`poetry env list`](https://python-poetry.org/docs/managing-environments/#listing-the-environments-associated-with-the-project) to list all environment associated with the folder.
-- Unfortunately there's a poetry bug due to which `poetry env list` doesn't list the local activated `.venv` folder in some cases. So for now we also explicitly look for interpreters in `.venv` folder if it exists.
+- Unfortunately there's a poetry bug due to which `poetry env list` sometimes doesn't list all envs. It misses out the local activated `.venv` folder in some cases. So for now we also explicitly look for interpreters in `.venv` folder if it exists.
 
 Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details.
 
@@ -75,11 +75,13 @@ Note that users can specify the poetry executable to use using the `python.poetr
 ## Special Considerations and possible poetry asks
 
 We're depending on certain internal implementation details of poetry where appropriate poetry CLI is not available:
-- The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`. 
+- The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`. Also, name of local `.venv` folder for identification.
 
-    **Possible ask:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we have a similar feature for poetry we need not rely on the internal env naming pattern.
+    **Possible resolution:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we have a similar feature for poetry we need not rely on the internal env naming pattern.
 
-- Name of local `.venv` folder.
+- Name of local `.venv` folder for discovery.
+
+    **Possible resolution:** Ask poetry to fix the poetry bug mentioned in the discovery section.
 
 ## Telemetry and Experimentation
 
