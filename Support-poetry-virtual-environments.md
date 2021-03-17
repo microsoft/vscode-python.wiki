@@ -36,33 +36,20 @@ If this doesn't work well, we can follow other alternatives mentioned in the [sp
 
 - Environment folder is named `.venv`
 - The `pyproject.toml` alongside the `.venv` folder is valid and contains a poetry section. We can either,
-    - Run `poetry check` to verify this assumption. 
-    - Directly look for `pyproject.toml` file alongside the `.venv` folder. If found, read the file and see if contains the string `[tool.poetry]`. Or to be more strict, we can parse the `toml` file using using npm package [toml](https://www.npmjs.com/package/toml) and get the key `tool.poetry` instead.
+    - Read the `pyproject.toml` and see if contains the string `[tool.poetry]`. To be more strict, we can parse the `toml` file using using npm package [toml](https://www.npmjs.com/package/toml) and get the key `tool.poetry` instead. <br> Note we cannot use [`poetry check`](https://python-poetry.org/docs/cli/#check) command as that also checks parent directories for `pyproject.toml` files, when we only need to check the current directory.
+    - Or we can run `poetry env info -p` with `cwd` set to the folder containing `.venv`. That should return the path to the `.venv` folder.
 
-  Running command for every `.venv`-named folder should not be much expensive, so we use `poetry check` command for now.
+Running command for every `.venv`-named folder should not be much expensive, so we use `poetry env info` command for now.
 
 ### Discovery
 
-Location for poetry environments is decided by the `virtualenvs.path` setting. It defaults to `{cache-dir}/virtualenvs` where `{cache-dir}` is another setting with its own defaults. Poetry looks at the following entries in order to get a setting,
-- **Environment variable:** Every setting key has an associated environment variable which begins with `POETRY_` ([more](https://python-poetry.org/docs/configuration/#using-environment-variables)). For eg. for the `virtualenvs.path` setting the environment variable to look into is `POETRY_VIRTUALENVS_PATH`.
-- **Local config:** Stored in `poetry.toml` which is located besides `pyproject.toml`.
-- **Global config:** Stored in [these locations](https://python-poetry.org/docs/configuration/#configuration), in a file named `config.toml`. Parse file using npm package [toml](https://www.npmjs.com/package/toml) to get the setting value.
-- **Default value**
+Our hypothesis is that users likely don’t use poetry environments created for other folders when choosing environment for the current folder (poetry itself doesn’t provide CLI to do that). It only makes sense to use poetry CLI for installation, activation etc. if the selected poetry environment was created for the workspace. Hence for now, we choose to only discovery poetry environments associated with the active projects.
 
-We have two locators to search for all these locations for,
+> In case this assumption changes in the future, we can follow [this alternative](https://github.com/microsoft/vscode-python-internalbacklog/issues/72#issuecomment-800695728) to discover all poetry environments regardless of opened workspaces.
 
-- **Global poetry locator**:
-    - Env variable `POETRY_VIRTUALENVS_PATH`
-    - Global `virtualenvs.path` setting
-    
-    Now we look at `{cache-dir}/virtualenvs`, possible `{cache-dir}` to look into:
-    - Env variable `POETRY_CACHE_DIR`
-    - Global `cache-dir` setting
-    - [Default setting value based on OS](https://python-poetry.org/docs/configuration/#cache-dir-string)
-- **Workspace poetry locator**
-    - Local `virtualenvs.path` setting
-    - Local `cache-dir` setting
-    - Looks into `.venv` folder if it exists
+We have one workspace locator which looks into each workspace folder:
+- Run [`poetry env list`](https://python-poetry.org/docs/managing-environments/#listing-the-environments-associated-with-the-project) to list all environment associated with the folder.
+- Unfortunately there's a poetry bug due to which `poetry env list` doesn't list the local activated `.venv` folder in some cases. So for now we also explicitly look for interpreters in `.venv` folder if it exists.
 
 Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details.
 
@@ -90,19 +77,13 @@ Note that users can specify the poetry executable to use using the `python.poetr
 We're depending on certain internal implementation details of poetry where appropriate poetry CLI is not available:
 - The way global environment directories are named: `<anything>-<anything>-py<number>.<number>`. 
 
-    **Possible resolution:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we have a similar feature for poetry we need not rely on the internal env naming pattern.
-- For every OS, location and name of
-    - global config file: [`config.toml`](https://python-poetry.org/docs/configuration/#configuration).
-    - local config file: `poetry.toml`.
+    **Possible ask:** Pipenv environments have a [`.project` file](https://github.com/pypa/pipenv/blob/v2018.6.25/CHANGELOG.rst#features--improvements), using which we can locate the project for which the current environment is created. If we have a similar feature for poetry we need not rely on the internal env naming pattern.
 
-    **Possible resolution:** Current [`poetry config`](https://python-poetry.org/docs/cli/#config) commands only allow us to get the final value of the setting. Having commands to query for local and global settings separately would help here.
-
-- Default location value of [`cache-dir`](https://python-poetry.org/docs/configuration/#cache-dir-string) setting for each OS.
-
+- Name of local `.venv` folder.
 
 ## Telemetry and Experimentation
 
-Except for `poetry check`, we do not run additional commands for discovery. So it should be just like locators and doesn't require specific telemetry. Success of the feature can be measured along with other locators using the `pythonDiscoveryModule` experiment.
+We need not acquire doesn't require any specific telemetry for poetry locator that we don't gather for other locators. Success of the feature can be measured along with other locators using the `pythonDiscoveryModule` experiment.
 
 ## Testing Strategy
 
