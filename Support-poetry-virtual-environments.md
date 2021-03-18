@@ -38,7 +38,7 @@ If this doesn't work well, we can follow other alternatives mentioned in the [sp
 - The `pyproject.toml` alongside the `.venv` folder is valid and contains a poetry section. We can either,
     - Read the `pyproject.toml` and see if contains the string `[tool.poetry]`. To be more strict, we can parse the `toml` file using using npm package [toml](https://www.npmjs.com/package/toml) and get the key `tool.poetry` instead. <br> Note we cannot use [`poetry check`](https://python-poetry.org/docs/cli/#check) command as that also checks parent directories for `pyproject.toml` files, when we only need to check the current directory.
     - Or we can run `poetry env info -p` with `cwd` set to the folder containing `.venv`. That should return the path to the `.venv` folder, which automatically validates the toml file.
-
+- Poetry configuration allows local virtual environments. This can automatically be verified using the command.
 Running command for every `.venv`-named folder should not be much expensive, so we use `poetry env info` command for now.
 
 ### Discovery
