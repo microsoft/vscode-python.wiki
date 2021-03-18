@@ -5,3 +5,5 @@
 ## [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 
 ## [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
+
+## [TensorBoard in VS Code](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
