@@ -22,7 +22,7 @@ Things we decided we need not address:
 
 - Our best guess is to use the environment name pattern which Global poetry environments follow, as evident from [the code](https://github.com/python-poetry/poetry/blob/cddd6759f707d5a9d4865d07fddb0ff8107670e3/poetry/utils/env.py#L746) here:
 ```
-<sanitized_env_name>-<cwd_hash>-py<major>.<micro>
+<sanitized_project_name>-<cwd_hash>-py<major>.<micro>
 ```
 Implementation details behind `<sanitized_env_name>` and `<cwd_hash>` are too much to rely upon, so for our purposes the best we can do is verify if the pattern matches:
 ```
