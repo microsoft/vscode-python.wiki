@@ -1,7 +1,7 @@
 ## Motivation
 
 <!--What problem are we trying to solve and how do is this tied to our business objectives? Why do we think this particular feature is going to further the objectives?-->
-Support for poetry environments is currently our [highest upvoted feature request on GitHub](https://github.com/microsoft/vscode-python/issues/8372). The extension attempts to solve problems with all popular tools used to manage Python packages: virtualenv, pip, pipenv, etc. by being an all-in-one tool, and hence is becoming increasingly popular. Thus adding Poetry support to the extension makes sense.
+Support for poetry environments is currently our [highest upvoted feature request on GitHub](https://github.com/microsoft/vscode-python/issues/8372). Poetry attempts to solve problems with all predating tools used to manage Python packages: virtualenv, pip, pipenv, etc. by being an all-in-one tool, and hence is becoming increasingly popular. Thus adding Poetry support to the extension makes sense.
 
 ## Scope
 
