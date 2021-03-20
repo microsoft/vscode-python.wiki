@@ -2,7 +2,8 @@ The Python extension often uses A/B testing for new features. To see if you are 
 
 You can check [this list](https://github.com/microsoft/vscode-python/blob/c91b4142b6efe220aca932d7f27fd6ec178dadc2/package.json#L1073) to see which experiments you can opt-out from, and [this list](https://github.com/microsoft/vscode-python/blob/c91b4142b6efe220aca932d7f27fd6ec178dadc2/package.json#L1057) to see the ones you can opt-into. 
 
-# Experiment - DeprecatePythonPath
+# Experiments
+## DeprecatePythonPath
 Hi👋 If you're one of the random people chosen in this experiment, this page is for you. We encourage you to provide feedback.
 
 ## TL;DR
