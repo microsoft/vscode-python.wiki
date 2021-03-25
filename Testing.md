@@ -1,11 +1,16 @@
-[![codecov](https://codecov.io/gh/microsoft/vscode-python/branch/main/graph/badge.svg)](https://codecov.io/gh/microsoft/vscode-python)
-
 # Guidelines
 
-- **Do** write tests against a live system as much as possible.
-- **Do not** use mocks if you can avoid it; they tend to lead to tests that are brittle in the face of refactoring.
-- **Do not** use stubs if you can help it; better to test real code than fake code.
-- **Do** test for the outcome of running code; if your tests would break if you refactored the underlying code then your test is too coupled to the implementation.
+## Terminology
+
+- **unit test** (`*.unit.test.ts`): testing a unit of _behaviour_ (not units of _code_)
+- **integration test** (`*.test.ts`): testing multiple units of behaviour and how they work together
+- **smoke test** (`*.smoke.test.ts`): testing a usage scenario
+- **test plan**: what to [test manually](https://github.com/microsoft/vscode-python/blob/main/.github/test_plan.md) due to not being covered by the above types of tests
+
+## Details
+
+- Testing against external systems? Preference is (in order): [live system, fake, stub, mock](https://martinfowler.com/articles/mocksArentStubs.html)
+- Test the _outcome_, **not** the implementation (i.e. if I were to refactor all private code, no tests should break)
 
 # Running tests
 
