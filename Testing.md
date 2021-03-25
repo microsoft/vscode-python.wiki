@@ -7,10 +7,12 @@
 - **smoke test** (`*.smoke.test.ts`): testing a usage scenario
 - **test plan**: what to [test manually](https://github.com/microsoft/vscode-python/blob/main/.github/test_plan.md) due to not being covered by the above types of tests
 
-## Details
+## Expectations
 
 - Testing against external systems? Preference is (in order): [live system, fake, stub, mock](https://martinfowler.com/articles/mocksArentStubs.html)
 - Test the _outcome_, **not** the implementation (i.e. if I were to refactor all private code, no tests should break)
+- All code has _a_ test at one of the levels outlined in the Terminology section
+- Experiments have tests (you do not need to test all permutations of experiments being on/off, though)
 
 # Running tests
 
