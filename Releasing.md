@@ -1,4 +1,4 @@
-Overall steps for releasing are covered in the
+The steps for releasing are covered in the
 [release plan](https://github.com/Microsoft/vscode-python/labels/release%20plan)
 ([template](https://github.com/Microsoft/vscode-python/blob/main/.github/release_plan.md)).
 
