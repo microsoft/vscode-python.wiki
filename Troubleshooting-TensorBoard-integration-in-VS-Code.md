@@ -22,4 +22,4 @@ If:
 This may be due to a MIME type misconfiguration and is also tracked as https://github.com/tensorflow/tensorboard/issues/3077. You can verify if this is your problem by running the following code in a shell:
 > python -c "import mimetypes; print(list(mimetypes.guess_type('index.js')))"
 
-If the output is anything other than `application/javascript`, the most common cause is that some other application has added an incorrect mimetype to the Windows registry as part of its installation process. The fix in this case would be to look for a key "Content Type" with value "text/plain" under the Computer\HKEY_CLASSES_ROOT\.js registry hive.
+If the output is anything other than `application/javascript`, the most common cause is that some other application has added an incorrect mimetype to the Windows registry as part of its installation process. The fix in this case would be to look for and delete the "Content Type" key with value "text/plain" under the Computer\HKEY_CLASSES_ROOT\.js registry hive.
