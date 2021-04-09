@@ -1,3 +1,19 @@
+# Purpose
+
+The design doc documents the high level implementation strategy and key design and architectural decisions with emphasis on the trade-offs that were considered during those decisions.
+
+Design docs fulfill a number of functions in the software development lifecycle, such as:
+
+- Early identification of design issues when making changes is still cheap.
+- Achieving consensus around a design in the organization.
+- Ensuring consideration of cross-cutting concerns like security.
+- Scaling knowledge of senior engineers into the organization.
+- Create an "organizational memory" around design decisions.
+- Show the "big picture" within the "bigger picture"
+- Help new team members ramp up faster
+
+_Design docs should not be “busy work”, but should be used appropriately to serve the needs outlined above. If there is an obvious and simple solution to a problem, it probably doesn’t need a design doc. If there are multiple alternatives and the choice is not obvious, or there are risks associated with any particular choice, it is worth documenting the decisions that were made and why._
+
 # Template
 
 ***
