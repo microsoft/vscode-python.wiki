@@ -10,4 +10,5 @@
 # Usage
 - [Documentation](https://aka.ms/pvsc-docs)
 ## Troubleshooting
+- [A/B experiments](https://github.com/microsoft/vscode-python/wiki/AB-Experiments)
 - [TensorBoard integration](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
