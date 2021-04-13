@@ -6,4 +6,5 @@
 
 ## [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
 
-## [TensorBoard in VS Code](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
+## Troubleshooting
+- [TensorBoard integration](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
