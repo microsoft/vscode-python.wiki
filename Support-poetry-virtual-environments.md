@@ -81,7 +81,7 @@ We're depending on certain internal implementation details of poetry where appro
 
 - Name of local `.venv` folder for discovery.
 
-    **Possible resolution:** Ask poetry to fix [poetry-issues-3939](https://github.com/python-poetry/poetry/issues/3939) mentioned in the discovery section.
+    **Possible resolution:** Wait for poetry to fix [poetry-issues-3939](https://github.com/python-poetry/poetry/issues/3939) mentioned in the discovery section.
 
 ## Telemetry and Experimentation
 
