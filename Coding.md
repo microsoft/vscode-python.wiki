@@ -22,7 +22,7 @@
 
 - Add comments to explain **non-obvious decisions**, or **contextual knowledge** that can be forgotten.
 - Conciseness is important.
-- Comment should start with an uppercase letter, and end with a period.
+- Comment should start with an uppercase letter, and end with a period (i.e. be complete sentences).
 - If a question can be answered by looking at the code, a comment is probably unnecessary.
 - A comment should answer "Why was this done this way?" two years down the line. If it doesn't, it is probably unnecessary, or should be rewritten.
 - If some logic depends on external factors or tools, a comment capturing the assumptions made at implementation time may be useful. 
