@@ -49,7 +49,7 @@ Our hypothesis is that users likely don’t use poetry environments created for 
 
 We have one workspace locator which looks into each workspace folder:
 - Run [`poetry env list`](https://python-poetry.org/docs/managing-environments/#listing-the-environments-associated-with-the-project) to list all environment associated with the folder.
-- Unfortunately there's a poetry bug due to which `poetry env list` sometimes doesn't list all envs. It misses out the local activated `.venv` folder in some cases. So for now we also explicitly look for interpreters in `.venv` folder if it exists.
+- Unfortunately there's a [poetry bug](https://github.com/python-poetry/poetry/issues/3939) due to which `poetry env list` sometimes doesn't list all envs. It misses out the local activated `.venv` folder in some cases. So for now we also explicitly look for interpreters in `.venv` folder if it exists.
 
 Use identifier, `pyvenv.cfg` files and other utils to get type, version and other details.
 
@@ -81,7 +81,7 @@ We're depending on certain internal implementation details of poetry where appro
 
 - Name of local `.venv` folder for discovery.
 
-    **Possible resolution:** Ask poetry to fix the poetry bug mentioned in the discovery section.
+    **Possible resolution:** Ask poetry to fix [poetry-issues-3939](https://github.com/python-poetry/poetry/issues/3939) mentioned in the discovery section.
 
 ## Telemetry and Experimentation
 
