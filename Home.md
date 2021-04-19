@@ -11,6 +11,6 @@ This wiki is focused on documenting the development of the extension. It is brok
 
 If a wiki page cannot be reached via links from this page then it should be considered orphaned and thus out-of-date.
 
-## [Contributing](https://github.com/microsoft/vscode-python/wiki/Contributing)
+## Contributing
 
-Pages in this section pertain to someone contributing to the extension, both internal and external to the team. If you want to create a [pull request](https://github.com/microsoft/vscode-python/pulls) for the extension, then these are the pages you should read.
+Pages in this section of the sidebar pertain to someone contributing to the extension, both internal and external to the team. If you want to create a [pull request](https://github.com/microsoft/vscode-python/pulls) for the extension, then these are the pages you should read.
