@@ -53,8 +53,8 @@ For those who do want to add this setting to version control, you can use the `p
 
 **Q: How do I add myself to the experiment?**
 
-**A:** You can opt in to this functionality by adding the following line to your User settings. First, run Preferences: Open Settings (JSON) and then, once you’ve added the line, reload the window by running Developer: Reload Window.
-"python.experiments.optInto": ["DeprecatePythonPath - experiment"]
+**A:** You can opt in to this functionality by adding the following line to your User settings. First, run `Preferences: Open Settings (JSON)` and then, once you’ve added the line, reload the window by running `Developer: Reload Window`.
+"python.experiments.optInto": ["pythonDeprecatePythonPath"]
 
 
 **Q: How do I report a problem I’m having with this experiment?** 
