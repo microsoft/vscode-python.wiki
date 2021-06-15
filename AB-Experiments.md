@@ -11,13 +11,13 @@ Hi👋 If you're one of the random people chosen in this experiment, this page i
 ## TL;DR
 In short,
 
-- The python.pythonPath setting is no longer used by the Python extension. 
-- A new optional setting python.defaultInterpreterPath is introduced in the user and workspace scope, from which the extension will read the value when loading a project for the first time.  
-- Changes to the python.defaultInterpreterPath will not be picked up by the Python extension once an interpreter is already selected for the workspace. The extension will also not set nor change the value of this setting, it will only read from it.   
+- The `python.pythonPath` setting is no longer used by the Python extension. 
+- A new optional setting `python.defaultInterpreterPath` is introduced in the user and workspace scope, from which the extension will read the value when loading a project for the first time.  
+- Changes to the `python.defaultInterpreterPath` will not be picked up by the Python extension once an interpreter is already selected for the workspace. The extension will also not set nor change the value of this setting, it will only read from it.   
 - A VSCode internal storage is introduced which will now store the interpreter settings in the workspace & workspace folder scope. i.e workspace settings are no longer stored in settings.json/.code-workspace, but an internal storage. 
-  - You can change the value stored in workspace settings using Python: Select Interpreter command. 
+  - You can change the value stored in workspace settings using `Python: Select Interpreter` command. 
   - See the Python output channel to check the value of the interpreter selected. 
-  - You can clear the value stored using `Python: Clear Workspace Interpreter` Setting command. 
+  - You can clear the value stored using `Python: Clear Workspace Interpreter Setting` command. 
 
 ## Description
 The `pythonDeprecatePythonPath` experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult.  
