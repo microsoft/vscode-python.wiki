@@ -25,7 +25,6 @@ The `pythonDeprecatePythonPath` experiment changes how the Python extension stor
 For those who do want to add this setting to version control, you can use the `python.defaultInterpreterPath` setting instead, which the Python the extension will read values from when loading the project for the first time. Changes to this value are not dynamically picked up, i.e. changes to this setting after an interpreter has already been selected on a workspace will not be applied. The Python extension will also not add this setting nor modify its value at any point.  
 
 ## Experience
-With the DeprecatePythonPath experiment the experience around setting and storing the interpreter path has changed in the following ways: 
 
 •	The path to the workspace interpreter will now be stored in VS Code’s persistent storage instead of the `settings.json` file. 
 
