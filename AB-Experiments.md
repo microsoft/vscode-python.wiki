@@ -19,10 +19,8 @@ In short,
   - See the Python output channel to check the value of the interpreter selected. 
   - You can clear the value stored using `Python: Clear Workspace Interpreter` Setting command. 
 
-_**Note this means that you'll no longer be able to share or commit the workspace interpreter setting (formerly known as `python.pythonPath` setting). Please look at the [FAQ](https://github.com/microsoft/vscode-python/wiki/AB-Experiments#faq) on how to opt out of this experiment if you need to.**_
-
 ## Description
-The pythonDeprecatePythonPath experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult.  
+The `pythonDeprecatePythonPath` experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult.  
 
 For those who do want to add this setting to version control, you can use the `python.defaultInterpreterPath` setting instead, which the Python the extension will read values from when loading the project for the first time. Changes to this value are not dynamically picked up, i.e. changes to this setting after an interpreter has already been selected on a workspace will not be applied. The Python extension will also not add this setting nor modify its value at any point.  
 
