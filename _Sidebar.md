@@ -3,7 +3,6 @@
 - [Coding](https://github.com/microsoft/vscode-python/wiki/Coding)
 - [Testing](https://github.com/microsoft/vscode-python/wiki/Testing)
 - [Submitting a pull request](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request)
-- [Contributor License Agreement](https://github.com/microsoft/vscode-python/wiki/Contributor-License-Agreement)
 
 ## [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 
