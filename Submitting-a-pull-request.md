@@ -1,0 +1,7 @@
+Before we can accept a pull request from you, you'll need to sign a [Contributor License Agreement (CLA)](https://github.com/microsoft/vscode-python/wiki/Contributor-License-Agreement). It is an automated process and you only need to do it once.
+
+To enable us to quickly review and accept your pull requests, always create one pull request per issue and [link the issue](https://github.blog/2011-10-12-introducing-issue-mentions/) in the pull request description. If there is no preexisting issue for your pull request, go ahead and create one.
+
+Be sure to follow our [coding guidelines](https://github.com/microsoft/vscode-python/wiki/Coding#guidelines) and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible.
+
+Last but not least, add a [news entry](https://github.com/microsoft/vscode-python/tree/main/news#entries) to your pull request with a one-line description of the change you are introducing. We use these news entries to populate our [changelog](https://github.com/microsoft/vscode-python/blob/main/CHANGELOG.md), so remember to thank yourself for your time and contribution.
