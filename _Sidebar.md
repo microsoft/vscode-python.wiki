@@ -2,6 +2,7 @@
 ## Contributing
 - [Coding](https://github.com/microsoft/vscode-python/wiki/Coding)
 - [Testing](https://github.com/microsoft/vscode-python/wiki/Testing)
+- [Contributor License Agreement](https://github.com/microsoft/vscode-python/wiki/Contributor-License-Agreement)
 
 ## [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 
