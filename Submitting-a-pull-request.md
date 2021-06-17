@@ -1,6 +1,14 @@
-Before we can accept a pull request from you, you'll need to sign a [Contributor License Agreement (CLA)](https://github.com/microsoft/vscode-python/wiki/Contributor-License-Agreement). It is an automated process and you only need to do it once.
+# Contributor License Agreement
 
-To enable us to quickly review and accept your pull requests, always create one pull request per issue and [link the issue](https://github.blog/2011-10-12-introducing-issue-mentions/) in the pull request description. If there is no preexisting issue for your pull request, go ahead and create one.
+Before we can accept a pull request from you, you'll need to sign a [Contributor License Agreement (CLA)](https://cla.opensource.microsoft.com/). This is a one-time requirement for Microsoft projects in GitHub. You can read more about [Contribution License Agreements](https://en.wikipedia.org/wiki/Contributor_License_Agreement) on Wikipedia.
+
+However, you don't have to do this up-front. You can simply clone, fork, and submit your pull-request as usual.
+
+When your pull-request is created, it is checked by a CLA bot, which will tell you how to sign a CLA if necessary. Once you have signed it, all future pull-requests will not require you to sign a new CLA.
+
+# Creating a pull request
+
+To enable us to quickly review and accept your pull requests, always open one pull request per issue and [link the issue](https://github.blog/2011-10-12-introducing-issue-mentions/) in the pull request description. If there is no preexisting issue for your pull request, go ahead and create one.
 
 Be sure to follow our [coding guidelines](https://github.com/microsoft/vscode-python/wiki/Coding#guidelines) and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible.
 
