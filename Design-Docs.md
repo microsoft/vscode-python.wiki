@@ -56,3 +56,4 @@ How will the feature be tested? Where are the right “seams” for unit testing
 
 - [Interpreter and Environment Discovery](https://github.com/microsoft/vscode-python/wiki/Interpreter-and-Environment-Discovery)
 - [Support poetry virtual environments](https://github.com/microsoft/vscode-python/wiki/Support-poetry-virtual-environments)
+- [Sort environments by assumed usefulness](https://github.com/microsoft/vscode-python/wiki/Sort-environments-by-assumed-usefulness)
