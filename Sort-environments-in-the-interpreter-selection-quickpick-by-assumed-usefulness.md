@@ -56,8 +56,8 @@ Environment types will be labeled as follow:
 |-------------------|---------------------------|
 | venv              | Local/Globally-installed  |
 | Conda             | Globally-installed        |
-| Virtualenv        | Globally-installed        |
-| Virtualenvwrapper | Globally-installed        |
+| virtualenv        | Globally-installed        |
+| virtualenvwrapper | Globally-installed        |
 | Pipenv            | Globally-installed        |
 | Poetry            | Globally-installed        |
 | pyenv             | Global                    |
