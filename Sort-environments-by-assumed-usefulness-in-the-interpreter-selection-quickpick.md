@@ -1,8 +1,8 @@
-This is a design document for the new environment sorting logic we will implement ([#16520](https://github.com/microsoft/vscode-python/issues/16520)).
+This is a design document for a new environment sorting logic for the quickpick that appears when selecting an interpreter ([#16520](https://github.com/microsoft/vscode-python/issues/16520)).
 
 # Motivation
 
-Currently, environments are sorted by Python version > architecture (if any) > company name (if any). This hampers discoverability, and we believe that sorting them  with the most useful ones at the top will improve the environment selection experience.
+Currently, environments are sorted by Python version > architecture (if any) > company name (if any). This hampers discoverability, and we believe that sorting them with the most useful ones at the top will improve the environment selection experience.
 
 "Usefulness" would be determined by environment type:
 - Local environments (e.g. `venv`) will be closest to the top of the quickpick;
