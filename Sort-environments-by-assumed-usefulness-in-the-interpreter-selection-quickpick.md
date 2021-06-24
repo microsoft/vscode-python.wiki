@@ -79,6 +79,8 @@ No externally-facing APIs will be exposed.
 
 This sorting algorithm will be gated behind an experiment, so we can see how it impacts our current metrics. Since we know that we want to roll out this change to all users (instead of just testing hypotheses), the experiment will have a quick progression.
 
+No new telemetry will be added as part of this work.
+
 # Testing Strategy
 
 Unit tests will be written for the comparison function. Tests should also be added to `interpreterSelector.getSuggestions` to make sure that the sorting logic works for both experiment groups.
