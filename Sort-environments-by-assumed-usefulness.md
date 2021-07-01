@@ -84,3 +84,125 @@ No new telemetry will be added as part of this work.
 # Testing Strategy
 
 Unit tests will be written for the comparison function. Tests should also be added to `interpreterSelector.getSuggestions` to make sure that the sorting logic works for both experiment groups.
+
+# Appendix: Interpreter auto-selection
+
+Autoselection happens when `InterpreterAutoSelectionService.autoSelectInterpreter` (in [src/client/interpreter/autoSelection/index.ts](https://github.com/microsoft/vscode-python/blob/362eb34cafcbc513919eb4d78ea0521a0ed6738a/src/client/interpreter/autoSelection/index.ts)) is called.
+
+As part of the sorting update, we are also going to change the way auto-selection works, so as to use a similar logic. This would only be visible in the first session ever with a workspace though, since afterwards we would have cached interpreters and a value stored in persistent state with the interpreter that was auto-selected for this workspace.
+
+## What does InterpreterAutoSelectionService do?
+
+The code:
+```ts
+    public async autoSelectInterpreter(resource: Resource): Promise<void> {
+        const key = this.getWorkspacePathKey(resource);
+        if (!this.autoSelectedWorkspacePromises.has(key)) {
+            const deferred = createDeferred<void>();
+            this.autoSelectedWorkspacePromises.set(key, deferred);
+            await this.initializeStore(resource);
+            await this.clearWorkspaceStoreIfInvalid(resource);
+            await this.userDefinedInterpreter.autoSelectInterpreter(resource, this);
+            this.didAutoSelectedInterpreterEmitter.fire();
+            Promise.all(this.rules.map((item) => item.autoSelectInterpreter(resource))).ignoreErrors();
+            deferred.resolve();
+        }
+        return this.autoSelectedWorkspacePromises.get(key)!.promise;
+    }
+```
+1. Check if the auto-selection mechanism for this workspace has been triggered before;
+1. If yes -> return the deferred promise attached to it;
+1. If not, create a deferred promise and start the auto-selection mechanism:
+   1. Remove any (in-session) cached information about the workspace;
+   1. If there is a globally preferred interpreter and it has been fetched ("global" interpreter set as a default for no workspace), exit early. If not, fetch it from the persistent store, and if the file path from this value doesn't exist update the persistent store to `undefined`;
+   1. Kick off auto-selection rules with the settings rule first: If in the `DeprecatePythonPath` experiment retrieve the value of `python.defaultInterpreterPath`, otherwise `python.pythonPath`. If the value returned is not `python`, exit early;
+   1. Fire a `didAutoSelectedInterpreterEmitter` event 
+   1. Wait for all rules to resolve in the following order:
+      1. Settings rule in 3.iii.; 
+      1. Check workspace interpreters: If there are workspace values for `python.defaultInterpreterPath`/`python.pythonPath` (in experiment or not), exit early. Else, find all workspace interpreters, sort them by version and pick the most recent one;
+      1. Check cached interpreters: Check if the system, current path and windows registry rules have cached interpreters, and if that's the case pick the most recent one if it's more recent than the globally preferred interpreter from 3.ii.;
+      1. Check current path: Find Python interpreters on known paths (either interpreters of type `PythonEnvSource.PathEnvVar` or the `CURRENT_PATH_SERVICE` locator if not in the discovery experiment), and pick the most recent one if it's more recent than the globally preferred interpreter from 3.ii.;
+      1. Check Windows registry: If on Windows, get the interpreters in the Windows registry, and pick the most recent one if it's more recent than the globally preferred interpreter from 3.ii.;
+      1. Check system: Go all in and retrieve all interpreters, filter out virtualenv, venv and pipenv environments, and pick the most recent one if it's more recent than the globally preferred interpreter from 3.ii.;
+   1.  Resolve the deferred promise
+
+## Where is it called?
+- [ExtensionActivationManager.activate](https://github.com/microsoft/vscode-python/blob/362eb34cafcbc513919eb4d78ea0521a0ed6738a/src/client/activation/activationManager.ts#L57-L65):
+
+```ts
+    public async activate(): Promise<void> {
+        await this.initialize();
+        // Activate all activation services together.
+        await Promise.all([
+            Promise.all(this.singleActivationServices.map((item) => item.activate())),
+            this.activateWorkspace(this.activeResourceService.getActiveResource()),
+        ]);
+        await this.autoSelection.autoSelectInterpreter(undefined);
+    }
+```
+
+- [ExtensionActivationManager.activateWorkspace](https://github.com/microsoft/vscode-python/blob/362eb34cafcbc513919eb4d78ea0521a0ed6738a/src/client/activation/activationManager.ts#L68-L87), which is also called inside `ExtensionActivationManager.activate` above:
+
+```ts
+    public async activateWorkspace(resource: Resource): Promise<void> {
+        const key = this.getWorkspaceKey(resource);
+        if (this.activatedWorkspaces.has(key)) {
+            return;
+        }
+        this.activatedWorkspaces.add(key);
+
+        if (this.experiments.inExperimentSync(DeprecatePythonPath.experiment)) {
+            await this.interpreterPathService.copyOldInterpreterStorageValuesToNew(resource);
+        }
+
+        // Get latest interpreter list in the background.
+        this.interpreterService.getInterpreters(resource).ignoreErrors();
+
+        await sendActivationTelemetry(this.fileSystem, this.workspaceService, resource);
+
+        await this.autoSelection.autoSelectInterpreter(resource);
+        await Promise.all(this.activationServices.map((item) => item.activate(resource)));
+        await this.appDiagnostics.performPreStartupHealthCheck(resource);
+    }
+```
+
+- [InterpreterDisplay.updateDisplay](https://github.com/microsoft/vscode-python/blob/199275c9345318bc1bf3747ce07d6bac70f16388/src/client/interpreter/display/index.ts#L77-L86):
+
+```ts
+    private async updateDisplay(workspaceFolder?: Uri) {
+        const interpreterPath = this.configService.getSettings(workspaceFolder)?.pythonPath;
+        if (!interpreterPath || interpreterPath === 'python') {
+            await this.autoSelection.autoSelectInterpreter(workspaceFolder); // Block on this only if no interpreter selected.
+        }
+        const interpreter = await this.interpreterService.getActiveInterpreter(workspaceFolder);
+        this.currentlySelectedWorkspaceFolder = workspaceFolder;
+        if (interpreter) {
+            this.statusBar.color = '';
+            this.statusBar.tooltip = this.pathUtils.getDisplayName(interpreter.path, workspaceFolder?.fsPath);
+```
+
+### Other public auto-selection methods, events and interfaces
+
+- IInterpreterAutoSelectionProxyService and its implementation InterpreterAutoSelectionProxyService: Proxy class set up so there are no circular dependencies between get autoselected interpreter <-> config settings, until the auto-selection service gets instantiated
+   - `registerInstance?(instance: IInterpreterAutoSelectionProxyService)`: Register auto-selection service instance so that calls are made instead of short-circuiting to `undefined` in the proxy
+   - `setWorkspaceInterpreter(resource: Uri, interpreter: PythonEnvironment | undefined)`: Update persistent state value for a given workspace path 
+- onDidChangeAutoSelectedInterpreter event: Self-explanatory
+- `getAutoSelectedInterpreter(resource: Resource)`: Self-explanatory
+- `setGlobalInterpreter(interpreter: PythonEnvironment | undefined)`: Save interpreter data with no workspace path
+
+## How do we implement the new auto-selection algorithm?
+
+### What is the new logic?
+
+New auto-selection logic:
+- If there's a cached auto-selected interpreter -> use it and exit
+- If there are cached interpreters (not the first session in this workspace) -> sort them, pick the first one and exit
+- If not, we already fire all the locators, so wait for their response, sort the interpreters, pick the first one and exit
+
+### Architecture
+
+In the InterpreterAutoSelectionService class, the content of the `autoSelectInterpreter` method needs to change depending on whether we are in the sorting experiment or not:
+   - Move current logic in its own private method
+   - Add separate private method for new logic
+
+Remember to add tests.
