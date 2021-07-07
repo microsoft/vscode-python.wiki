@@ -5,8 +5,8 @@ This is a design document for a new environment sorting logic for the quickpick 
 Currently, environments are sorted by Python version > architecture (if any) > company name (if any). This hampers discoverability, and we believe that sorting them with the most useful ones at the top will improve the environment selection experience.
 
 "Usefulness" would be determined by environment type:
-- Local environments (e.g. `venv`) will be closest to the top of the quickpick;
-- Globally-installed environments (e.g. `$WORK_ON` or `conda`) will follow;
+- Local environments (same path as the workspace root) will be closest to the top of the quickpick;
+- Globally-installed environments (e.g. `$WORK_ON` or `conda`, but basically anything not local) will follow;
 - Global installs (e.g. `/usr/bin/python3.9`) will be last.
 
 Within each category, sort by Python versions in descending order (most recent first), with some Conda-related special cases:
