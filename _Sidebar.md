@@ -1,5 +1,6 @@
 # Development
 ## Contributing
+- [Issue Management](https://github.com/microsoft/vscode-python/wiki/Issue-Management)
 - [Coding](https://github.com/microsoft/vscode-python/wiki/Coding)
 - [Testing](https://github.com/microsoft/vscode-python/wiki/Testing)
 - [Submitting a pull request](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request)
