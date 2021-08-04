@@ -169,15 +169,8 @@ Once we code freeze for a release, we need to verify that everything is working 
 
 ## Verifying bugfixes and features
 
-For each bugfix and feature that lands into the `main` branch, a test item issue should be created. That issue should:
+We use VS Code's releasing testing procedure. This entails:
 
-1. Have a [`type-test item`](https://github.com/microsoft/vscode-python/labels/type-test%20item) label
-1. Step-by-step instructions of how to get set up to verify the change (including explicitly calling our OS requirements)
-1. If a bugfix, instructions on how to verify the bug has been fixed
-1. If a feature, instructions on how to exercise and use the new feature
-
-Screenshots and/or videos demonstrating what is expected are encouraged; anything to help make it easier for the tester to be successful in verifying the work rather than struggle with other details. See the [`testplan-item` label from VS Code](https://github.com/microsoft/vscode/issues?q=label%3Atestplan-item+is%3Aclosed) for examples.
-
-## Test Plan
-
-On top of verifying each bugfix and feature that was added to a release is working, we also need to make sure no pre-existing work broke. As such, we should go through the [test plan](https://github.com/microsoft/vscode-python/blob/main/.github/test_plan.md) per supported OS to make sure everything is functioning appropriately.
+1. [Writing test plan items[(https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features.
+2. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) any bugs fixed in this release.
+3. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) simple features added in this release.
