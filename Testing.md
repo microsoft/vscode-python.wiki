@@ -171,6 +171,6 @@ Once we code freeze for a release, we need to verify that everything is working 
 
 We use VS Code's releasing testing procedure. This entails:
 
-1. [Writing test plan items[(https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features.
+1. [Writing test plan items](https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features.
 2. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) any bugs fixed in this release.
 3. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) simple features added in this release.
