@@ -171,6 +171,8 @@ Once we code freeze for a release, we need to verify that everything is working 
 
 We use VS Code's releasing testing procedure during their [endgame](https://github.com/microsoft/vscode/wiki/Development-Process#end-game). This entails:
 
-1. [Writing test plan items](https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features.
-2. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) any bugs fixed in this release.
-3. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) simple features added in this release.
+1. [Writing test plan items](https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features (w/ the TPI having the [`testplan-item` label](https://github.com/microsoft/vscode-python/labels/testplan-item) and the issue it is for having the [`on-testplan` label](https://github.com/microsoft/vscode-python/labels/on-testplan))
+2. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) any [bugs](https://github.com/microsoft/vscode-python/labels/bug) fixed in this release.
+3. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) simple features added in this release (w/ the [`verification-needed` label](https://github.com/microsoft/vscode-python/labels/verification-needed))
+
+What this means is all of the issues included in the [milestone](https://github.com/microsoft/vscode-python/milestones) should have a [`bug`](https://github.com/microsoft/vscode-python/labels/bug), [`verification-needed`](https://github.com/microsoft/vscode-python/labels/verification-needed), or [`on-testplan`](https://github.com/microsoft/vscode-python/labels/on-testplan) label.
