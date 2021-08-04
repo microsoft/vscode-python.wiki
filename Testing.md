@@ -169,7 +169,7 @@ Once we code freeze for a release, we need to verify that everything is working 
 
 ## Verifying bugfixes and features
 
-We use VS Code's releasing testing procedure. This entails:
+We use VS Code's releasing testing procedure during their [endgame](https://github.com/microsoft/vscode/wiki/Development-Process#end-game). This entails:
 
 1. [Writing test plan items](https://github.com/microsoft/vscode/wiki/Writing-Test-Plan-Items) (TPIs) for large features.
 2. [Verifying](https://github.com/microsoft/vscode/wiki/Issue-Tracking#verification) any bugs fixed in this release.
