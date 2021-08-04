@@ -26,5 +26,5 @@ Issues can be closed if:
 1. The issue cannot be reproduced.
 1. The OP did not respond to a request for more information.
 1. We have chosen **not** to pursue a feature request.
-1. A feature has been implemented for the next release.
-1. A bug has been fixed in the next release.
+1. A feature has been implemented for the next release and has been added to the appropriate milestone (the issue is expected to also have either the [`on-testplan`](https://github.com/microsoft/vscode-python/labels/on-testplan) or [`verification-needed`](https://github.com/microsoft/vscode-python/labels/verification-needed) label applied as appropriate **before** we reach endgame week; see [release testing](https://github.com/microsoft/vscode-python/wiki/Testing#testing-a-release) for details)
+1. A bug has been fixed in the next release and has been added to the appropriate milestone.
