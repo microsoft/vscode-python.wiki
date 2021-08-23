@@ -11,6 +11,6 @@ As such, we are dropping Jedi 0.17 both to not cause our users to file issues up
 Because [Python 2.7 is no longer maintained](https://www.python.org/doc/sunset-python-2/) since January 2020, we strongly suggest you to upgrade your code to Python 3 as soon as you can.  You can follow [this guide](https://docs.python.org/3/howto/pyporting.html) -- which was written by one of our team members -- to learn how you can port your Python 2 code to Python 3.
 
 
-# What can I do if I'm still on Python2.7?
+# What can I do if I'm still on Python 2.7?
 
 For auto-completion, you can turn off auto-completions, or select [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) as your language server as it may provide a good experience if the code is compatible enough with Python 3.  We will continue to support selecting Python 2.7 as an interpreter in your workspace. For tools that keep support for Python 2.7 in their actively maintained version, we will continue to support using them with Python 2.7.
