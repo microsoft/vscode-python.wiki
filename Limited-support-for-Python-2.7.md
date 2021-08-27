@@ -1,6 +1,6 @@
 # What's happening
 
-Starting with the 2021.10 release of the Python extension, we will know longer ship support for Jedi 0.17 which is how we directly provided auto-complete support for Python 2.7 users. We will also be removing support for ctags and rope at the same time.
+Starting with the 2021.10 release of the Python extension, we will no longer ship support for Jedi 0.17 which is how we directly provided auto-complete support for Python 2.7 users. We will also be removing support for ctags and rope at the same time.
 
 # Why?
 
