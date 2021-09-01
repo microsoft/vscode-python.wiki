@@ -44,7 +44,7 @@ Bugs can be closed if:
 1. The `feature-request` label is added.
 1. The appropriate `area` label is added.
 1. A determination is made whether the team wants to accept the suggestion, outright, adding `needs PR` or `needs proposal` if it is.
-1. If the team isn't ready to necessarily accept a feature request, `needs feedback` is added and a comment detailing what is required for an issue to be re-considered for acceptance is left.
+1. If the team isn't ready to necessarily accept a feature request, `needs community feedback` is added and a comment detailing what is required for an issue to be re-considered for acceptance is left.
 
 ### Implementing
 
