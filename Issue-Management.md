@@ -55,4 +55,4 @@ Bugs can be closed if:
 ### Closing
 
 1. We have chosen **not** to pursue a feature request based on community feedback.
-1. A feature has been implemented for the next release and has been added to the appropriate milestone (the issue is expected to also have either the [`on-testplan`](https://github.com/microsoft/vscode-python/labels/on-testplan) or [`verification-needed`](https://github.com/microsoft/vscode-python/labels/verification-needed) label applied as appropriate **before** we reach endgame week; see [release testing](https://github.com/microsoft/vscode-python/wiki/Testing#testing-a-release) for details)
+1. A feature has been implemented for the next release and has been added to the appropriate [milestone](https://github.com/microsoft/vscode-python/milestones) (the issue is expected to also have either the [`on-testplan`](https://github.com/microsoft/vscode-python/labels/on-testplan) or [`verification-needed`](https://github.com/microsoft/vscode-python/labels/verification-needed) label applied as appropriate **before** we reach endgame week; see [release testing](https://github.com/microsoft/vscode-python/wiki/Testing#testing-a-release) for details)
