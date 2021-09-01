@@ -2,6 +2,8 @@
 
 Starting with the 2021.10 release of the Python extension, we will no longer ship support for Jedi 0.17 which is how we directly provided auto-complete support for Python 2.7 users. We will also be removing support for ctags and rope at the same time.
 
+We also expect debugging support for Python 2.7 to end starting in 2022.
+
 # Why?
 
 [Jedi 0.17.2](https://github.com/davidhalter/jedi/releases/tag/v0.17.2) was the last release of Jedi which supported Python 2.7 and it was released on 2020-07-17 (over a year ago); [Jedi 0.18](https://github.com/davidhalter/jedi/releases/tag/v0.18.0) then came out on 2020-12-25. Since that time we have begun using (and contributing to) [jedi-language-server](https://github.com/pappasam/jedi-language-server) which puts Jedi behind [LSP](https://microsoft.github.io/language-server-protocol/). This has given Jedi users better performance, refactoring, navigation.
