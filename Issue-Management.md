@@ -26,7 +26,7 @@ Every issue in the repository should:
 
 1. If a fix requires investigation, it will have the `needs spike` label.
 1. Once a solution is decided upon, the bug will have the `needs PR` label.
-1. Scheduling a fix will be based on how many users are affected, is there a workaround and how arduous is it, difficulty of the fix, etc.
+1. When the bug is scheduled to be fixed, it is added to the appropriate [milestone](https://github.com/microsoft/vscode-python/milestones).
 
 ### Closing
 
@@ -50,7 +50,7 @@ Bugs can be closed if:
 
 1. If `needs proposal` is on the feature request then a discussion needs to occur to decide how to implement the request.
 1. Once a solution is agreed upon, the `needs PR` label is added.
-1. A feature request will be scheduled to implementation based on number of users who will benefit, difficulty of implementing, etc.
+1. When a feature is scheduled to be worked on it is added to the appropriate [milestone](https://github.com/microsoft/vscode-python/milestones).
 
 ### Closing
 
