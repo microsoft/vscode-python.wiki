@@ -1,6 +1,7 @@
 Python extension tries to provide project-wide IntelliSense, but that is not possible in some cases. Only Partial Intellisense via Pylance is provided in those cases, it means:
 - Extension is limited to working only with your currently opened files.
 - If Jedi is explicitly selected as language server, no IntelliSense is provided.
+- Any other feature of the extension other than IntelliSense is not available.
 
 This can happen in a few instances:
 
