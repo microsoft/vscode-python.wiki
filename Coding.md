@@ -30,6 +30,8 @@
 
 # Building
 
+Do note that building the extension is to discover compiler issues, not to specifically [launch the extension in a Development Extension Host window](https://code.visualstudio.com/api/get-started/your-first-extension) (press F5).
+
 ```shell
 git clone https://github.com/microsoft/vscode-python
 cd vscode-python
