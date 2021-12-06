@@ -16,7 +16,7 @@ number for backwards-compatibility. In 2020, the extension switched to
 having the the major version be the year of release, the minor version the
 release count for that year, and the build number is a number that increments
 for every build.
-For example the first release made in 2020 is `2020.1.<build number>`.
+For example, the first release made in 2022 will be `2020.0.<build number>`.
 
 # Building
 
