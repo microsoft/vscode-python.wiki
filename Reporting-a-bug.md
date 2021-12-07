@@ -1,0 +1,32 @@
+# Desktop
+
+## The extension loads
+
+1. Run the `Python: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
+2. Notice the new window that looks something like the following:
+
+![Screenshot of the "Report Issue" window opened via the `Python: Report Issue...` command](https://user-images.githubusercontent.com/54418/145110420-811310d5-323a-4bf3-be6d-52810ec51e4e.png)
+
+3. Fill in the details of the bug where there are `XXX` markers (you will have a chance to add screenshots and GIFs momentarily).
+4. Click the green `Create on GitHub` button.
+5. Attach any screenshots or GIFs to help explain the bug you are experiencing.
+6. Submit the issue on GitHub.
+
+
+## The extension won't even start
+
+1. Run the `Help: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
+2. Notice the new window that looks something like the following:
+
+![Screenshot of the "Report Issue" window opened via the `Help: Report Issue...` command](https://user-images.githubusercontent.com/54418/145116178-a159d6b6-2811-4a71-9c3d-a93e002bf5ee.png)
+
+3. Set `File on` to `An extension`.
+4. Set `Extension` to `Python`.
+5. Fill in `Title` and `Steps to Reproduce`.
+6. Click the green `Create on GitHub` button.
+7. Add any screenshots or GIFs to the issue.
+8. Submit the issue on GitHub.
+
+# Web
+
+Create a new issue by following [this link](https://github.com/microsoft/vscode-python/issues/new/).
