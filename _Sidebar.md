@@ -1,16 +1,16 @@
+# Usage
+- [Documentation](https://aka.ms/pvsc-docs)
+- [Reporting a bug](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug)
+- [A/B experiments](https://github.com/microsoft/vscode-python/wiki/AB-Experiments)
+- [TensorBoard integration](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
+
+
 # Development
-## Contributing
+
 - [Issue Management](https://github.com/microsoft/vscode-python/wiki/Issue-Management)
 - [Coding](https://github.com/microsoft/vscode-python/wiki/Coding)
 - [Testing](https://github.com/microsoft/vscode-python/wiki/Testing)
 - [Submitting a pull request](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request)
+- [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
+- [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
 
-## [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
-
-## [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
-
-# Usage
-- [Documentation](https://aka.ms/pvsc-docs)
-## Troubleshooting
-- [A/B experiments](https://github.com/microsoft/vscode-python/wiki/AB-Experiments)
-- [TensorBoard integration](https://github.com/microsoft/vscode-python/wiki/Troubleshooting-TensorBoard-integration-in-VS-Code)
