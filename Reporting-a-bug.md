@@ -1,3 +1,13 @@
+# Choose your own 🐜 adventure!
+
+- VS Code on the desktop?
+  - Does the Python extension at least load?
+    - [Yes](#the-extension-loads)
+    - [No](#the-extension-wont-even-start)
+- VS Code on the web? (i.e. [vscode.dev](https://vscode.dev/) or [github.dev](https://github.dev/))
+  - [Yes](#web)
+- `raise RuntimeError("you should never reach here ...")`
+
 # Desktop
 
 ## The extension loads
