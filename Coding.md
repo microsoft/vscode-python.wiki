@@ -31,9 +31,13 @@ Always prefer to write Python code over TypeScript code. Not only does that give
 
 ### Formatting
 
-- Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/)
+Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Black](https://pypi.org/project/black/).
 
 ## TypeScript
+
+### Formatting
+
+Use [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
 
 ### Typing
 
