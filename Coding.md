@@ -11,14 +11,13 @@
 
 # Guidelines
 
-## Typing
+## General
 
-- **Do** lean into TypeScript's types; typing is good. 😄 
-- **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
-- **Do not** rely on the `!` operator, if possible; assume the typing is correct.
-- **Do** use `undefined` when necessary; **do not** use `null`.
+### Python or TypeScript?
 
-## Comments
+Always prefer to write Python code over TypeScript code. Not only does that give us more opportunity to use the extension ourself but it makes it easier for our users to contribute back.
+
+### Comments
 
 - Add comments to explain **non-obvious decisions**, or **contextual knowledge** that can be forgotten.
 - Conciseness is important.
@@ -27,6 +26,21 @@
 - A comment should answer "Why was this done this way?" two years down the line. If it doesn't, it is probably unnecessary, or should be rewritten.
 - If some logic depends on external factors or tools, a comment capturing the assumptions made at implementation time may be useful. 
 - If the comment refers to work that needs to be done, create an issue for it and link it in your comment.
+
+## Python
+
+### Formatting
+
+- Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/)
+
+## TypeScript
+
+### Typing
+
+- **Do** lean into TypeScript's types; typing is good. 😄 
+- **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
+- **Do not** rely on the `!` operator, if possible; assume the typing is correct.
+- **Do** use `undefined` when necessary; **do not** use `null`.
 
 # Building
 
