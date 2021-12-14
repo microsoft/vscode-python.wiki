@@ -33,6 +33,11 @@ Always prefer to write Python code over TypeScript code. Not only does that give
 
 Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Black](https://pypi.org/project/black/).
 
+### 3rd-party Packages
+
+- **Always** use `pip-compile --generate-hashes`.
+- Make sure all requirements files are named `requirements.txt`.
+
 ## TypeScript
 
 ### Formatting
@@ -45,6 +50,10 @@ Use [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.pretti
 - **Do not** silence ESLint warnings unnecessarily; have justifications as to why.
 - **Do not** rely on the `!` operator, if possible; assume the typing is correct.
 - **Do** use `undefined` when necessary; **do not** use `null`.
+
+### Third-party Packaging
+
+- Make sure in `packaging.json` that the `vscode` "engine" matches what `@types/vscode` is set to (and vice-versa).
 
 # Building
 
