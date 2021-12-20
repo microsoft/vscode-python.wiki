@@ -26,7 +26,7 @@
 ## The extension won't even start
 
 1. Run the `Help: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
-2. Notice the new window that looks something like the following:
+2. Notice the new window that looks something like the following (notice the empty "Steps to Reproduce" which separates this command from `Python: Report Issue...`):
 
 ![Screenshot of the "Report Issue" window opened via the `Help: Report Issue...` command](https://user-images.githubusercontent.com/54418/145116178-a159d6b6-2811-4a71-9c3d-a93e002bf5ee.png)
 
