@@ -19,7 +19,7 @@ In short,
       - You can change the value stored in workspace settings using `Python: Select Interpreter` command. 
       - See the Python output channel to check the value of the interpreter selected. 
       - You can clear the value stored using `Python: Clear Workspace Interpreter Setting` command.
-- At global scope, extension uses this setting to control the selected interpreter, and will pick up any changes made to it.
+- At global scope, extension uses `python.defaultInterpreterPath` to control the selected interpreter, and will pick up any changes made to it.
 
 ## Description
 The `pythonDeprecatePythonPath` experiment changes how the Python extension stores, and users set, the path to a Python interpreter for a given Workspace. Previously, the path to the interpreter was stored in the `python.pythonPath` setting, as specified in the `settings.json` file. However, this storage method caused problems for users that work on teams that don’t use the same OS, or simply work with interpreters that don’t share the same path. In these situations, the setting is not valid across the team, making the process of storing a project’s `settings.json` in version control difficult.  
