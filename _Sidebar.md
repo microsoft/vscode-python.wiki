@@ -13,4 +13,4 @@
 - [Submitting a pull request](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request)
 - [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 - [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
-
+- [SLAs](https://github.com/microsoft/vscode-python/wiki/SLAs)
