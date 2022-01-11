@@ -1,0 +1,19 @@
+All timelines are based on workdays and are exempt from vacations and holidays. Waiting on responses from people stops or r
+
+# 1 day
+
+- [Respond to requested changes](https://github.com/microsoft/vscode-python/pulls?q=is%3Apr+is%3Aopen+author%3A%40me+review%3Achanges_requested)
+- [Provide a code review](https://github.com/microsoft/vscode-python/pulls/review-requested/@me)
+
+# 1 week
+
+- [Respond to assigned PRs](https://github.com/microsoft/vscode-python/issues?q=is%3Aopen+assignee%3A%40me)
+
+# 1 month
+
+- [Triage issues](https://github.com/microsoft/vscode-python/issues?q=assignee%3A%40me+is%3Aopen+-label%3A%22info+needed%22)
+
+# 2 months
+
+- [Close assigned PRs](https://github.com/microsoft/vscode-python/issues?q=is%3Aopen+assignee%3A%40me)
+- [Keep or close feature requests awaiting community feedback](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+community+feedback%22)
