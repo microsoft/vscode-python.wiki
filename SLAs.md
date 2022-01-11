@@ -16,5 +16,5 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 
 # 2 months
 
-- [Close assigned PRs](https://github.com/microsoft/vscode-python/issues?q=is%3Aopen+assignee%3A%40me)
+- [Close assigned PRs](https://github.com/microsoft/vscode-python/pulls?q=is%3Aopen+assignee%3A%40me)
 - [Keep or close feature requests awaiting community feedback](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+community+feedback%22)
