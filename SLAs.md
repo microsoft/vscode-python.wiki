@@ -7,7 +7,7 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 
 # 1 week
 
-- [Respond to assigned PRs](https://github.com/microsoft/vscode-python/issues?q=is%3Aopen+assignee%3A%40me)
+- [Respond to assigned PRs](https://github.com/microsoft/vscode-python/pulls?q=is%3Aopen+assignee%3A%40me)
 - Update the iteration plan
 
 # 1 month
