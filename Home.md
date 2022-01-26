@@ -13,4 +13,4 @@ If a wiki page cannot be reached via links from this page then it should be cons
 
 ## Contributing
 
-Pages in this section of the sidebar pertain to someone contributing to the extension, both internal and external to the team. If you want to create a [pull request](https://github.com/microsoft/vscode-python/pulls) for the extension, then these are the pages you should read.
+Pages in this section of the sidebar pertain to someone contributing to the extension, both internal and external to the team. If you want to create a [pull request](https://github.com/microsoft/vscode-python/pulls) for the extension, read the pages and particularly the [coding guidelines](https://github.com/microsoft/vscode-python/wiki/Coding).
