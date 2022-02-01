@@ -1,7 +1,7 @@
 # Prerequisites
 
 1. [Node.js](https://nodejs.org/) 14.18 (Node 14 LTS)
-1. [Python](https://www.python.org/) 2.7 or later
+1. An [upstream-supported version](https://devguide.python.org/#status-of-python-branches) of [Python](https://www.python.org/)
 1. Windows, macOS, or Linux
 1. [Visual Studio Code](https://code.visualstudio.com/)
 1. The following VS Code extensions:
