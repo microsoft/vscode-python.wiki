@@ -14,7 +14,4 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 
 - [Triage issues](https://github.com/microsoft/vscode-python/issues?q=assignee%3A%40me+is%3Aopen+-label%3A%22info+needed%22)
 - Close [assigned PRs](https://github.com/microsoft/vscode-python/pulls?q=is%3Aopen+assignee%3A%40me) after inactivity
-
-# Release
-
 - Keep or close [feature requests awaiting community feedback](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+community+feedback%22+sort%3Acreated-asc) that are more than 60 days old
