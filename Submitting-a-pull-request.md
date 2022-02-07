@@ -8,7 +8,7 @@ When your pull-request is created, it is checked by a CLA bot, which will tell y
 
 # Creating a pull request
 
-To enable us to quickly review and accept your pull requests, always open one pull request per issue and [link the issue](https://github.blog/2011-10-12-introducing-issue-mentions/) in the pull request description. If there is no preexisting issue for your pull request, go ahead and create one.
+To enable us to quickly review and accept your pull requests, always open one pull request per issue and [link the issue](https://github.blog/2011-10-12-introducing-issue-mentions/) in the pull request description. If there is no preexisting issue for your pull request, go ahead and create one. Do note that if you do not discuss how you plan to solve the issue you do run the risk of us rejecting your PR over design considerations.
 
 Be sure to follow our [coding guidelines](https://github.com/microsoft/vscode-python/wiki/Coding#guidelines) and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible.
 
