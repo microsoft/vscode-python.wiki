@@ -14,4 +14,4 @@
 - [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 - [Releasing](https://github.com/microsoft/vscode-python/wiki/Releasing)
 - [SLAs](https://github.com/microsoft/vscode-python/wiki/SLAs)
-- [Python version support](https://github.com/microsoft/vscode-python/wiki/Python-version-support)
+- [Updating tooling support](https://github.com/microsoft/vscode-python/wiki/Updating-tooling-versions)
