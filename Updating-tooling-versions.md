@@ -34,5 +34,6 @@ We try to keep up with the latest stable release of TS that is supported by VS C
 
 We always try to keep pace with what VS Code ships with.
 
+- [ ] Update [.nvmrc](https://github.com/microsoft/vscode-python/blob/main/.nvmrc)
 - [ ] Update `.devDependencies."@types/node"` in [`package.json`](https://github.com/microsoft/vscode-python/blob/main/package.json)
 - [ ] Update the [wiki page on coding requirements](https://github.com/microsoft/vscode-python/wiki/Coding)
