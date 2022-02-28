@@ -12,7 +12,7 @@
 
 ## The extension loads
 
-1. Run the `Python: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) (**note**: the "Python" part of that command is important as this is **not** `Help: Report Issue...`; that's a different command!).
+1. Run the `Python: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) (**note**: the "Python" part of that command is **IMPORTANT** as this is **not** `Help: Report Issue...`; that's a different command!).
 2. Notice the new window that looks something like the following (the text in the "Steps to Reproduce" section may be different, but there will be _some_ text prefilled):
 
 ![Screenshot of the "Report Issue" window opened via the `Python: Report Issue...` command](https://user-images.githubusercontent.com/54418/145110420-811310d5-323a-4bf3-be6d-52810ec51e4e.png)
