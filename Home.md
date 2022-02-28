@@ -3,7 +3,7 @@
 * [VS Code Marketplace listing](https://aka.ms/pvsc-marketplace)
 * [Documentation](https://aka.ms/pvsc-docs)
 * [Help/Support](https://github.com/microsoft/vscode-python/discussions/categories/q-a)
-* [Report an issue](https://github.com/microsoft/vscode-python/issues)
+* [Report an issue](https://github.com/microsoft/vscode-python/issues) ([instructions on bug reporting](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug))
 
 # Development
 
