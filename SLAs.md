@@ -1,4 +1,4 @@
-All timelines are based on workdays and are exempt from vacations and holidays. Waiting on responses from people stops or resets the SLA.
+All timelines are based on workdays and are exempt from vacations and holidays. Waiting on responses from people pauses or resets the SLA as appropriate.
 
 # 1 day
 
