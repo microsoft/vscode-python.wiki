@@ -10,10 +10,10 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 - Acknowledge [triage issues](https://github.com/microsoft/vscode-python/issues?q=assignee%3A%40me+is%3Aopen+-label%3A%22info+needed%22)
 - Respond to [assigned PRs](https://github.com/microsoft/vscode-python/pulls?q=is%3Aopen+assignee%3A%40me)
 - Update the iteration plan
+- Keep or close [feature requests awaiting community feedback](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+community+feedback%22+sort%3Acreated-asc) that are more than 60 days old
 
 # 1 month
 
 - [Triage issues](https://github.com/microsoft/vscode-python/issues?q=assignee%3A%40me+is%3Aopen+-label%3A%22info+needed%22)
 - Close [assigned PRs](https://github.com/microsoft/vscode-python/pulls?q=is%3Aopen+assignee%3A%40me) after inactivity
 - Close or unlabel [`info needed` labels](https://github.com/Microsoft/vscode-python/issues?q=is%3Aopen+label%3A%22info+needed%22+sort%3Aupdated-asc) after 30 days
-- Keep or close [feature requests awaiting community feedback](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+community+feedback%22+sort%3Acreated-asc) that are more than 60 days old
