@@ -19,20 +19,26 @@ As part of the Python extension API for the Jupyter extension, we provide a way 
 Pylance classes
 
    - NodeLanguageServerAnalysisOptions: Provides a `LanguageClientOptions` object that will then be used by `NodeLanguageServerProxy` to start the language server
-   - NodeLanguageServerActivator: Creates and start the language server, make sure Pylance is installed, display an error message otherwise
-   - NodeLanguageClientFactory: Creates a language client, used in `NodeLanguageServerProxy.start()`
+   - NodeLanguageServerActivator: Higher-level class that makes sure Pylance is installed and displays an error message otherwise, and calls NodeLanguageServerManager to create and start the language server
    - NodeLanguageServerManager: Will dispose of everything, connect/disconnect to/from the middleware, register the command to restart the language server, and will call `NodeLanguageServerProxy.start()` to start it
+   - NodeLanguageClientFactory: Creates a language client, used in `NodeLanguageServerProxy.start()`
    - NodeLanguageServerProxy: Communicates directly with the language server
    - NodeLanguageServerFolderService: MPLS (language server that predates Pylance) remnants, currently only provides a helper function to retrieve the Pylance extension directory, which was necessary back when the MPLS had to be downloaded by the Python extension, instead of being a standalone extension
    - LanguageServerChangeHandler: Registers a handler for when extensions change, and displays a prompt to reload VS Code if Pylance just finished installing.
 
 Jedi classes
 
+JediLanguageServerActivator, JediLanguageServerAnalysisOptions, JediLanguageClientFactory and JediLanguageServerProxy have the same functionality as their Pylance counterparts. Since the Jedi language server is shipped with the Python extension, we don't need to listen for extension changes.
 
-Activation classes
+Activation and non-LS-specific classes
 
-
-
+- LanguageServerExtensionActivationService
+- ILanguageServerCache
+- RefCountedLanguageServer
+- ILanguageServerActivator
+- LanguageServerActivatorBase
+- LanguageClientMiddlewareBase
+- LanguageClientMiddleware
 
 ## Proposed design
 
