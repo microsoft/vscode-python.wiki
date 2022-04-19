@@ -16,29 +16,28 @@ As part of the Python extension API for the Jupyter extension, we provide a way 
 
 ### Existing classes and interfaces
 
-Pylance classes
+**Pylance classes**
 
-   - NodeLanguageServerAnalysisOptions: Provides a `LanguageClientOptions` object that will then be used by `NodeLanguageServerProxy` to start the language server
-   - NodeLanguageServerActivator: Higher-level class that makes sure Pylance is installed and displays an error message otherwise, and calls NodeLanguageServerManager to create and start the language server
+   - NodeLanguageServerAnalysisOptions: Class that implements `ILanguageServerAnalysisOptions`, provides an analysis options object that will be used by `NodeLanguageServerProxy` to start the language server
+   - NodeLanguageServerActivator: Higher-level class that makes sure Pylance is installed and displays an error message otherwise, and inherits from `LanguageServerActivatorBase`, which provides common behaviour to call the server manager to create and start the language server;
    - NodeLanguageServerManager: Will dispose of everything, connect/disconnect to/from the middleware, register the command to restart the language server, and will call `NodeLanguageServerProxy.start()` to start it
    - NodeLanguageClientFactory: Creates a language client, used in `NodeLanguageServerProxy.start()`
    - NodeLanguageServerProxy: Communicates directly with the language server
    - NodeLanguageServerFolderService: MPLS (language server that predates Pylance) remnants, currently only provides a helper function to retrieve the Pylance extension directory, which was necessary back when the MPLS had to be downloaded by the Python extension, instead of being a standalone extension
    - LanguageServerChangeHandler: Registers a handler for when extensions change, and displays a prompt to reload VS Code if Pylance just finished installing.
 
-Jedi classes
+**Jedi classes**
 
-JediLanguageServerActivator, JediLanguageServerAnalysisOptions, JediLanguageClientFactory and JediLanguageServerProxy have the same functionality as their Pylance counterparts. Since the Jedi language server is shipped with the Python extension, we don't need to listen for extension changes.
+JediLanguageServerAnalysisOptions, JediLanguageClientFactory, JediLanguageServerManager and JediLanguageServerProxy have the same functionality as their Pylance counterparts. Since the Jedi language server is shipped with the Python extension, we don't need to listen for extension changes, or check if any extension is installed, so JediLanguageServerActivator doesn't have add any extra behaviour outside of its parent class `LanguageServerActivatorBase`.
 
-Activation and non-LS-specific classes
+**Activation and other classes (not directly Jedi or Pylance-related)**
 
-- LanguageServerExtensionActivationService
-- ILanguageServerCache
-- RefCountedLanguageServer
-- ILanguageServerActivator
-- LanguageServerActivatorBase
-- LanguageClientMiddlewareBase
-- LanguageClientMiddleware
+- LanguageServerExtensionActivationService: Is called on extension activation since it implements `IExtensionActivationService`. Instantiates the LanguageServerChangeHandler, adds watchers to `workspaceService.onDidChangeConfiguration`, `workspaceService.onDidChangeWorkspaceFolders`, and `interpreterService.onDidChangeInterpreter` and is the outermost class that will start the language server creation and startup process. It also implements the `ILanguageServerCache` interface, which provides a `get` method to be injected in `JupyterExtensionIntegration`;
+- RefCountedLanguageServer: Implements `ILanguageServerActivator` like the LS-specific activators, but is only a wrapper around implemented activators (Jedi, Pylance and None). It is used in `LanguageServerExtensionActivationService` to keep track of language servers, so that we don't dispose of the servers too soon. Why would we dispose of them too soon? I don't know, probably because of some old manual tracking of the language server and/or something MPLS-related, since this part of the code has literally not been touched in 2 years;
+- ILanguageServerActivator: Interface implemented by all the `*Activator` classes, defines 3 methods: `start` (start the language server), `activate` (connect the language server manager to the middleware) and `deactivate` (disconnect);
+- LanguageServerActivatorBase: Abstract class that implements the `ILanguageServerActivator`, and that the Jedi and Pylance `*Activator` classes inherit from since it provides common behaviour;
+- LanguageClientMiddlewareBase: Implements the `Middleware` interface from `vscode-languageclient`, does middleware stuff (inserting telemetry calls), and is used when running Pylance in the browser;
+- LanguageClientMiddleware: Extends LanguageClientMiddlewareBase, and is used in the language server proxy classes;
 
 ## Proposed design
 
