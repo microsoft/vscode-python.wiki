@@ -10,8 +10,7 @@ This is a design document for the refactoring needed in order to not require a r
     - [Other classes](#other-classes)
 - [Proposed design](#proposed-design)
   - [General architecture](#general-architecture)
-  - [Activation flow](#activation-flow)
-  - [Language server change flow](#language-server-change-flow)
+  - [Considerations](#considerations)
 
 # Previous design
 
