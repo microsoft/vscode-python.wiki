@@ -110,7 +110,7 @@ All in all, this would mean the following for existing classes:
 
 ## Considerations
 
-- Multiroot workspaces: Similar to the current behaviour, one language server will be instantiated per workspace folder, however it is not currently possible to have different language server types per workspace folder;
+- Multiroot workspaces: Pylance has multi-root workspace awareness, while Jedi doesn't. As such, similar to the current behaviour, one language server will be instantiated per workspace folder when using Jedi, but not Pylance or nothing. Besides, it is not currently possible to have different language server types per workspace folder;
 - The original design extracted the Jedi language server in its own extension because it seemed that it would make things easier, hence the LanguageServerExtensionManager class named. However, it turned out to be possible to decouple the language server code from the dependency injection infrastructure, however the name stuck 😅 
 - Make sure the language servers still work on the web (vscode.dev, github.dev), and that we didn't break the integration with the Jupyter  
  extension;
