@@ -40,7 +40,9 @@ As part of the Python extension API for the Jupyter extension, we provide a way 
 
 ### Jedi classes
 
-JediLanguageServerAnalysisOptions, JediLanguageClientFactory, JediLanguageServerManager and JediLanguageServerProxy have the same functionality as their Pylance counterparts. Since the Jedi language server is shipped with the Python extension, we don't need to listen for extension changes, or check if any extension is installed, so JediLanguageServerActivator doesn't have add any extra behaviour outside of its parent class `LanguageServerActivatorBase`.
+JediLanguageServerAnalysisOptions, JediLanguageClientFactory, JediLanguageServerManager and JediLanguageServerProxy have the same functionality as their Pylance counterparts. 
+
+Since the Jedi language server is shipped with the Python extension, we don't need to listen for extension changes, or check if any extension is installed, so JediLanguageServerActivator doesn't have add any extra behaviour outside of its parent class `LanguageServerActivatorBase`.
 
 ### Other classes
 
@@ -55,9 +57,9 @@ Activation classes, and classes that are not directly Jedi or Pylance-related.
 
 # Proposed design
 
-The general idea of this refactoring is to not rely on dependency injection to register language server classes anymore, and instead enabling the extension to start and stop language servers on the fly.
+The general idea of this refactoring is to not rely on dependency injection to register language server classes anymore, and instead enable the extension to start and stop language servers on the fly.
 
-We can also simplify the reference counting part of the code, since it seems like remnants of old MPLS days, along with the `NodeLanguageServerFolderService` class, which functionality can be achieved using VS Code APIs.
+We can also simplify the reference counting part of the code, since it seems like remnants of old MPLS days, along with removing the `NodeLanguageServerFolderService` class, which functionality can be achieved using VS Code APIs.
 
 While we're at it, deprecated MPLS telemetry events and settings should also be removed.
 
@@ -65,13 +67,13 @@ While we're at it, deprecated MPLS telemetry events and settings should also be 
 
 This is the current dependency chain to start the language server:
 
-`LanguageServerExtensionActivationService` -> [Node|Jedi]LanguageServerActivator -> `[Node|Jedi]LanguageServerManager` -> `[Node|Jedi]LanguageServerProxy` -> `[Node|Jedi]LanguageClientFactory`
+`LanguageServerExtensionActivationService` -> `[Node|Jedi]LanguageServerActivator` -> `[Node|Jedi]LanguageServerManager` -> `[Node|Jedi]LanguageServerProxy` -> `[Node|Jedi]LanguageClientFactory`
 
-With all these classes being registered on extension load, and the server returned by the language server activator being wrapped in a `RefCountedLanguageServer` instance.
+All these classes are registered on extension load, and the server returned by the language server activator is wrapped in a `RefCountedLanguageServer` instance.
 
 The general architecture following this refactoring would be:
 
-`LanguageServerExtensionActivationService` -> `LanguageServerWatcher` -> `[Node|Jedi]LanguageServerExtensionManager` with references to a Proxy, ClientFactory and ServerManager
+`LanguageServerExtensionActivationService` -> `LanguageServerWatcher` -> `[Node|Jedi]LanguageServerExtensionManager`
 
 This would introduce 2 new interfaces:
 -   ILanguageServerWatcher
