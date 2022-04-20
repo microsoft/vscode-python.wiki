@@ -57,3 +57,4 @@ How will the feature be tested? Where are the right “seams” for unit testing
 - [Interpreter and Environment Discovery](https://github.com/microsoft/vscode-python/wiki/Interpreter-and-Environment-Discovery)
 - [Support poetry virtual environments](https://github.com/microsoft/vscode-python/wiki/Support-poetry-virtual-environments)
 - [Sort environments by assumed usefulness](https://github.com/microsoft/vscode-python/wiki/Sort-environments-by-assumed-usefulness)
+- [Remove the need to reload VS Code when switching language servers](https://github.com/microsoft/vscode-python/wiki/Remove-the-need-for-reloading-VS-Code-when-changing-language-servers)
