@@ -1,4 +1,4 @@
-This is a design document for the refactoring needed in order to not require a reload when updating the `python.languageServer` setting (issue: [18509](https://github.com/microsoft/vscode-python/issues/18509), PR: [#18884](https://github.com/microsoft/vscode-python/pull/18884)).
+This is a design document for the refactoring needed in order to not require a reload when updating the `python.languageServer` setting (issue: [#18509](https://github.com/microsoft/vscode-python/issues/18509), PR: [#18884](https://github.com/microsoft/vscode-python/pull/18884)).
 
 # Table of contents
 
@@ -59,7 +59,7 @@ The general idea of this refactoring is to not rely on dependency injection to r
 
 We can also simplify the reference counting part of the code, since it seems like remnants of old MPLS days, along with the `NodeLanguageServerFolderService` class, which functionality can be achieved using VS Code APIs.
 
-While we're here, old MPLS telemetry events and settings can also be removed.
+While we're at it, deprecated MPLS telemetry events and settings should also be removed.
 
 ## General architecture
 
@@ -88,34 +88,28 @@ The `ILanguageServerWatcher` interface would be implemented by a `LanguageServer
     -   If the setting or the interpreter changed, asks the LS extension manager to stop the current language server and dispose of it
     -   Instantiates a new LS extension manager, asks if the LS can be started, and starts it
 
-_TODO_
 
 The `ILanguageServerExtensionManager` interface would be implemented by all possible language server options (that would be Jedi, Node/Pylance and None), and would have the following responsibilities:
 
--   Exposes:
-    -   startLS
-    -   stopLS
-    -   canStartLS: throw error + display prompt
--   Responsibilities:
-    -   create analysis options instead of delegating to a subclass (jedi analysis options require a couple of DI deps, so pass the service container to the constructor)
-    -   instantiate proxy subclass
-    -   instantiate server manager subclass
-    -   instantiate client factory subclass
+-   Exposes public methods that will be called by the `ILanguageServerWatcher` implementation:
+    -   startLanguageServer(): Promise<void> 
+    -   stopLanguageServer(): void
+    -   canStartLanguageServer(): boolean
+    -   languageServerNotAvailable(): Promise<void>, called by the watcher if `canStartLanguageServer` returns false
+    -   dispose(): void
+-   Instantiates all language server dependencies: Analysis options, proxy, server manager and client factory.
 
 All in all, this would mean the following for existing classes:
 
 -   LanguageServerActivationService gets trimmed down a lot, RefCountedLanguageServer disappears
--   Language server activator classes would get refactored in LanguageServerWatcher
+-   Language server activator classes get refactored in LanguageServerWatcher
 -   NodeLanguageServerManager, NodeLanguageServerProxy and NodeLanguageClientFactory would not be registered with the dependency injection system anymore, and would instead be instantiated inside the PylanceLanguageServerManager
 -   NodeLanguageServerFolderService gets removed
 
 ## Considerations
 
-TODO
-
-- multiroot workspace
-- extension change handler
-- original plan was to put jedilsp in its own extension, hence the LS extension manager name
-- make sure it still works in codespaces, vscode.dev and jupyter
-
-Note that the `[Node|Jedi]LanguageServerAnalysisOptions` classes are not mentioned here because they are a dependency of the Proxy classes, and even though they are needed to instantiate the language server, they are not explicitly called when starting it.
+- Multiroot workspaces: Similar to the current behaviour, one language server will be instantiated per workspace folder, however it is not currently possible to have different language server types per workspace folder;
+- The original design extracted the Jedi language server in its own extension because it seemed that it would make things easier, hence the LanguageServerExtensionManager class named. However, it turned out to be possible to decouple the language server code from the dependency injection infrastructure, however the name stuck 😅 
+- Make sure the language servers still work on the web (vscode.dev, github.dev), and that we didn't break the integration with the Jupyter  
+ extension;
+- The `[Node|Jedi]LanguageServerAnalysisOptions` classes are not mentioned above because they are a dependency of the LanguageServerProxy classes, and even though they are needed to instantiate the language server, they are not explicitly called when starting it.
