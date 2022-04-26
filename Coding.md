@@ -53,7 +53,7 @@ Use [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.pretti
 
 ### Third-party Packaging
 
-- Make sure in `packaging.json` that the `vscode` "engine" matches what `@types/vscode` is set to (and vice-versa).
+- Make sure in `package.json` that the `vscode` "engine" matches what `@types/vscode` is set to (and vice-versa).
 
 # Building
 
