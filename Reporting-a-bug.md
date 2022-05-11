@@ -5,7 +5,7 @@
     - [Yes](#the-extension-loads)
     - [No](#the-extension-wont-even-start)
 - VS Code on the web? (i.e. [vscode.dev](https://vscode.dev/) or [github.dev](https://github.dev/))
-  - [Yes](#web)
+  - [Yes](#web) (short answer: click [here](https://github.com/microsoft/vscode-python/issues/new/))
 - `raise RuntimeError("you should never reach here ...")`
 
 # Desktop
