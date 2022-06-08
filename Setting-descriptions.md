@@ -1,3 +1,5 @@
+## `python.defaultInterpreterPath`
+
 ## TL;DR
 In short,
 
