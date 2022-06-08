@@ -3,7 +3,7 @@
 ## TL;DR
 In short,
 
-- The python.pythonPath setting is no longer used by the Python extension.
+- The `python.pythonPath` setting is no longer used by the Python extension.
 - `python.defaultInterpreterPath` is introduced in the user and workspace scope, from which the extension will read the value when loading a project.
 - Particularly at workspace scope, 
     - Changes to the `python.defaultInterpreterPath` will not be picked up by the Python extension once user explicitly chooses a different interpreter for the workspace. The extension will also not set nor change the value of this setting, it will only read from it.   
