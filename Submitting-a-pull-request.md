@@ -12,6 +12,4 @@ To enable us to quickly review and accept your pull requests, always open one pu
 
 Be sure to follow our [coding guidelines](https://github.com/microsoft/vscode-python/wiki/Coding#guidelines) and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible.
 
-Last but not least, add a [news entry](https://github.com/microsoft/vscode-python/tree/main/news#entries) to your pull request with a one-line description of the change you are introducing. We use these news entries to populate our [changelog](https://github.com/microsoft/vscode-python/blob/main/CHANGELOG.md), so remember to thank yourself for your time and contribution.
-
 There are pull request status checks that try to enforce some of this, so please make sure your pull request passes all checks.
