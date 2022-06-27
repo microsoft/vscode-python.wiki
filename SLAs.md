@@ -3,7 +3,7 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 # 1 day
 
 - Respond to  [requested changes](https://github.com/microsoft/vscode-python/pulls?q=is%3Apr+is%3Aopen+author%3A%40me+review%3Achanges_requested)
-- [Provide a code review](https://github.com/microsoft/vscode-python/pulls/review-requested/@me)
+- [Provide a code review](https://github.com/pulls?q=is%3Aopen+is%3Apr+review-requested%3A%40me+archived%3Afalse+org%3Amicrosoft)
 
 # 1 week
 
