@@ -13,6 +13,7 @@
 - [Submitting a pull request](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request)
 - [Design Docs](https://github.com/microsoft/vscode-python/wiki/Design-Docs)
 - [SLAs](https://github.com/microsoft/vscode-python/wiki/SLAs)
+- [Stand-Up](https://github.com/microsoft/vscode-python/wiki/Stand-Up)
 - [Updating tooling support](https://github.com/microsoft/vscode-python/wiki/Updating-tooling-versions)
 
 # Reference
