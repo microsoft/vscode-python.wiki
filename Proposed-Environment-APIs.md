@@ -39,7 +39,7 @@ Params:
 
 This function addresses the API request https://github.com/microsoft/vscode-python/issues/16994
 
-### `refreshEnvironment(options?: RefreshEnvironmentsOptions): Promise<EnvPathType[] | undefined>`
+### `refreshEnvironments(options?: RefreshEnvironmentsOptions): Promise<EnvPathType[] | undefined>`
 
 This API will re-trigger environment discovery. Extensions can wait on the returned promise to get the updated environment list. If there is a refresh already going on then it returns the promise for that refresh.
 
