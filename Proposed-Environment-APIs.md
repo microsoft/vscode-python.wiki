@@ -139,13 +139,33 @@ export interface ActiveEnvironmentChangedParams {
 
 ### Allow to register a provider
 
-```
+```typescript
 registerEnvironmentProvider(
     environmentProvider: IEnvironmentProvider,
     metadata: EnvironmentProviderMetadata,
 ): Promise<Disposable>;
 
 // TODO: Figure out whether to return a promise or not
+```
+
+### Request for API on how to run environments
+
+```typescript
+run: {
+    // Functions would only require the arguments. The env provider can internally decide on the commands.
+    exec: Function;
+    shellExec: Function; // Only for backwards compatibility.
+    execObservable: Function;
+    /**
+     * Uses a VSCode terminal.
+     * */
+    terminalExec: () => void;
+    /**
+     * Any environment variables that can be used to activate the environment, if supported.
+     * If not provided, Python extension itself uses the other execution APIs to calculate it.
+     */
+    env?: { [key: string]: string | null | undefined };
+};
 ```
 
 ### Request for getEnvironmentVariables and onDidChangeGetEnvironmentVariables
