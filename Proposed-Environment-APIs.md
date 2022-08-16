@@ -137,6 +137,18 @@ export interface ActiveEnvironmentChangedParams {
 
 ## Icebox following requests
 
+### Allow to register a provider
+
+```
+registerEnvironmentProvider(
+    environmentProvider: IEnvironmentProvider,
+    metadata: EnvironmentProviderMetadata,
+): Promise<Disposable>;
+// TODO: Figure out whether to return a promise or not.
+// For eg. do we initialize a refresh a background immediately after registering?
+// In that case maybe we should return a promise.
+```
+
 ### Request for getEnvironmentVariables and onDidChangeGetEnvironmentVariables
 
 https://github.com/microsoft/vscode-python/issues/15112 This can be problematic, although the request asks for `PYTHONPATH`, in a activated environment scenario we will have to provide activated environment variables, and somehow also detect environment variable changes when new packages are introduced to the environment which can make those environment changes. At this point we provide the detail about the environment type, it is up to the consumer to get the variables as they are needed.
