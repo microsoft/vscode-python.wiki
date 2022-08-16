@@ -176,6 +176,18 @@ We could revisit this when we have better activation story for ourselves.
 
 ## Extension API Usage
 
+### Get the environments api
+
+```typescript
+const extension = extensions.getExtension('ms-python.python');
+if (extension) {
+    if (!extension.isActive) {
+        await extension.activate();
+    }
+    const api: IExtensionApi & IProposedExtensionAPI = extension.exports as IExtensionApi & IProposedExtensionAPI;
+}
+```
+
 ### Get the active environment to run some script
 
 ```typescript
