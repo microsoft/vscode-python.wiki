@@ -144,9 +144,8 @@ registerEnvironmentProvider(
     environmentProvider: IEnvironmentProvider,
     metadata: EnvironmentProviderMetadata,
 ): Promise<Disposable>;
-// TODO: Figure out whether to return a promise or not.
-// For eg. do we initialize a refresh a background immediately after registering?
-// In that case maybe we should return a promise.
+
+// TODO: Figure out whether to return a promise or not
 ```
 
 ### Request for getEnvironmentVariables and onDidChangeGetEnvironmentVariables
