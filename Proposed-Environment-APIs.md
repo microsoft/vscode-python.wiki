@@ -135,45 +135,6 @@ export interface ActiveEnvironmentChangedParams {
 }
 ```
 
-## Icebox following requests
-
-### Allow to register a provider
-
-```typescript
-registerEnvironmentProvider(
-    environmentProvider: IEnvironmentProvider,
-    metadata: EnvironmentProviderMetadata,
-): Promise<Disposable>;
-
-// TODO: Figure out whether to return a promise or not
-```
-
-### Request for API on how to run environments
-
-```typescript
-run: {
-    // Functions would only require the arguments. The env provider can internally decide on the commands.
-    exec: Function;
-    shellExec: Function; // Only for backwards compatibility.
-    execObservable: Function;
-    /**
-     * Uses a VSCode terminal.
-     * */
-    terminalExec: () => void;
-    /**
-     * Any environment variables that can be used to activate the environment, if supported.
-     * If not provided, Python extension itself uses the other execution APIs to calculate it.
-     */
-    env?: { [key: string]: string | null | undefined };
-};
-```
-
-### Request for getEnvironmentVariables and onDidChangeGetEnvironmentVariables
-
-https://github.com/microsoft/vscode-python/issues/15112 This can be problematic, although the request asks for `PYTHONPATH`, in a activated environment scenario we will have to provide activated environment variables, and somehow also detect environment variable changes when new packages are introduced to the environment which can make those environment changes. At this point we provide the detail about the environment type, it is up to the consumer to get the variables as they are needed.
-
-We could revisit this when we have better activation story for ourselves.
-
 ## Extension API Usage
 
 ### Get the environments api
@@ -261,3 +222,43 @@ extContext.subscriptions.push(
     }),
 );
 ```
+
+
+## Icebox following requests
+
+### Allow to register a provider
+
+```typescript
+registerEnvironmentProvider(
+    environmentProvider: IEnvironmentProvider,
+    metadata: EnvironmentProviderMetadata,
+): Promise<Disposable>;
+
+// TODO: Figure out whether to return a promise or not
+```
+
+### Request for API on how to run environments
+
+```typescript
+run: {
+    // Functions would only require the arguments. The env provider can internally decide on the commands.
+    exec: Function;
+    shellExec: Function; // Only for backwards compatibility.
+    execObservable: Function;
+    /**
+     * Uses a VSCode terminal.
+     * */
+    terminalExec: () => void;
+    /**
+     * Any environment variables that can be used to activate the environment, if supported.
+     * If not provided, Python extension itself uses the other execution APIs to calculate it.
+     */
+    env?: { [key: string]: string | null | undefined };
+};
+```
+
+### Request for getEnvironmentVariables and onDidChangeGetEnvironmentVariables
+
+https://github.com/microsoft/vscode-python/issues/15112 This can be problematic, although the request asks for `PYTHONPATH`, in a activated environment scenario we will have to provide activated environment variables, and somehow also detect environment variable changes when new packages are introduced to the environment which can make those environment changes. At this point we provide the detail about the environment type, it is up to the consumer to get the variables as they are needed.
+
+We could revisit this when we have better activation story for ourselves.
