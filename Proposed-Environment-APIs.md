@@ -171,48 +171,6 @@ if (environment) {
 }
 ```
 
-### Get current known environments regardless of refresh state
-
-```typescript
-// Use this way if you don't really want to wait for the extension to fully load the info
-const environments = pythonApi.environments.all;
-```
-
-### Get all environments with details
-
-```typescript
-// Ensure that python extension has finished loading all the information about the environments
-await pythonApi.environment.refreshEnvironments();
-
-const environments = await pythonApi.environment.getEnvironmentPaths();
-
-const promises = environments.map((environment) => pythonApi.getEnvironmentDetails(environment));
-const details = await Promise.all(promises);
-```
-
-### Trigger a refresh and get all environments with details
-
-```typescript
-await pythonApi.environment.refreshEnvironments();
-const environments = pythonApi.environments.all;
-```
-
-### Detect new environments or changes to the interpreters list
-
-```typescript
-const environments: string[] | undefined;
-extContext.subscriptions.push(
-    pythonApi.environment.onDidEnvironmentsChanged((e: EnvironmentsChangedParams) => {
-        if (environments) {
-            // handle changes here based on add, remove, update, clear-all
-        }
-    }),
-);
-
-// Get the current list of environments.
-environments = await pythonApi.getEnvironmentPaths();
-```
-
 ### Change the current active environment
 
 ```typescript
@@ -224,12 +182,69 @@ await pythonApi.environment.updateActiveEnvironment('/bin/usr/python');
 ```typescript
 let currentActivePython = undefined;
 extContext.subscriptions.push(
-    pythonApi.environment.onDidChangeActiveEnvironment((e: ActiveEnvironmentChangedParams) => {
+    pythonApi.environment.onDidChangeActiveEnvironment((e: ActiveEnvironmentPathChangeEvent) => {
         currentActivePython = e.path;
     }),
 );
+// Get currently selected environment.
+currentActivePython = pythonApi.environment.getActiveEnvironmentPath()?.path;
 ```
 
+### Get current known environments regardless of refresh state
+
+```typescript
+// Use this way if you don't really want to wait for the extension to fully load the info
+const environments = pythonApi.environment.all;
+```
+
+### Detect new environments or changes to the interpreters list
+
+```typescript
+const environments: string[] | undefined;
+extContext.subscriptions.push(
+    pythonApi.environment.onDidEnvironmentsChanged((e: EnvironmentsChangeEvent) => {
+        if (environments) {
+            // handle changes here based on add, remove, update
+        }
+    }),
+);
+
+// Get the current list of environments.
+environments = pythonApi.environment.all;
+```
+
+### Get all details for a particular environment
+
+```typescript
+const detail = pythonApi.environment.resolveEnvironment(`usr/bin/python`);
+```
+
+### Get all details for all environments in the machine
+
+```typescript
+// Trigger a full refresh and wait for it to complete.
+await pythonApi.environment.refreshEnvironments();
+const environments = pythonApi.environment.all;
+```
+
+### Look for a particular environment and set it
+
+```typescript
+    const envs = pythonApi.environment.all;
+    const foundPath = envs.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
+    if (foundPath) {
+        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+    } else{
+        // Could not find the path, maybe a refresh is needed?
+        await pythonApi.environment.refreshEnvironments();
+    }
+    const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
+    if (foundPath) {
+        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+    } else{
+        // Environment not found in the system.
+    }
+```
 
 ## Icebox following requests
 
