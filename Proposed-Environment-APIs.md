@@ -34,8 +34,6 @@ These APIs provide a way for extensions to work with by python environments avai
 
     Carries environments found by the extension at the time of fetching the property. Note this may not contain all environments in the system as a refresh might be going on.
 
-    This function addresses the API request https://github.com/microsoft/vscode-python/issues/16994
-
 
 - ```typescript
   resolveEnvironment(
