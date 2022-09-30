@@ -89,9 +89,6 @@ Event Type: `ActiveEnvironmentPathChangeEvent`
 
 ```typescript
 export type EnvironmentPath = {
-    /**
-     * The ID of the environment.
-     */
     readonly id: string;
     /**
      * Path to environment folder or path to python executable that uniquely identifies an environment. Environments
@@ -107,11 +104,6 @@ export type EnvironmentPath = {
 ```typescript
 export type EnvironmentsChangeEvent = {
     readonly env: Environment;
-    /**
-     * * "add": New environment is added.
-     * * "remove": Existing environment in the list is removed.
-     * * "update": New information found about existing environment.
-     */
     readonly type: 'add' | 'remove' | 'update';
 };
 ```
@@ -144,13 +136,15 @@ export type RefreshOptions = {
 
 ### Get the python extension api
 
+Copy over contents of https://github.com/microsoft/vscode-python/blob/main/src/client/proposedApiTypes.ts as needed.
+
 ```typescript
 const extension = extensions.getExtension('ms-python.python');
 if (extension) {
     if (!extension.isActive) {
         await extension.activate();
     }
-    const pythonApi: IExtensionApi & IProposedExtensionAPI = extension.exports as IExtensionApi & IProposedExtensionAPI;
+    const pythonApi: ProposedExtensionAPI = extension.exports as ProposedExtensionAPI;
 }
 ```
 
