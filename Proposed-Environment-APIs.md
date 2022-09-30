@@ -144,7 +144,7 @@ export type RefreshOptions = {
 
 ## Extension API Usage
 
-### Get the environments api
+### Get the python extension api
 
 ```typescript
 const extension = extensions.getExtension('ms-python.python');
@@ -152,7 +152,7 @@ if (extension) {
     if (!extension.isActive) {
         await extension.activate();
     }
-    const api: IExtensionApi & IProposedExtensionAPI = extension.exports as IExtensionApi & IProposedExtensionAPI;
+    const pythonApi: IExtensionApi & IProposedExtensionAPI = extension.exports as IExtensionApi & IProposedExtensionAPI;
 }
 ```
 
