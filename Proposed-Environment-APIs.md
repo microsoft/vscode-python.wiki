@@ -228,20 +228,20 @@ const environments = pythonApi.environment.all;
 ### Look for a particular environment and set it
 
 ```typescript
-    const envs = pythonApi.environment.all;
-    const foundPath = envs.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
-    if (foundPath) {
-        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
-    } else{
-        // Could not find the path, maybe a refresh is needed?
-        await pythonApi.environment.refreshEnvironments();
-    }
-    const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
-    if (foundPath) {
-        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
-    } else{
-        // Environment not found in the system.
-    }
+const envs = pythonApi.environment.all;
+const foundPath = envs.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
+if (foundPath) {
+    await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+} else{
+    // Could not find the path, maybe a refresh is needed?
+    await pythonApi.environment.refreshEnvironments();
+}
+const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
+if (foundPath) {
+    await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+} else{
+    // Environment not found in the system.
+}
 ```
 
 ## Icebox following requests
