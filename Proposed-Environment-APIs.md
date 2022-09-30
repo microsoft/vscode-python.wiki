@@ -4,135 +4,142 @@ These APIs provide a way for extensions to work with by python environments avai
 
 ## Functions
 
-### `getActiveEnvironmentPath(resource?:Resource): Promise<EnvPathType|undefined>`
+- ```typescript
+  getActiveEnvironmentPath(resource?: Resource): EnvironmentPath;
+  ```
 
-Returns the path to the python binary selected by the user or as in the settings. This is just the path to the python binary, this does not provide activation or any other activation command. The `resource` if provided will be used to determine the python binary in a multi-root scenario. If resource is `undefined` then the API returns what ever is set for the workspace.
+    Returns the path to the python binary selected by the user or as in the settings. This is just the path to the python binary, this does not provide activation or any other activation command. The `resource` if provided will be used to determine the python binary in a multi-root scenario. If resource is `undefined` then the API returns what ever is set for the workspace.
 
-Params:
+    Params:
 
--   `resource` : Uri of a file or workspace.
+    -   `resource` : Uri of a file or workspace folder. This is used to determine the env in a multi-root scenario. If `undefined`, then the API returns what ever is set for the workspace.
 
-### `getEnvironmentDetails(path: string, options?: EnvironmentDetailsOptions): Promise<EnvironmentDetails | undefined>`
+- ```typescript
+  updateActiveEnvironmentPath(
+      environment: string | EnvironmentPath | Environment,
+      resource?: Resource,
+  ): Promise<void>;
+  ```
 
-Returns details for the given environment. Details such as absolute interpreter path, sys-prefix (needed by Jupyter extension), version, type (conda, pyenv, etc).
+    Sets the active environment path for the python extension for the resource. Configuration target will always be the workspace folder.
 
-Params:
+    Params:
 
--   `path` : Full path to environment folder or interpreter whose details you need.
--   `options` : `EnvironmentDetailsOptions`
-    -   `useCache` : When `true`, cache is checked first for any data, returns even if there is partial data.
+    -   `environment` : Full path to environment folder or python executable for the environment. Can also pass the environment itself.
+    -   `resource` : [optional] File or workspace to scope to a particular workspace folder.
 
-### `getEnvironmentPaths(): Promise<EnvPathType[] | undefined>`
+- ```typescript
+  readonly all: Environment[];
+  ```
 
-Returns paths to environments that uniquely identifies an environment found by the extension at the time of calling. This API will _not_ trigger a refresh. If a refresh is going on it will _not_ wait for the refresh to finish. This will return what is known so far. To get complete list `await` on promise returned by `getRefreshPromise()`.
+    Carries environments found by the extension at the time of fetching the property. Note this may not contain all environments in the system as a refresh might be going on.
 
-Virtual environments lacking an interpreter are identified by environment folder paths, whereas other envs can be identified using interpreter path.
+    This function addresses the API request https://github.com/microsoft/vscode-python/issues/16994
 
-### `setActiveEnvironment(path: string, resource?: Resource): Promise<void>`
 
-Sets the active environment path for the python extension for the resource. Configuration target will always be the workspace folder.
+- ```typescript
+  resolveEnvironment(
+      environment: Environment | EnvironmentPath | string,
+  ): Promise<ResolvedEnvironment | undefined>;
+  ```
 
-Params:
+    Returns details for the given environment, or `undefined` if the env is invalid.
 
--   `path`: Full path to environment folder or interpreter to set.
--   `resource`: Uri of a file or workspace to scope to a particular workspace folder.
+    Params:
+    - environment: Full path to environment folder or python executable for the environment. Can also pass the environment id or the environment itself.
 
-This function addresses the API request https://github.com/microsoft/vscode-python/issues/16994
 
-### `refreshEnvironments(options?: RefreshEnvironmentsOptions): Promise<EnvPathType[] | undefined>`
+- ```typescript
+  refreshEnvironments(options?: RefreshOptions, token?: CancellationToken): Promise<void>;
+  ```
 
-This API will re-trigger environment discovery. Extensions can wait on the returned promise to get the updated environment list. If there is a refresh already going on then it returns the promise for that refresh.
+    This API will trigger environment discovery, but only if it has not already happened in this VSCode session.
+    Useful for making sure env list is up-to-date when the caller needs it for the first time.
 
-Params:
+    To force trigger a refresh regardless of whether a refresh was already triggered, see option `RefreshOptions.forceRefresh`.
 
--   options: `RefreshEnvironmentsOptions`
-    -   clearCache:When `true`, this will clear the cache before environment refresh is triggered.
+    Params:
 
-### `getRefreshPromise():Promise<void> | undefined`
-
-Returns a promise for the ongoing refresh. Returns `undefined` if there are no active refreshes going on.
+    -   options: `RefreshOptions`
+        -   forceRefresh: When `true`, force trigger a refresh regardless of whether a refresh was already triggered. Note this can be expensive so it's best to only use it if user manually triggers a refresh.
 
 ## Events
 
-### `onDidEnvironmentsChanged`
+### `onDidChangeEnvironments`
 
-This event is triggered when the known interpreters list changes, like when a interpreter is found, or removed.
+This event is triggered when the known environment list changes, like when a environment is found, existing environment is removed, or some details changed on an environment.
 
 Events:
 
 -   "add": New environment is added.
 -   "remove": Existing environment in the list is removed.
 -   "update": New information found about existing environment.
--   "clear-all": Remove all of the items in the list. (This is fired when refresh is triggered.)
 
 This event addresses the API request from Jupyter extension https://github.com/microsoft/vscode-python/issues/17004
 
-Event Type: `EnvironmentsChangedParams`
+Event Type: `EnvironmentsChangeEvent`
 
-### `onDidActiveEnvironmentChanged`
+### `onDidChangeActiveEnvironmentPath`
 
-Event triggered when either user selects an interpreter or `setActiveEnvironmentPath` results in a change.
+Event triggered when either user selects an interpreter or `updateActiveEnvironmentPath` results in a change.
 
-Event Type: `ActiveEnvironmentChangedParams`
+Event Type: `ActiveEnvironmentPathChangeEvent`
 
 # Interfaces
 
 ## EnvPathType
 
 ```typescript
-export interface EnvPathType {
+export type EnvironmentPath = {
     /**
-     * Path to environment folder or path to interpreter that uniquely identifies an environment.
-     * Virtual environments lacking an interpreter are identified by environment folder paths,
-     * whereas other envs can be identified using interpreter path.
+     * The ID of the environment.
      */
-    path: string;
-    pathType: 'envFolderPath' | 'interpreterPath';
-}
-```
-
-## EnvironmentDetailsOptions
-
-```typescript
-export interface EnvironmentDetailsOptions {
-    useCache: boolean; // When `true`, cache is checked first for any data, returns even if there is partial data.
-}
-```
-
-## RefreshEnvironmentsOptions
-
-```typescript
-export interface RefreshEnvironmentsOptions {
-    clearCache?: boolean; // When `true`, this will clear the cache before environment refresh is triggered.
-}
-```
-
-## EnvironmentsChangedParams
-
-```typescript
-export interface EnvironmentsChangedParams {
+    readonly id: string;
     /**
-     * Path to environment folder or path to interpreter that uniquely identifies an environment.
-     * Virtual environments lacking an interpreter are identified by environment folder paths,
-     * whereas other envs can be identified using interpreter path.
+     * Path to environment folder or path to python executable that uniquely identifies an environment. Environments
+     * lacking a python executable are identified by environment folder paths, whereas other envs can be identified
+     * using python executable path.
      */
-    path?: string;
-    type: 'add' | 'remove' | 'update' | 'clear-all';
-}
+    readonly path: string;
+};
 ```
 
-## ActiveEnvironmentChangedParams
+## EnvironmentsChangeEvent 
 
 ```typescript
-export interface ActiveEnvironmentChangedParams {
+export type EnvironmentsChangeEvent = {
+    readonly env: Environment;
     /**
-     * Path to environment folder or path to interpreter that uniquely identifies an environment.
-     * Virtual environments lacking an interpreter are identified by environment folder paths,
-     * whereas other envs can be identified using interpreter path.
+     * * "add": New environment is added.
+     * * "remove": Existing environment in the list is removed.
+     * * "update": New information found about existing environment.
      */
-    path: string;
-    resource?: Uri;
-}
+    readonly type: 'add' | 'remove' | 'update';
+};
+```
+
+## ActiveEnvironmentPathChangeEvent
+
+```typescript
+export type ActiveEnvironmentPathChangeEvent = EnvironmentPath & {
+    /**
+     * Workspace folder the environment changed for.
+     */
+    readonly resource: WorkspaceFolder | undefined;
+};
+```
+
+
+## RefreshOptions 
+
+```typescript
+export type RefreshOptions = {
+    /**
+     * When `true`, force trigger a refresh regardless of whether a refresh was already triggered. Note this can be expensive so
+     * it's best to only use it if user manually triggers a refresh.
+     */
+    forceRefresh?: boolean;
+};
 ```
 
 ## Extension API Usage
@@ -153,7 +160,7 @@ if (extension) {
 
 ```typescript
 // This will return something like /usr/bin/python
-const environment = await pythonApi.getActiveEnvironmentPath();
+const environment = pythonApi.environment.getActiveEnvironmentPath();
 
 if (environment) {
     // run your script here.
@@ -168,26 +175,26 @@ if (environment) {
 
 ```typescript
 // Use this way if you don't really want to wait for the extension to fully load the info
-const environments = await pythonApi.getEnvironmentPaths();
+const environments = pythonApi.environments.all;
 ```
 
 ### Get all environments with details
 
 ```typescript
 // Ensure that python extension has finished loading all the information about the environments
-await pythonApi.getRefreshPromise();
+await pythonApi.environment.refreshEnvironments();
 
-const environments = await pythonApi.getEnvironmentPaths();
+const environments = await pythonApi.environment.getEnvironmentPaths();
 
 const promises = environments.map((environment) => pythonApi.getEnvironmentDetails(environment));
 const details = await Promise.all(promises);
 ```
 
-### Trigger a refresh and wait for all the details
+### Trigger a refresh and get all environments with details
 
 ```typescript
-// This triggers a refresh without clearing the cache. See options param for more details.
-const interpreters = await pythonApi.refreshEnvironment();
+await pythonApi.environment.refreshEnvironments();
+const environments = pythonApi.environments.all;
 ```
 
 ### Detect new environments or changes to the interpreters list
@@ -195,7 +202,7 @@ const interpreters = await pythonApi.refreshEnvironment();
 ```typescript
 const environments: string[] | undefined;
 extContext.subscriptions.push(
-    pythonApi.onDidEnvironmentsChanged((e: EnvironmentsChangedParams) => {
+    pythonApi.environment.onDidEnvironmentsChanged((e: EnvironmentsChangedParams) => {
         if (environments) {
             // handle changes here based on add, remove, update, clear-all
         }
@@ -209,7 +216,7 @@ environments = await pythonApi.getEnvironmentPaths();
 ### Change the current active environment
 
 ```typescript
-await pythonApi.setActiveEnvironment('/bin/usr/python');
+await pythonApi.environment.updateActiveEnvironment('/bin/usr/python');
 ```
 
 ### Get notified when active environment is changed
@@ -217,7 +224,7 @@ await pythonApi.setActiveEnvironment('/bin/usr/python');
 ```typescript
 let currentActivePython = undefined;
 extContext.subscriptions.push(
-    pythonApi.onDidActiveEnvironmentChanged((e: ActiveEnvironmentChangedParams) => {
+    pythonApi.environment.onDidChangeActiveEnvironment((e: ActiveEnvironmentChangedParams) => {
         currentActivePython = e.path;
     }),
 );
