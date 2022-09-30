@@ -191,7 +191,7 @@ currentActivePython = pythonApi.environment.getActiveEnvironmentPath()?.path;
 ### Get current known environments regardless of refresh state
 
 ```typescript
-// Use this way if you don't really want to wait for the extension to fully load the info
+// Use this way if you don't really want to wait for the extension to fully load info for all environments.
 const environments = pythonApi.environment.all;
 ```
 
