@@ -229,12 +229,12 @@ if (foundPath) {
 } else {
     // Could not find the path, maybe a refresh is needed?
     await pythonApi.environment.refreshEnvironments();
-}
-const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
-if (foundPath) {
-    await pythonApi.environment.updateActiveEnvironment(foundPath.path);
-} else{
-    // Environment not found in the system.
+    const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
+    if (foundPath) {
+        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+    } else{
+        // Environment not found in the system.
+    }
 }
 ```
 
