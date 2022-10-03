@@ -232,7 +232,7 @@ if (foundEnv) {
     const foundEnv = envs.find(p => p.name === 'envName');
     if (foundEnv) {
         await pythonApi.environment.updateActiveEnvironment(foundEnv);
-    } else{
+    } else {
         // Environment not found in the system.
     }
 }
