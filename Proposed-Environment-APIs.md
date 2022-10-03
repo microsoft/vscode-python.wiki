@@ -152,7 +152,7 @@ if (extension) {
 
 ```typescript
 // This will return something like /usr/bin/python
-const environment = pythonApi.environment.getActiveEnvironmentPath();
+const environment = pythonApi.environments.getActiveEnvironmentPath();
 
 if (environment) {
     // run your script here.
@@ -166,7 +166,7 @@ if (environment) {
 ### Change the current active environment
 
 ```typescript
-await pythonApi.environment.updateActiveEnvironment('/bin/usr/python');
+await pythonApi.environments.updateActiveEnvironment('/bin/usr/python');
 ```
 
 ### Get notified when active environment is changed
@@ -174,19 +174,19 @@ await pythonApi.environment.updateActiveEnvironment('/bin/usr/python');
 ```typescript
 let currentActivePython = undefined;
 extContext.subscriptions.push(
-    pythonApi.environment.onDidChangeActiveEnvironment((e: ActiveEnvironmentPathChangeEvent) => {
+    pythonApi.environments.onDidChangeActiveEnvironment((e: ActiveEnvironmentPathChangeEvent) => {
         currentActivePython = e.path;
     }),
 );
 // Get currently selected environment.
-currentActivePython = pythonApi.environment.getActiveEnvironmentPath()?.path;
+currentActivePython = pythonApi.environments.getActiveEnvironmentPath()?.path;
 ```
 
 ### Get current known environments regardless of refresh state
 
 ```typescript
 // Use this way if you don't really want to wait for the extension to fully load info for all environments.
-const environments = pythonApi.environment.all;
+const environments = pythonApi.environments.known;
 ```
 
 ### Detect new environments or changes to the interpreters list
@@ -194,7 +194,7 @@ const environments = pythonApi.environment.all;
 ```typescript
 const environments: string[] | undefined;
 extContext.subscriptions.push(
-    pythonApi.environment.onDidEnvironmentsChanged((e: EnvironmentsChangeEvent) => {
+    pythonApi.environments.onDidEnvironmentsChanged((e: EnvironmentsChangeEvent) => {
         if (environments) {
             // handle changes here based on add, remove, update
         }
@@ -202,36 +202,36 @@ extContext.subscriptions.push(
 );
 
 // Get the current list of environments.
-environments = pythonApi.environment.all;
+environments = pythonApi.environments.known;
 ```
 
 ### Get all details for a particular environment
 
 ```typescript
-const detail = pythonApi.environment.resolveEnvironment(`usr/bin/python`);
+const detail = pythonApi.environments.resolveEnvironment(`usr/bin/python`);
 ```
 
 ### Get all details for all environments in the machine
 
 ```typescript
 // Trigger a full refresh and wait for it to complete.
-await pythonApi.environment.refreshEnvironments();
-const environments = pythonApi.environment.all;
+await pythonApi.environments.refreshEnvironments();
+const environments = pythonApi.environments.known;
 ```
 
 ### Look for a particular environment and set it
 
 ```typescript
-const envs = pythonApi.environment.all;
+const envs = pythonApi.environments.known;
 const foundEnv = envs.find(p => p.name === 'envName');
 if (foundEnv) {
-    await pythonApi.environment.updateActiveEnvironment(foundEnv);
+    await pythonApi.environments.updateActiveEnvironment(foundEnv);
 } else {
     // Could not find the path, maybe a refresh is needed?
-    await pythonApi.environment.refreshEnvironments();
+    await pythonApi.environments.refreshEnvironments();
     const foundEnv = envs.find(p => p.name === 'envName');
     if (foundEnv) {
-        await pythonApi.environment.updateActiveEnvironment(foundEnv);
+        await pythonApi.environments.updateActiveEnvironment(foundEnv);
     } else {
         // Environment not found in the system.
     }
