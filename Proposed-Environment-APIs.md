@@ -223,15 +223,15 @@ const environments = pythonApi.environment.all;
 
 ```typescript
 const envs = pythonApi.environment.all;
-const foundPath = envs.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
-if (foundPath) {
-    await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+const foundEnv = envs.find(p => p.name === 'envName');
+if (foundEnv) {
+    await pythonApi.environment.updateActiveEnvironment(foundEnv);
 } else {
     // Could not find the path, maybe a refresh is needed?
     await pythonApi.environment.refreshEnvironments();
-    const foundPath = paths.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
-    if (foundPath) {
-        await pythonApi.environment.updateActiveEnvironment(foundPath.path);
+    const foundEnv = envs.find(p => p.name === 'envName');
+    if (foundEnv) {
+        await pythonApi.environment.updateActiveEnvironment(foundEnv);
     } else{
         // Environment not found in the system.
     }
