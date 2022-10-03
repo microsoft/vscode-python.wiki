@@ -226,7 +226,7 @@ const envs = pythonApi.environment.all;
 const foundPath = envs.find(p => p.path.toLowerCase().indexOf('path/to/env') >= 0);
 if (foundPath) {
     await pythonApi.environment.updateActiveEnvironment(foundPath.path);
-} else{
+} else {
     // Could not find the path, maybe a refresh is needed?
     await pythonApi.environment.refreshEnvironments();
 }
