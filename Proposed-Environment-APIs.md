@@ -29,10 +29,10 @@ These APIs provide a way for extensions to work with by python environments avai
     -   `resource` : [optional] File or workspace to scope to a particular workspace folder.
 
 - ```typescript
-  readonly all: Environment[];
+  readonly known: Environment[];
   ```
 
-    Carries environments found by the extension at the time of fetching the property. Note this may not contain all environments in the system as a refresh might be going on.
+    Carries environments known to the extension at the time of fetching the property. Note this may not contain all environments in the system as a refresh might be going on.
 
 
 - ```typescript
