@@ -154,7 +154,7 @@ if (extension) {
 // This will return something like /usr/bin/python
 const environmentPath = pythonApi.environments.getActiveEnvironmentPath();
 
-// `environment.path` carries the value of the setting. Note that this path may point to a folder and not the
+// `environmentPath.path` carries the value of the setting. Note that this path may point to a folder and not the
 // python binary. Depends entirely on how the env was created.
 // E.g., `conda create -n myenv python` ensures the env has a python binary
 // `conda create -n myenv` does not include a python binary.
