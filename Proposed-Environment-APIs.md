@@ -152,14 +152,18 @@ if (extension) {
 
 ```typescript
 // This will return something like /usr/bin/python
-const environment = pythonApi.environments.getActiveEnvironmentPath();
+const environmentPath = pythonApi.environments.getActiveEnvironmentPath();
 
+// `environment.path` carries the value of the setting. Note that this path may point to a folder and not the
+// python binary. Depends entirely on how the env was created.
+// E.g., `conda create -n myenv python` ensures the env has a python binary
+// `conda create -n myenv` does not include a python binary.
+// Also, the path specified may not be valid, use the following to get complete details for this environment if
+// need be.
+
+const environment = await pythonApi.environments.resolveEnvironment(environmentPath);
 if (environment) {
     // run your script here.
-    // Use `environment.path` remember that this path may point to a folder and not the python binary.
-    // Depends entirely on how the env was created.
-    // E.g., `conda create -n myenv python` ensures the env has a python binary
-    // `conda create -n myenv` does not include a python binary.
 }
 ```
 
