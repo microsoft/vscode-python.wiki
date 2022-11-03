@@ -31,7 +31,7 @@ Always prefer to write Python code over TypeScript code. Not only does that give
 
 ### Formatting
 
-Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Black](https://pypi.org/project/black/).
+Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Black extension](https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter).
 
 ### 3rd-party Packages
 
