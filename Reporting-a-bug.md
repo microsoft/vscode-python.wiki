@@ -40,3 +40,7 @@
 # Web
 
 Create a new issue by following [this link](https://github.com/microsoft/vscode-python/issues/new/).
+
+***
+
+[Short link to this page](https://aka.ms/pvsc-bug)
