@@ -22,6 +22,10 @@
 5. Attach any screenshots or GIFs to help explain the bug you are experiencing.
 6. Submit the issue on GitHub.
 
+### Performance issue
+
+Please attach a [CPU profile of your running extensions](https://github.com/Microsoft/vscode/wiki/Performance-Issues#profile-the-running-extensions) to the issue after you create it.
+
 
 ## The extension won't even start
 
