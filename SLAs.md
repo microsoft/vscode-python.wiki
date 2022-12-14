@@ -17,3 +17,4 @@ All timelines are based on workdays and are exempt from vacations and holidays. 
 - [Triage issues](https://github.com/issues?q=is%3Aopen+is%3Aissue+assignee%3Abrettcannon+archived%3Afalse+org%3Amicrosoft)
 - Close [assigned PRs](https://github.com/pulls?q=is%3Aopen+is%3Apr+assignee%3Abrettcannon+archived%3Afalse+org%3Amicrosoft) after inactivity
 - Close or unlabel [`info needed` labels](https://github.com/Microsoft/vscode-python/issues?q=is%3Aopen+label%3A%22info-needed%22+sort%3Aupdated-asc) after 30 days
+- Check for any [unlabelled issues](https://github.com/microsoft/vscode-python/issues?q=is%3Aissue+is%3Aopen+no%3Alabels)
