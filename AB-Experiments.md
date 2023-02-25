@@ -1,6 +1,6 @@
 The Python extension and VS Code often A/B test new features. You can check the experiments you're part of by [enabling telemetry log tracing](https://code.visualstudio.com/docs/getstarted/telemetry#_output-channel-for-telemetry-events) and checking the list under the "VSCode.ABExp.Features" key. 
  
-If you wish to opt-out of A/B testing in the Python extension, you can open the user settings.json file (**View** > **Command Palette…** and run **Preferences: Open Settings (JSON)**) and set the `python.experiments.enabled` setting to `false`.
+If you wish to opt-out of A/B testing in the Python extension, you can open the user settings.json file (**View** > **Command Palette…** and run **Preferences: Open User Settings (JSON)**) and set the `python.experiments.enabled` setting to `false`.
 Alternatively, you can opt-in and opt-out of specific experiments through the `python.experiments.optInto` and `python.experiments.optOutFrom` settings. You can rely on the auto completions in VS Code to see which experiments you can opt-into and out from.
 
 You can also [disable telemetry](https://code.visualstudio.com/docs/getstarted/telemetry#_disable-telemetry-reporting) to opt out of A/B testing from VS Code and all other Microsoft extensions. You can find more information about how VS Code handles telemetry [at our documentation](https://code.visualstudio.com/docs/getstarted/telemetry) and at the [Microsoft Privacy Statement](https://privacy.microsoft.com/en-us/privacystatement).
