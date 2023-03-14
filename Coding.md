@@ -7,6 +7,7 @@
 1. The following VS Code extensions:
     - [ESlint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
     - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+    - [Black extension](https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter)
 1. Have an issue which has a "needs PR" label (feel free to indicate you would like to provide a PR for the issue so others don't work on it as well)
 
 # Guidelines
