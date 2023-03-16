@@ -1,5 +1,3 @@
-# Environment APIs
-
 These APIs provide a way for extensions to work with by python environments available in the user's machine as found by the Python extension.
 
 ## Functions
