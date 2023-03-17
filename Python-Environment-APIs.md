@@ -134,7 +134,7 @@ export type RefreshOptions = {
 
 ### Get the python extension api
 
-Copy over contents of https://github.com/microsoft/vscode-python/blob/main/src/client/proposedApiTypes.ts as needed.
+Copy over contents of https://github.com/microsoft/vscode-python/blob/main/src/client/apiTypes.ts as needed.
 
 ```typescript
 const extension = extensions.getExtension('ms-python.python');
@@ -142,7 +142,7 @@ if (extension) {
     if (!extension.isActive) {
         await extension.activate();
     }
-    const pythonApi: ProposedExtensionAPI = extension.exports as ProposedExtensionAPI;
+    const pythonApi: IExtensionAPI = extension.exports as IExtensionAPI;
 }
 ```
 
