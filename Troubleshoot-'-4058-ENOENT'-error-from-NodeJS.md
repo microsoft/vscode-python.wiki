@@ -45,5 +45,5 @@ Fix that, then close and re-open all instances of VS Code.
 
 # Previously reported issues on this
 
-- Due to incorrect ComSpec: [issue](https://github.com/microsoft/vscode-python/issues/20339#issuecomment-1348448547)
-- Due to incorrect Path: [issue](https://github.com/microsoft/vscode-python/issues/18138#issuecomment-990265961)
+- Due to incorrect `ComSpec`: [issue](https://github.com/microsoft/vscode-python/issues/20339#issuecomment-1348448547)
+- Due to incorrect `Path`: [issue](https://github.com/microsoft/vscode-python/issues/18138#issuecomment-990265961)
