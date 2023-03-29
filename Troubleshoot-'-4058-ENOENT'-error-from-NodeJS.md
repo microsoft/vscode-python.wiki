@@ -24,7 +24,7 @@ Click on the following button:
 You should see `ComSpec` in the System Environment variable section:
 ![image](https://user-images.githubusercontent.com/3840081/125742992-93bb0758-0219-4c38-9230-9fea90af2657.png)
 
-Make sure to then close and re-open all instances of VS Code.
+Make sure to then close and re-open all instances of VS Code ⚠️ DO NOT RESTART YOUR COMPUTER ⚠️ as you may not be able to log again if `ComSpec` is set to an incorrect value.
 
 # Path variable
 
