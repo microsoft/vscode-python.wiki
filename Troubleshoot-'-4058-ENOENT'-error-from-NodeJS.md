@@ -28,7 +28,7 @@ Make sure to then close and re-open all instances of VS Code.
 
 # Path variable
 
-Your `Path` variable might be missing certain directories such as `C:\WINDOWS`, this can break a lot of things on Windows:
+Your `Path` variable might be missing certain directories such as `C:\WINDOWS\system32`, this can break a lot of things on Windows:
 
 ![image](https://user-images.githubusercontent.com/60888380/145476569-fb07009e-21ef-4c3c-a312-0887006ce4b2.png)
 
@@ -38,7 +38,7 @@ This is what it typically looks like:
 
 Notice that `C:\Windows\System32` is the first entry.
 
-You can use the environments variable editor to fix your problem, make sure that system32 is at the top of the list:
+You can use the environments variable editor to restore the `PATH` env variable, make sure that system32 is at the top of the list:
 ![image](https://user-images.githubusercontent.com/3840081/145479076-fc29b9c5-4e84-46e0-ab5a-7145c911ba39.png)
 
 Fix that, then close and re-open all instances of VS Code.
