@@ -18,4 +18,4 @@
 
 # Reference
 
-- [Proposed Environment API](https://github.com/microsoft/vscode-python/wiki/Proposed-Environment-APIs)
+- [Environment API](https://github.com/microsoft/vscode-python/wiki/VS-Code-Extension-API)
