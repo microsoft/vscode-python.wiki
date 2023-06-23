@@ -99,3 +99,14 @@ npm run compile
 
 Sometimes you will need to run `npm run clean` and even `rm -r out`.
 This is especially true if you have added or removed files.
+
+## Web version of extension
+
+To build the web version of the extension, run the following command. 
+
+```shell
+npx gulp webpack
+```
+
+Sometimes you will need to run `npm run clean` and even `rm -r out`.
+This is especially true if you have added or removed files.
