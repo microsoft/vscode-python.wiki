@@ -2,7 +2,7 @@ These APIs provide a way for extensions to work with by python environments avai
 
 ## Get the Python extension API
 
-[`@vscode/python-extension` npm module](https://www.npmjs.com/package/@vscode/python-extension) carries types and helper utilities to access the feature. Follow instructions there to add Python extension and module as a dependency to your extension first.
+[`@vscode/python-extension` npm module](https://www.npmjs.com/package/@vscode/python-extension) carries types and helper utilities to access the feature. Follow instructions there to add Python extension and module as a dependency to your extension first. Then,
 
 ```typescript
 // Import the API
