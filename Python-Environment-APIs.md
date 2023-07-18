@@ -1,6 +1,8 @@
 These APIs provide a way for extensions to work with by python environments available in the user's machine as found by the Python extension.
 
-## Functions
+<details>
+  <summary>Function definitions</summary>
+
 
 - ```typescript
   getActiveEnvironmentPath(resource?: Resource): EnvironmentPath;
@@ -130,21 +132,23 @@ export type RefreshOptions = {
 };
 ```
 
-## Extension API Usage
+</details>
 
-### Get the python extension api
+## Get the Python extension API
 
-Copy over contents of https://github.com/microsoft/vscode-python/blob/main/src/client/apiTypes.ts as needed.
+[`@vscode/python-extension` npm module](https://www.npmjs.com/package/@vscode/python-extension) carries types and helper utilities to access the feature. Follow instructions there to add Python extension and module as a dependency to your extension first.
 
 ```typescript
-const extension = extensions.getExtension('ms-python.python');
-if (extension) {
-    if (!extension.isActive) {
-        await extension.activate();
-    }
-    const pythonApi: IExtensionAPI = extension.exports as IExtensionAPI;
-}
+// Import the API
+import { PythonExtension } from '@vscode/python-extension';
+
+...
+
+// Load the Python extension API
+const pythonApi: PythonExtension = await PythonExtension.api();
 ```
+
+## Extension API Usage
 
 ### Get the active environment to run some script
 
