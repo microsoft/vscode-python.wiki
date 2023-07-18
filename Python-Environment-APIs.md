@@ -1,4 +1,4 @@
-These APIs provide a way for extensions to work with by python environments available in the user's machine as found by the Python extension.
+These APIs provide a way for extensions to work with Python environments available in the user's machine as found by the Python extension.
 
 ## Get the Python extension API
 
