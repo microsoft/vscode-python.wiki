@@ -54,14 +54,14 @@ extContext.subscriptions.push(
 currentActivePython = pythonApi.environments.getActiveEnvironmentPath()?.path;
 ```
 
-### Get current known environments regardless of refresh state
+### Get current known environments
 
 ```typescript
 // Use this way if you don't really want to wait for the extension to fully load info for all environments.
 const environments = pythonApi.environments.known;
 ```
 
-### Detect new environments or changes to the interpreters list
+### Detect new environments or changes to the interpreters discovered in the system
 
 ```typescript
 const environments: string[] | undefined;
@@ -83,7 +83,7 @@ environments = pythonApi.environments.known;
 const detail = pythonApi.environments.resolveEnvironment(`usr/bin/python`);
 ```
 
-### Get all details for all environments in the machine
+### Get all details for all environments in the system
 
 ```typescript
 // Trigger a full refresh and wait for it to complete.
