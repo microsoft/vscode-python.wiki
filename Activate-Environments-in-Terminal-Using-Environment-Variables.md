@@ -14,3 +14,15 @@ Pro tips:
 
     ![image](https://github.com/microsoft/vscode-python/assets/13199757/ac24828b-50f3-4635-b696-f7bfefa3a3ea)
 
+### Limitations:
+
+Such implicit activation will not work in the following case:
+
+- You have shell integration turned off: `"terminal.integrated.shellIntegration.enabled": false`
+- And your shell init script (`.bashrc`, `profile.ps1` etc.) activates another environment (say `myshellenv`) for your shell. For eg. this can happen if `"base"` conda environment is activated by default: [#20885](https://github.com/microsoft/vscode-python/issues/20885).
+
+In this case `myshellenv` will override the selected environment and terminal is activated using `myshellenv` instead. This can be solved for conda base case by running the following command:
+```
+conda config --set auto_activate_base False
+```
+In other cases feel free to let us know via `Python: Report Issue` command and we can help exploring workarounds for you.
