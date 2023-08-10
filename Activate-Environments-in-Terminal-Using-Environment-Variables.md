@@ -1,6 +1,6 @@
 Python extension now activates selected environment in terminal without sending any activation commands ([#11039](https://github.com/microsoft/vscode-python/issues/11039)). Traditionally, terminal prompts are generally used to indicate whether a Python env is currently activated in terminal:
 
-![image](https://github.com/microsoft/vscode/assets/13199757/48775263-68c7-40c0-91d5-fcfb91f98504)
+![image](https://github.com/microsoft/vscode-python/assets/13199757/0c96d87c-7e06-4e2e-bb32-d3834b45b1c2)
 
 However now, in some cases, the indicator might not be present at all. Nonetheless, please be assured that the environment is still activated.
 
