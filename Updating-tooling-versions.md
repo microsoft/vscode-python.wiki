@@ -16,7 +16,7 @@ We always support the [versions of Python supported upstream](https://devguide.p
 
 ## Dropping Support
 
-### October
+### January following EOL
 
 - [ ] Update CI for the oldest version we support.
 - [ ] Update code in the extension to use more modern practices (e.g. [pyupgrade](https://pypi.org/project/pyupgrade/))
