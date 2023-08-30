@@ -2,7 +2,7 @@ Python extension now activates selected environment in terminal without sending 
 
 ![image](https://github.com/microsoft/vscode-python/assets/13199757/0c96d87c-7e06-4e2e-bb32-d3834b45b1c2)
 
-However now, in some cases, the indicator might not be present at all. Nonetheless, please be assured that the environment is still activated.
+However now, in some cases, the indicator might not be present at all, or you may continue seeing an existing indicator such as `(base)`. Nonetheless, please be assured that the environment is still activated.
 
 Pro tips:
 
