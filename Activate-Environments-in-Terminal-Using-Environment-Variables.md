@@ -31,5 +31,5 @@ In other cases feel free to let us know via `Python: Report Issue` command and w
 
 Please upvote if you run into any of these:
 
-* [Error when zsh shell is opened #188875](https://github.com/microsoft/vscode/issues/188875); this can be safely ignored.
 * [Env set in my fish config prevails over selected environment #184009](https://github.com/microsoft/vscode/issues/184009); workaround stated above in limitations section could help.
+* [Error when zsh shell is opened #188875](https://github.com/microsoft/vscode/issues/188875); this can be safely ignored.
