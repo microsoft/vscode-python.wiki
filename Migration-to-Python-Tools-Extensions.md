@@ -67,6 +67,8 @@ python.formatting.yapf | Use the [yapf extension](https://marketplace.visualstud
 
 If you are using a tool for which support will no longer exist in the Python extension, these are some alternatives: 
 
+* You can try the [Ruff extension](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff). Ruff has support for various linters such as [flake8-bandit](https://docs.astral.sh/ruff/rules/#flake8-bandit-s), [pycodestyle](https://docs.astral.sh/ruff/rules/#pycodestyle-e-w), [pydocstyle](https://docs.astral.sh/ruff/rules/#pydocstyle-d), [Pyflakes](https://docs.astral.sh/ruff/rules/#pyflakes-f), [mccabe](https://docs.astral.sh/ruff/rules/#mccabe-c90), and more. 
+
 * You [can disable auto update](https://code.visualstudio.com/docs/editor/extension-marketplace#_extension-autoupdate) of extensions in VS Code and remain using the latest available version that supports the tool you wish to continue to use. 
 
 * You can keep using the tool in the command line, relying on the terminal instead of the Problems view. 
@@ -75,4 +77,4 @@ If you are using a tool for which support will no longer exist in the Python ext
 
 * Create a VS Code extension for your tool, using our [Python tools extension template](http://python%20tools%20extension%20template/). 
 
-If you’re using Bandit or Pydocstyle, you are able to install plugins and then set of the Flake8 extension’s “flake8.path” setting to point to the plugin binary. For Bandit, install the [flake8-bandit](https://pypi.org/project/flake8-bandit/) plugin. For Pydocstyle, you can install the [flake8-pydocstyle](https://pypi.org/project/flake8-pydocstyle/) plugin.
+If you’re using Bandit or Pydocstyle, you can use the [Flake8 extension](https://marketplace.visualstudio.com/items?itemName=ms-python.flake8) by installing plugins. For Bandit, install the [flake8-bandit](https://pypi.org/project/flake8-bandit/) plugin. For Pydocstyle, you can install the [flake8-pydocstyle](https://pypi.org/project/flake8-pydocstyle/) plugin.
