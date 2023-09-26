@@ -1,8 +1,10 @@
-Python extension now activates selected environment in terminal without sending any activation commands ([#11039](https://github.com/microsoft/vscode-python/issues/11039)). Traditionally, terminal prompts are generally used to indicate whether a Python env is currently activated in terminal:
+Python extension now activates the selected environment in the terminal without running any activation commands ([#11039](https://github.com/microsoft/vscode-python/issues/11039)).
+
+Traditionally, when working with Python environments in the terminal, you'd see indicators showing which Python environment is currently active. For example:
 
 ![image](https://github.com/microsoft/vscode-python/assets/13199757/0c96d87c-7e06-4e2e-bb32-d3834b45b1c2)
 
-However now due to a limitation, the indicator might not be present at all, or you may continue seeing an existing indicator such as `(base)`. Nonetheless, please be assured that the environment is still activated.
+However, due to a technical limitation, you may now notice that this indicator is either absent or that you continue to see an existing indicator like `(base)`. Nonetheless, please be assured that the environment is still activated.
 
 Pro tips:
 
