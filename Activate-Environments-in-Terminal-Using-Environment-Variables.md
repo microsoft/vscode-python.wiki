@@ -21,7 +21,7 @@ Pro tips:
 Such implicit activation will not work in the following case:
 
 - Fish is selected as the shell or shell integration is turned off: `"terminal.integrated.shellIntegration.enabled": false`
-- And your shell init script (`.bashrc`, `profile.ps1` etc.) activates another environment (say `myshellenv`) for your shell. For eg. this can happen if `"base"` conda environment is activated by default: [#20885](https://github.com/microsoft/vscode-python/issues/20885).
+- And your shell init script (`config.fish` etc.) activates another environment (say `myshellenv`) for your shell. For eg. this can happen if `"base"` conda environment is activated by default: [#20885](https://github.com/microsoft/vscode-python/issues/20885).
 
 In this case `myshellenv` will override the selected environment and terminal is activated using `myshellenv` instead. This can be solved for conda base case by running the following command and restarting your shell:
 ```
