@@ -33,4 +33,5 @@ In other cases feel free to let us know via `Python: Report Issue` command and w
 
 Please upvote if you run into any of these:
 
+* [Deactivate environment command broken for venv #22037](https://github.com/microsoft/vscode-python/issues/22037)
 * [Env set in my fish config prevails over selected environment #184009](https://github.com/microsoft/vscode/issues/184009); workaround stated above in limitations section could help.
