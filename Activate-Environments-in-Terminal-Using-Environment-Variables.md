@@ -4,7 +4,7 @@ Traditionally, when working with Python environments in the terminal, you'd see 
 
 ![image](https://github.com/microsoft/vscode-python/assets/13199757/0c96d87c-7e06-4e2e-bb32-d3834b45b1c2)
 
-However, due to a technical limitation, you may now notice that this indicator is not modified, i.e it is either absent or that you continue to see an existing indicator like `(base)`. Nonetheless, please be assured that the environment is still activated.
+However, due to a technical limitation, you may now notice that this indicator is not modified, i.e it is either absent or that you continue to see an existing indicator like `(base)`. Nonetheless, please be assured that the environment has still been activated.
 
 Pro tips:
 
