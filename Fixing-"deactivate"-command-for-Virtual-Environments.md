@@ -1,4 +1,3 @@
-
 "deactivate" not working by default is a limitation of our [new approach to activate terminals](https://aka.ms/vscodePythonTerminalActivation). To fix this add the following script to any of the init scripts for the shell you're using:
 <details>
 
@@ -7,11 +6,15 @@ Bash/Zsh</summary>
 
 <p>
 
-Add at end of `~/.bashrc` or `~/.zshrc`
-
-```
-XXX
-```
+------
+- Add one of the following to `~/.bashrc` or `~/.zshrc` file. Run `code ~/.bashrc` in bash to open the file in VS Code:
+  - Download [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) script and add the following:
+  
+      ```bash
+      source <path_to_dir>/deactivate
+      ```
+  - Or add contents of [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) directly.
+------
 
 </p>
 </details>
@@ -22,11 +25,15 @@ XXX
 
 <p>
 
-Add at end of any of the profile init scripts:
-
-```
-XXX
-```
+------
+- Add one of the following to your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2). Run `code $Profile` in pwsh to open the file in VS Code:
+  - Download [`deactivate.ps1`](https://gist.github.com/karrtikr/97a7373c6a9e6e3c2df8a57992e2ef0a) script and add the following:
+  
+      ```pwsh
+      & "<path_to_dir>/deactivate.ps1"
+      ```
+  - Or add contents of [`deactivate.ps1`](https://gist.github.com/karrtikr/97a7373c6a9e6e3c2df8a57992e2ef0a) directly.
+------
 
 </p>
 </details>
@@ -37,11 +44,15 @@ XXX
 
 <p>
 
-Add at end of `~/.config/fish/config.fish`
-
-```
-XXX
-```
+------
+- Add one of the following to your `config.fish`. Run `code $__fish_config_dir/config.fish` in fish to open the file in VS Code:
+  - Download [`deactivate.fish`](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) script and add the following:
+  
+      ```fish
+      source <path_to_dir>/deactivate.fish
+      ```
+  - Or add contents of [`deactivate.fish`](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) directly.
+------
 
 </p>
 </details>
@@ -50,11 +61,15 @@ XXX
 
 <p>
 
-Add at end of <code>~/.cshrc</code>
-
-```
-XXX
-```
+------
+-Add one of the following to your `~/.cshrc`. Run `code ~/.cshrc` in fish to open the file in VS Code:
+  - Download [`deactivate.csh`](https://gist.github.com/karrtikr/36b7f07afd70200620b274f1937fa810) script and add the following:
+  
+      ```fish
+      source <path_to_dir>/deactivate.csh
+      ```
+  - Or add contents of [`deactivate.csh`](https://gist.github.com/karrtikr/36b7f07afd70200620b274f1937fa810) directly.
+------
 
 </p>
 </details>
@@ -64,12 +79,12 @@ XXX
 
 <p>
 
-Use default script for the OS:
-
-- If on Unix, use the script under `Bash/Zsh` category.
-- If Windows, use the script under `Powershell` category.
-
-Add the following script at the end of corresponding init script for your shell.
+------
+- Use default script for the OS:
+  - If on Windows, use the script under `Powershell` category.
+  - Otherwise, use the script under `Bash/Zsh` category.
+- Add the script at the end of corresponding initialization script for your shell.
+------
 
 </p>
 </details>
