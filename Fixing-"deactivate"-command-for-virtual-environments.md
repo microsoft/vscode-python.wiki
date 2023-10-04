@@ -2,12 +2,12 @@
 <details>
 
 <summary>
-Bash/Zsh</summary>
+Bash</summary>
 
 <p>
 
 ------
-- Add one of the following to `~/.bashrc` or `~/.zshrc` file. Run `code ~/.bashrc` in bash to open the file in VS Code:
+- Add one of the following to `~/.bashrc` file. Run `code ~/.bashrc` in bash to open the file in VS Code:
   - Download [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) script and add the following:
   
       ```bash
@@ -37,8 +37,28 @@ Bash/Zsh</summary>
 
 </p>
 </details>
+
 <details>
 
+<summary>
+Zsh</summary>
+
+<p>
+
+------
+- Add one of the following to `~/.zshrc` file. Run `code ~/.zshrc` in bash to open the file in VS Code:
+  - Download [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) script and add the following:
+  
+      ```bash
+      source <path_to_dir>/deactivate
+      ```
+  - Or add contents of [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) directly.
+------
+
+</p>
+</details>
+
+<details>
 <summary>Fish
 </summary>
 
@@ -82,7 +102,7 @@ Bash/Zsh</summary>
 ------
 - Use default script for the OS:
   - If on Windows, use the script under `Powershell` category.
-  - Otherwise, use the script under `Bash/Zsh` category.
+  - Otherwise, use the script under `Bash` category.
 - Add the script at the end of corresponding initialization script for your shell.
 ------
 
