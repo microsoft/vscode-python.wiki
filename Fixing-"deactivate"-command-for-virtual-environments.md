@@ -26,7 +26,7 @@ Bash</summary>
 <p>
 
 ------
-- Add one of the following to your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2). Run `code $Profile` in pwsh to open the file in VS Code:
+- Add one of the following to your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2). Run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
   - Download [`deactivate.ps1`](https://gist.github.com/karrtikr/97a7373c6a9e6e3c2df8a57992e2ef0a) script and add the following:
   
       ```pwsh
