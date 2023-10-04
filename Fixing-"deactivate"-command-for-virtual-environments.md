@@ -112,3 +112,7 @@ Zsh</summary>
 #### Why it works:
 
 In the new approach, we do not run `<venv>/<bin>/activate` script which traditionally registers [the `deactivate` shell hook](https://github.com/python/cpython/blob/3f5c5649cfefe5b03cebe53b3ae766e2739eee23/Lib/venv/scripts/common/activate#L4-L36). Hence we need to add it manually to shell initialization script (`~/.bashrc` for example) which is executed automatically when a terminal starts.
+
+#### Alternative solution:
+
+Turn off auto-activation: set `"python.terminal.activateEnvironment": false`, reload the window & reopen the shells.
