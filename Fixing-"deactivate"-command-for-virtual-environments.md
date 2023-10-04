@@ -115,4 +115,4 @@ In the new approach, we do not run `<venv>/<bin>/activate` script which traditio
 
 #### Alternative solution:
 
-Turn off auto-activation: set `"python.terminal.activateEnvironment": false`, reload the window & reopen the shells.
+Turn off auto-activation: Set `"python.terminal.activateEnvironment": false`, reload window & reopen the shells.
