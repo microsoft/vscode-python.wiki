@@ -18,7 +18,8 @@ Bash</summary>
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
-   ![image](https://github.com/microsoft/vscode-python/assets/13199757/bbd259ba-762c-4573-b42b-6cbc33f401cc)
+
+  ![image](https://github.com/microsoft/vscode-python/assets/13199757/bbd259ba-762c-4573-b42b-6cbc33f401cc)
 
 ------
 
@@ -40,6 +41,7 @@ Bash</summary>
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
+
   ![image](https://github.com/microsoft/vscode-python/assets/13199757/0bd352c7-3c3b-4587-b256-977b81e1dfae)
 ------
 
@@ -62,6 +64,7 @@ Zsh</summary>
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
+
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/856c0c6c-28aa-45f5-a6f1-ca62f938ec52)
 
 ------
@@ -84,6 +87,7 @@ Zsh</summary>
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
+
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/a2023b91-fc2f-4d6e-b922-9a075e074bb4)
 
 ------
@@ -104,6 +108,7 @@ Zsh</summary>
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
+
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/4e2897ea-8f88-44b1-ac80-d59700c1e56f)
 
 ------
