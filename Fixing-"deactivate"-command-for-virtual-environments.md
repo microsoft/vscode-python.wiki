@@ -57,7 +57,7 @@ Zsh</summary>
 
 ------
 - Download [the deactivate script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
-- Edit your `~/.zshrc` file to add the following, you can run `code ~/.zshrc` in bash to open the file in VS Code:
+- Edit your `~/.zshrc` file to add the following, you can run `code ~/.zshrc` in zsh to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
    source ~/.vscode-python/deactivate
@@ -80,7 +80,7 @@ Zsh</summary>
 
 ------
 - Download [the deactivate.fish script](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) into say, `~/.vscode-python` directory.
-- Edit your `~/.bashrc` file to add the following, you can run `code ~/.bashrc` in bash to open the file in VS Code:
+- Edit your `config.fish` file to add the following, you can run `code $__fish_config_dir/config.fish` in fish to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
    source ~/.vscode-python/deactivate.fish
@@ -101,7 +101,7 @@ Zsh</summary>
 
 ------
 - Download [the deactivate.csh script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
-- Edit your `~/.cshrc` file to add the following, you can run `code ~/.cshrc` in bash to open the file in VS Code:
+- Edit your `~/.cshrc` file to add the following, you can run `code ~/.cshrc` in csh to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
    source ~/.vscode-python/deactivate
