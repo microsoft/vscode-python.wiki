@@ -1,4 +1,7 @@
-"deactivate" not working by default is a limitation of our [new approach to activate terminals](https://aka.ms/vscodePythonTerminalActivation). To fix this add the following script to any of the init scripts for the shell you're using:
+"deactivate" not working by default is a limitation of our [new approach to activate terminals](https://aka.ms/vscodePythonTerminalActivation). To fix this the following script needs to be added to any of the init scripts for the shell you're using:
+
+> Tip: Clicking the `"Edit <script>"` button on the notification automatically does the editing for you.
+
 <details>
 
 <summary>
@@ -7,13 +10,16 @@ Bash</summary>
 <p>
 
 ------
-- Add one of the following to `~/.bashrc` file. Run `code ~/.bashrc` in bash to open the file in VS Code:
-  - Download [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) script and add the following:
-  
-      ```bash
-      source <path_to_dir>/deactivate
-      ```
-  - Or add contents of [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) directly.
+- Download [the deactivate script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
+- Edit your `~/.bashrc` file to add the following, you can run `code ~/.bashrc` in bash to open the file in VS Code:
+   ```bash
+   # >>> VSCode venv deactivate hook >>>
+   source ~/.vscode-python/deactivate
+   # <<< VSCode venv deactivate hook <<<
+   ```
+- For example:
+   ![image](https://github.com/microsoft/vscode-python/assets/13199757/bbd259ba-762c-4573-b42b-6cbc33f401cc)
+
 ------
 
 </p>
@@ -26,13 +32,15 @@ Bash</summary>
 <p>
 
 ------
-- Add one of the following to your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2). Run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
-  - Download [`deactivate.ps1`](https://gist.github.com/karrtikr/97a7373c6a9e6e3c2df8a57992e2ef0a) script and add the following:
-  
-      ```pwsh
-      & "<path_to_dir>/deactivate.ps1"
-      ```
-  - Or add contents of [`deactivate.ps1`](https://gist.github.com/karrtikr/97a7373c6a9e6e3c2df8a57992e2ef0a) directly.
+- Download [the deactivate.ps1 script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
+- Edit your your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2) to add the following, you can run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
+   ```pwsh
+   # >>> VSCode venv deactivate hook >>>
+   & "~/.vscode-python/deactivate.ps1"
+   # <<< VSCode venv deactivate hook <<<
+   ```
+- For example:
+  ![image](https://github.com/microsoft/vscode-python/assets/13199757/0bd352c7-3c3b-4587-b256-977b81e1dfae)
 ------
 
 </p>
@@ -46,13 +54,16 @@ Zsh</summary>
 <p>
 
 ------
-- Add one of the following to `~/.zshrc` file. Run `code ~/.zshrc` in bash to open the file in VS Code:
-  - Download [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) script and add the following:
-  
-      ```bash
-      source <path_to_dir>/deactivate
-      ```
-  - Or add contents of [`deactivate`](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) directly.
+- Download [the deactivate script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
+- Edit your `~/.zshrc` file to add the following, you can run `code ~/.zshrc` in bash to open the file in VS Code:
+   ```bash
+   # >>> VSCode venv deactivate hook >>>
+   source ~/.vscode-python/deactivate
+   # <<< VSCode venv deactivate hook <<<
+   ```
+- For example:
+   ![image](https://github.com/microsoft/vscode-python/assets/13199757/856c0c6c-28aa-45f5-a6f1-ca62f938ec52)
+
 ------
 
 </p>
@@ -65,13 +76,16 @@ Zsh</summary>
 <p>
 
 ------
-- Add one of the following to your `config.fish`. Run `code $__fish_config_dir/config.fish` in fish to open the file in VS Code:
-  - Download [`deactivate.fish`](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) script and add the following:
-  
-      ```fish
-      source <path_to_dir>/deactivate.fish
-      ```
-  - Or add contents of [`deactivate.fish`](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) directly.
+- Download [the deactivate.fish script](https://gist.github.com/karrtikr/e992819a848936596ef3ca549e7b473d) into say, `~/.vscode-python` directory.
+- Edit your `~/.bashrc` file to add the following, you can run `code ~/.bashrc` in bash to open the file in VS Code:
+   ```bash
+   # >>> VSCode venv deactivate hook >>>
+   source ~/.vscode-python/deactivate.fish
+   # <<< VSCode venv deactivate hook <<<
+   ```
+- For example:
+   ![image](https://github.com/microsoft/vscode-python/assets/13199757/a2023b91-fc2f-4d6e-b922-9a075e074bb4)
+
 ------
 
 </p>
@@ -82,13 +96,16 @@ Zsh</summary>
 <p>
 
 ------
--Add one of the following to your `~/.cshrc`. Run `code ~/.cshrc` in fish to open the file in VS Code:
-  - Download [`deactivate.csh`](https://gist.github.com/karrtikr/36b7f07afd70200620b274f1937fa810) script and add the following:
-  
-      ```fish
-      source <path_to_dir>/deactivate.csh
-      ```
-  - Or add contents of [`deactivate.csh`](https://gist.github.com/karrtikr/36b7f07afd70200620b274f1937fa810) directly.
+- Download [the deactivate.csh script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
+- Edit your `~/.cshrc` file to add the following, you can run `code ~/.cshrc` in bash to open the file in VS Code:
+   ```bash
+   # >>> VSCode venv deactivate hook >>>
+   source ~/.vscode-python/deactivate
+   # <<< VSCode venv deactivate hook <<<
+   ```
+- For example:
+   ![image](https://github.com/microsoft/vscode-python/assets/13199757/4e2897ea-8f88-44b1-ac80-d59700c1e56f)
+
 ------
 
 </p>
@@ -108,6 +125,8 @@ Zsh</summary>
 
 </p>
 </details>
+
+Make sure to **restart the shell** after editing your script, reloading VS Code will not work to apply this change.
 
 #### Why it works:
 
