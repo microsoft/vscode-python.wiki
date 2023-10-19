@@ -104,7 +104,7 @@ Zsh</summary>
 - Edit your `~/.cshrc` file to add the following, you can run `code ~/.cshrc` in csh to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
-   source ~/.vscode-python/deactivate
+   source ~/.vscode-python/deactivate.csh
    # <<< VSCode venv deactivate hook <<<
    ```
 - For example:
