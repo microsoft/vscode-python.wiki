@@ -14,10 +14,11 @@ Bash</summary>
 - Edit your `~/.bashrc` file to add the following, you can run `code ~/.bashrc` in bash to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
-   source ~/.vscode-python/deactivate
+   source <path_to_dir>/deactivate
    # <<< VSCode venv deactivate hook <<<
    ```
-- For example:
+  where `<path_to_dir>` is the directory where you downloaded the deactivate script.
+- For example, if path to directory was `~/.vscode-python`:
 
   ![image](https://github.com/microsoft/vscode-python/assets/13199757/bbd259ba-762c-4573-b42b-6cbc33f401cc)
 
@@ -37,10 +38,11 @@ Bash</summary>
 - Edit your your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2) to add the following, you can run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
    ```pwsh
    # >>> VSCode venv deactivate hook >>>
-   & "~/.vscode-python/deactivate.ps1"
+   & "<path_to_dir>/deactivate.ps1"
    # <<< VSCode venv deactivate hook <<<
    ```
-- For example:
+   where `<path_to_dir>` is the directory where you downloaded the deactivate script.
+- For example, if path to directory was `~/.vscode-python`:
 
   ![image](https://github.com/microsoft/vscode-python/assets/13199757/0bd352c7-3c3b-4587-b256-977b81e1dfae)
 ------
@@ -60,10 +62,11 @@ Zsh</summary>
 - Edit your `~/.zshrc` file to add the following, you can run `code ~/.zshrc` in zsh to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
-   source ~/.vscode-python/deactivate
+   source <path_to_dir>/deactivate
    # <<< VSCode venv deactivate hook <<<
    ```
-- For example:
+   where `<path_to_dir>` is the directory where you downloaded the deactivate script.
+- For example, if path to directory was `~/.vscode-python`:
 
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/856c0c6c-28aa-45f5-a6f1-ca62f938ec52)
 
@@ -83,10 +86,11 @@ Zsh</summary>
 - Edit your `config.fish` file to add the following, you can run `code $__fish_config_dir/config.fish` in fish to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
-   source ~/.vscode-python/deactivate.fish
+   source <path_to_dir>/deactivate.fish
    # <<< VSCode venv deactivate hook <<<
    ```
-- For example:
+   where `<path_to_dir>` is the directory where you downloaded the deactivate script.
+- For example, if path to directory was `~/.vscode-python`:
 
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/a2023b91-fc2f-4d6e-b922-9a075e074bb4)
 
@@ -104,10 +108,11 @@ Zsh</summary>
 - Edit your `~/.cshrc` file to add the following, you can run `code ~/.cshrc` in csh to open the file in VS Code:
    ```bash
    # >>> VSCode venv deactivate hook >>>
-   source ~/.vscode-python/deactivate.csh
+   source <path_to_dir>/deactivate.csh
    # <<< VSCode venv deactivate hook <<<
    ```
-- For example:
+   where `<path_to_dir>` is the directory where you downloaded the deactivate script.
+- For example, if path to directory was `~/.vscode-python`:
 
    ![image](https://github.com/microsoft/vscode-python/assets/13199757/4e2897ea-8f88-44b1-ac80-d59700c1e56f)
 
