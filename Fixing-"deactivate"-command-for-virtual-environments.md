@@ -35,7 +35,7 @@ Bash</summary>
 
 ------
 - Download [the deactivate.ps1 script](https://gist.github.com/karrtikr/963469ba74c9b7632d2c43224ffa2f25) into say, `~/.vscode-python` directory.
-- Edit your your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2) to add the following, you can run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
+- Edit your [PowerShell profile](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.2) to add the following, you can run `code $Profile` in pwsh to open (or if need be, create) the file in VS Code:
    ```pwsh
    # >>> VSCode venv deactivate hook >>>
    & "<path_to_dir>/deactivate.ps1"
