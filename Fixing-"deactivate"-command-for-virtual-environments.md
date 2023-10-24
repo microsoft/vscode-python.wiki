@@ -1,6 +1,6 @@
 "deactivate" not working by default is a limitation of our [new approach to activate terminals](https://aka.ms/vscodePythonTerminalActivation). To fix this the following script needs to be added to any of the init scripts for the shell you're using:
 
-> Tip: Clicking the `"Edit <script>"` button on the notification automatically does this editing for you.
+_Tip: Clicking the `"Edit <script>"` button on the notification automatically does this editing for you._
 
 <details>
 
