@@ -13,8 +13,7 @@ Pro tips:
     <img src="https://github.com/microsoft/vscode-python/assets/13199757/b8e43b02-0794-49b5-9353-050714ca2bf5" width=500 />
 
 - Click "Show environment contributions" if you're interested in which specific environment variables were applied to activate this terminal:
-
-    ![image](https://github.com/microsoft/vscode-python/assets/13199757/ac24828b-50f3-4635-b696-f7bfefa3a3ea)
+    ![image](https://github.com/microsoft/vscode-python/assets/13199757/de5cf7b9-85f3-43bb-8c94-d8c996f20d7e)
 
 ### Limitations:
 
