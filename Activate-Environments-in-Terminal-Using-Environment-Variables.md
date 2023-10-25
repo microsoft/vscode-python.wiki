@@ -18,20 +18,13 @@ Pro tips:
 
 ### Limitations:
 
-Such implicit activation will not work in the following case:
+Such implicit activation will not work if both of the following is true:
 
-- Fish is selected as the shell or shell integration is turned off: `"terminal.integrated.shellIntegration.enabled": false`
-- And your shell init script (`config.fish` etc.) activates another environment (say `myshellenv`) for your shell. For eg. this can happen if `"base"` conda environment is activated by default: [#20885](https://github.com/microsoft/vscode-python/issues/20885).
+- Automatic shell integration is turned off: `"terminal.integrated.shellIntegration.enabled": false` or [not working](https://code.visualstudio.com/docs/terminal/shell-integration#_automatic-script-injection).
+- Your shell init script (`config.fish` etc.) activates another environment (say `myshellenv`) for your shell. For eg. this can happen if `"base"` conda environment is activated by default: [#20885](https://github.com/microsoft/vscode-python/issues/20885).
 
 In this case `myshellenv` will override the selected environment and terminal is activated using `myshellenv` instead. This can be solved for conda base case by running the following command and restarting your shell:
 ```
 conda config --set auto_activate_base False
 ```
 In other cases feel free to let us know via `Python: Report Issue` command and we can help exploring workarounds for you.
-
-### Known issues:
-
-Please upvote if you run into any of these:
-
-* [Deactivate environment command broken for venv #22037](https://github.com/microsoft/vscode-python/issues/22037)
-* [Env set in my fish config prevails over selected environment #184009](https://github.com/microsoft/vscode/issues/184009); workaround stated above in limitations section could help.
