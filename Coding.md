@@ -1,6 +1,6 @@
 # Prerequisites
 
-1. [Node.js](https://nodejs.org/) 16.17.0
+1. [Node.js](https://nodejs.org/) 18.17.0
 1. An [upstream-supported version](https://devguide.python.org/#status-of-python-branches) of [Python](https://www.python.org/)
 1. Windows, macOS, or Linux
 1. [Visual Studio Code](https://code.visualstudio.com/)
@@ -70,11 +70,8 @@ python3 -m venv .venv
 # On bash/zsh it's ...
 source .venv/bin/activate
 # The Python code in the extension is formatted using Black.
-python3 -m pip install black
-# Install Python dependencies using `python3`. If it fails, it'll fallback to using `python` instead which also works.
-# If you want to use a different interpreter then specify it in the
-# CI_PYTHON_PATH environment variable.
-npx gulp installPythonLibs
+python3 -m pip install nox
+nox --session install_python_libs
 ```
 
 To build without translations, set the [`DISABLE_TRANSLATIONS` environment variable to `true`](https://github.com/microsoft/vscode-python/blob/b8734a9fded8f2659d9bb17e5763ffa7b0370cfc/build/webpack/common.js#L57).
