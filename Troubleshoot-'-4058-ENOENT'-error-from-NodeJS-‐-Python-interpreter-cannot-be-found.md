@@ -11,7 +11,7 @@ You could be facing this issue due to your environment variables being misconfig
 
 # Comspec variable
 
-Make sure `ComSpec` points to the correct value. Usually, it should point to `ComSpec=C:\WINDOWS\system32\cmd.exe`.
+Make sure `ComSpec` points to the correct value. Usually, it should point to `ComSpec=C:\WINDOWS\system32\cmd.exe`. You can check this by opening Command Prompt (cmd) either in VS Code, by opening Command Prompt via the terminal, or outside VS Code, by searching for "Command Prompt" in the start menu. Once you have a cmd open, type `set Comspec`:
 
 ![image](https://user-images.githubusercontent.com/13199757/207317911-8a7bea7e-6edf-42a4-be16-66c48cdd9ff7.png)
 
@@ -28,7 +28,7 @@ Make sure to then close and re-open all instances of VS Code ⚠️ DO NOT RESTA
 
 # Path variable
 
-If your ComSpec variable points to the correct value, your `Path` variable might be missing certain directories such as `C:\WINDOWS\system32`. 
+If your ComSpec variable points to the correct value, your `Path` variable might be missing certain directories such as `C:\WINDOWS\system32`. You can check this by opening Command Prompt (cmd) either in VS Code, by opening Command Prompt via the terminal,  or outside VS Code, by searching for "Command Prompt" in the start menu. Once you have cmd open, type `set PATH`:
 
 ![image](https://user-images.githubusercontent.com/60888380/145476569-fb07009e-21ef-4c3c-a312-0887006ce4b2.png)
 
