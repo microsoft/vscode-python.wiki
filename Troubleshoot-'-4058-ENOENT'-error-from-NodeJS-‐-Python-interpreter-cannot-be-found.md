@@ -11,11 +11,16 @@ You could be facing this issue due to your environment variables being misconfig
 
 # Comspec variable
 
-Make sure `ComSpec` points to the correct value. Usually, it should point to `ComSpec=C:\WINDOWS\system32\cmd.exe`. You can check this by opening Command Prompt (cmd) either in VS Code, by opening Command Prompt via the terminal, or outside VS Code, by searching for "Command Prompt" in the start menu. Once you have a cmd open, type `set Comspec`:
+Make sure `ComSpec` points to the correct value. Usually, it should point to `ComSpec=C:\WINDOWS\system32\cmd.exe`. You can check this by opening Command Prompt (cmd) either in VS Code, by opening Command Prompt via the terminal, or outside VS Code, by searching for "Command Prompt" in the start menu. 
+
+<img width="268" alt="open-cmd" src="https://github.com/microsoft/vscode-python/assets/60238438/af695096-1479-44bc-84a0-5772e0436d5a">
+
+
+Once you have a cmd open, type `set Comspec`:
 
 ![image](https://user-images.githubusercontent.com/13199757/207317911-8a7bea7e-6edf-42a4-be16-66c48cdd9ff7.png)
 
-You can fix it using the environment variable UI. In the start menu type 'environment`, and you should get this option
+You can also check and edit the value of `ComSpec` through the environment variable UI. In the start menu type 'environment`, and you should get this option
 ![image](https://user-images.githubusercontent.com/3840081/125742612-8b0f3852-063e-4fae-9656-522fc8c2a2c5.png)
 
 Navigate to **Advanced** -> **Environment Variables...**:
