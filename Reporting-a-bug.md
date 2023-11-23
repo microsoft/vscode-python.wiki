@@ -12,8 +12,7 @@
 
 ## The extension loads
 
-1. Run the `Python: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) (**note**: If the command is missing, please follow the instructions [farther below](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug/_edit#the-extension-wont-even-start) this page to use the `Help: Report Issue...` command):
-
+1. Run the `Python: Report Issue...` command from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) (**note**: If the command is missing, please follow the [instructions below](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug#the-extension-wont-even-start
 ![Screenshot of the "Report Issue" window opened via the `Python: Report Issue...` command](https://user-images.githubusercontent.com/54418/145110420-811310d5-323a-4bf3-be6d-52810ec51e4e.png)
 
 3. Fill in the details of the bug where there are `XXX` markers (you will have a chance to add screenshots and GIFs momentarily).
