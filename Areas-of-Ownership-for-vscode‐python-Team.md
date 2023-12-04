@@ -2,16 +2,16 @@
 
 | Area Label | Owner |
 |---|---|
-| area-api | @karthiknadig
+| area-api | @karrtikr @karthiknadig
 | area-repl | @anthonykim1
 | area-linting | @karthiknadig
 | area-testing | @eleanorjboyd
-| area-editor-* | 
+| area-editor-* | @karrtikr
 | area-internal | @brettcannon
 | area-terminal | @karrtikr
 | area-debugging | @paulacamargo25
 | area-formatting | @karthiknadig
-| area-diagnostics | @karthiknadig
+| area-diagnostics | @karthiknadig @karrtikr
 | area-data science | 
 | area-intellisense | @karthiknadig
 | area-environments | @karrtikr
