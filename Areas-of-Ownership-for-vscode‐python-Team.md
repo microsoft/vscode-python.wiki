@@ -1,4 +1,5 @@
-Areas labels within the `vscode-python` repo:
+# Areas labels within the `vscode-python` repo:
+
 | Area Label | Owner |
 |---|---|
 | area-api | @karthiknadig
@@ -15,7 +16,7 @@ Areas labels within the `vscode-python` repo:
 | area-intellisense | @karthiknadig
 | area-environments | @karrtikr
 
-Repos under ownership across all supported tools:
+# Repos under ownership across all supported tools:
 * repo:microsoft/vscode-python 
 * repo:microsoft/vscode-pylint 
 * repo:microsoft/vscode-black-formatter 
