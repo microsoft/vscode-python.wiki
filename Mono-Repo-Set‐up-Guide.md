@@ -21,6 +21,7 @@ Then create a virtual environment:
 In cases where each project folder may have different dependencies that may conflict with each other, and therefore can't be installed in the same virtual environment, you can take advantage of [multi-root workspaces](https://code.visualstudio.com/docs/editor/multi-root-workspaces).
 
 **Example repo:** [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
+> Note: this repository is currently _not_ set up to be used as a multi-root workspace. It's an example of a codebase that can be set up by following the steps below. 
 
 ## Set up steps 
 In VS Code, open one of the project folders in your mono repo in VS Code:
