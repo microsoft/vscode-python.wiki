@@ -26,3 +26,4 @@
 * repo:microsoft/vscode-autopep8 
 * repo:microsoft/vscode-python-tools-extension-template 
 * repo:microsoft/vscode-python-debugger
+* repo:microsoft/vscode-mypy
