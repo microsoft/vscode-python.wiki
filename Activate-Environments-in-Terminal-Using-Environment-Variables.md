@@ -28,6 +28,6 @@ In this case `myshellenv` will override the selected environment and terminal is
 conda config --set auto_activate_base False
 ```
 
-For more information on environment variables as they relate to workspace and terminal activation, please see our docs on [environment variable definitions file](https://code.visualstudio.com/docs/python/environments#_environment-variable-definitions-file).
+For more information on environment variables as they relate to workspace environments and terminal activation, please see our docs on [environment variable definitions file](https://code.visualstudio.com/docs/python/environments#_environment-variable-definitions-file).
 
 In other cases feel free to let us know via `Python: Report Issue` command and we can help exploring workarounds for you.
