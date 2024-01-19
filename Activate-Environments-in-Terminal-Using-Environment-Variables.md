@@ -1,4 +1,4 @@
-Python extension now activates the selected environment in the terminal without running any activation commands ([#11039](https://github.com/microsoft/vscode-python/issues/11039)).
+Python extension now activates the selected environment in the terminal without running any activation commands ([#11039](https://github.com/microsoft/vscode-python/issues/11039)) using environment variables.
 
 Traditionally, when working with Python environments in the terminal, you'd see indicators showing which Python environment is currently active. For example:
 
@@ -27,4 +27,7 @@ In this case `myshellenv` will override the selected environment and terminal is
 ```
 conda config --set auto_activate_base False
 ```
+
+For more information on environment variables as they relate to workspace and terminal activation, please see our docs on [environment variable definitions file](https://code.visualstudio.com/docs/python/environments#_environment-variable-definitions-file).
+
 In other cases feel free to let us know via `Python: Report Issue` command and we can help exploring workarounds for you.
