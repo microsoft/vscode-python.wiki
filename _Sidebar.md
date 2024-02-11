@@ -1,4 +1,5 @@
 # Usage
+- [Roadmap](https://github.com/microsoft/vscode-python/wiki/Roadmap)
 - [Documentation](https://aka.ms/pvsc-docs)
 - [Reporting a bug](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug)
 - [A/B experiments](https://github.com/microsoft/vscode-python/wiki/AB-Experiments)
