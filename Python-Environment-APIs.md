@@ -12,6 +12,7 @@ import { PythonExtension } from '@vscode/python-extension';
 
 // Load the Python extension API
 const pythonApi: PythonExtension = await PythonExtension.api();
+const environmentApi = pythonApi.environments;
 ```
 
 ## Extension API Usage
@@ -20,7 +21,7 @@ const pythonApi: PythonExtension = await PythonExtension.api();
 
 ```typescript
 // This will return something like /usr/bin/python
-const environmentPath = pythonApi.environments.getActiveEnvironmentPath();
+const environmentPath = environmentApi.getActiveEnvironmentPath();
 
 // `environmentPath.path` carries the value of the setting. Note that this path may point to a folder and not the
 // python binary. Depends entirely on how the env was created.
@@ -29,7 +30,7 @@ const environmentPath = pythonApi.environments.getActiveEnvironmentPath();
 // Also, the path specified may not be valid, use the following to get complete details for this environment if
 // need be.
 
-const environment = await pythonApi.environments.resolveEnvironment(environmentPath);
+const environment = await environmentApi.resolveEnvironment(environmentPath);
 if (environment) {
     // run your script here.
 }
@@ -38,7 +39,7 @@ if (environment) {
 ### Change the current active environment
 
 ```typescript
-await pythonApi.environments.updateActiveEnvironment('/bin/usr/python');
+await environmentApi.updateActiveEnvironment('/bin/usr/python');
 ```
 
 ### Get notified when active environment is changed
@@ -46,19 +47,19 @@ await pythonApi.environments.updateActiveEnvironment('/bin/usr/python');
 ```typescript
 let currentActivePython = undefined;
 extContext.subscriptions.push(
-    pythonApi.environments.onDidChangeActiveEnvironment((e: ActiveEnvironmentPathChangeEvent) => {
+    environmentApi.onDidChangeActiveEnvironment((e: ActiveEnvironmentPathChangeEvent) => {
         currentActivePython = e.path;
     }),
 );
 // Get currently selected environment.
-currentActivePython = pythonApi.environments.getActiveEnvironmentPath()?.path;
+currentActivePython = environmentApi.getActiveEnvironmentPath()?.path;
 ```
 
 ### Get current known environments
 
 ```typescript
 // Use this way if you don't really want to wait for the extension to fully load info for all environments.
-const environments = pythonApi.environments.known;
+const environments = environmentApi.known;
 ```
 
 ### Detect new environments or changes to the interpreters discovered in the system
@@ -66,7 +67,7 @@ const environments = pythonApi.environments.known;
 ```typescript
 const environments: string[] | undefined;
 extContext.subscriptions.push(
-    pythonApi.environments.onDidEnvironmentsChanged((e: EnvironmentsChangeEvent) => {
+    environmentApi.onDidEnvironmentsChanged((e: EnvironmentsChangeEvent) => {
         if (environments) {
             // handle changes here based on add, remove, update
         }
@@ -74,36 +75,36 @@ extContext.subscriptions.push(
 );
 
 // Get the current list of environments.
-environments = pythonApi.environments.known;
+environments = environmentApi.known;
 ```
 
 ### Get all details for a particular environment
 
 ```typescript
-const detail = pythonApi.environments.resolveEnvironment(`usr/bin/python`);
+const detail = environmentApi.resolveEnvironment(`usr/bin/python`);
 ```
 
 ### Get all details for all environments in the system
 
 ```typescript
 // Trigger a full refresh and wait for it to complete.
-await pythonApi.environments.refreshEnvironments();
-const environments = pythonApi.environments.known;
+await environmentApi.refreshEnvironments();
+const environments = environmentApi.known;
 ```
 
 ### Look for a particular environment and set it
 
 ```typescript
-const envs = pythonApi.environments.known;
+const envs = environmentApi.known;
 const foundEnv = envs.find(p => p.name === 'envName');
 if (foundEnv) {
-    await pythonApi.environments.updateActiveEnvironment(foundEnv);
+    await environmentApi.updateActiveEnvironment(foundEnv);
 } else {
     // Could not find the path, maybe a refresh is needed?
-    await pythonApi.environments.refreshEnvironments();
+    await environmentApi.refreshEnvironments();
     const foundEnv = envs.find(p => p.name === 'envName');
     if (foundEnv) {
-        await pythonApi.environments.updateActiveEnvironment(foundEnv);
+        await environmentApi.updateActiveEnvironment(foundEnv);
     } else {
         // Environment not found in the system.
     }
