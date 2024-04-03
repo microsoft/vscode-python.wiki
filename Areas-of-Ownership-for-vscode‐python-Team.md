@@ -17,9 +17,9 @@
 | area-environments | @karrtikr
 
 # Repos under ownership across all supported tools:
-* [repo:microsoft/vscode-python]((https://github.com/microsoft/vscode-python)
+* [repo:microsoft/vscode-python](https://github.com/microsoft/vscode-python)
 * [repo:microsoft/vscode-pylint](https://github.com/microsoft/vscode-pylint)
-* [repo:microsoft/vscode-black-formatter] (https://github.com/microsoft/vscode-black-formatter)
+* [repo:microsoft/vscode-black-formatter](https://github.com/microsoft/vscode-black-formatter)
 * [repo:microsoft/vscode-isort](https://github.com/microsoft/vscode-isort)
 * [repo:microsoft/lsprotocol](https://github.com/microsoft/lsprotocol)
 * [repo:microsoft/vscode-flake8](https://github.com/microsoft/vscode-flake8)
