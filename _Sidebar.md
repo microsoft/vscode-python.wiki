@@ -20,3 +20,4 @@
 # Reference
 
 - [Environment API](https://github.com/microsoft/vscode-python/wiki/Python-Environment-APIs)
+- [Python Environment Search](https://github.com/microsoft/vscode-python/wiki/Python-Environment-Search)
