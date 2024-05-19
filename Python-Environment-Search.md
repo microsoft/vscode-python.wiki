@@ -198,6 +198,12 @@
     </tbody>
 </table>
 
+# TODO
+* Searching Python executables in current Path
+* Getting missing information of Python environments (version, envPath, etc)
+    Currently assumption is this will be done in TS layer.
+* Searching for Python in Workspace folders.
+
 # Design principles
 * Avoid spawning processes (this is slow, e.g. conda)
 * Async only if required   
