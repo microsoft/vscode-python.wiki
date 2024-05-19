@@ -501,6 +501,9 @@ for each known_install_folder in [<home>/anaconda3, <home>/miniconda3, etc]:
 * For Python we only focus on the standard python installations shipped by pyenv.
     I.e. jython, pypy, etc are not considered.
     We only look for folders in `versions` directory that contains just version info.
+* The version of `pyenv` can be extracted from the file path of `pyenv` installation. 
+    If installed using homebrew, then this is installed in `/opt/hombrew/bin/pyenv`, `/usr/local/bin/pyenv`
+    & that resolves to the real path `/opt/homebrew/Cellar/pyenv/2.4.0/libexec/pyenv`, `/usr/local/Cellar/pyenv/2.4.1/libexec/pyenv`
 
 **Conda:**
 * The `versions` directory is the only place where Python installations are stored.
