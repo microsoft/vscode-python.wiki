@@ -1,5 +1,5 @@
 
-# Environment types supported and general info retrieved
+# Environment types supported and info retrieved
 
 <table>
     <thead>
