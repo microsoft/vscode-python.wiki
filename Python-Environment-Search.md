@@ -359,7 +359,7 @@ for each directory under `<home>/AppData/Local/Microsoft/WindowsApps`:
 * MacOS
 * Linux
 
-** Notes**
+**Notes**
 * Install folders & symlinks documented here https://formulae.brew.sh/formula/python@3.9
 * Homebrew install locations documented here https://docs.brew.sh/Installation
 
@@ -395,7 +395,7 @@ for each file under `<homebrew_dir>/bin`:
 * Linux
 * Windows
 
-** Notes**
+**Notes**
 * Structure of conda envionment
     * A conda install folder will have a default environment with Python
     * the `envs` sub directory in a conda installation contains all conda environments belonging to that conda installation
@@ -499,7 +499,7 @@ for each known_install_folder in [<home>/anaconda3, <home>/miniconda3, etc]:
 * Linux
 * Windows
 
-** Notes**
+**Notes**
 * Structure of pyenv directory
     * The `versions` folder contains all installed versions/copies of Python
 * Windows has a separate implementation of pyenv
@@ -565,7 +565,7 @@ for each dir in pyenv directory:
 * Linux
 * Windows
 
-** Notes**
+**Notes**
 * They have a `.project` file in the root of the environment 
     This file contains the path to the project directory thats associated with this environment.
 * They have a `.pyvenv.cfg` file in the root of the environment 
@@ -598,7 +598,7 @@ for each dir in globally known directories:
 * Linux
 * Windows
 
-** Notes**
+**Notes**
 * They are regular Python environments created a specific location 
 * The location is defined in the `WORKON_HOME` environment variable.
 * Else defaults to `~/.virtualenvs`
@@ -634,7 +634,7 @@ for each dir in $WORKON_HOME:
 * Linux
 * Windows
 
-** Notes**
+**Notes**
 * They have a `.pyvenv.cfg` file in the root of the environment 
     This file contains the version of Python used in this environment.
 
