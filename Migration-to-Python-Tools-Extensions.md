@@ -77,4 +77,3 @@ If you are using a tool for which support will no longer exist in the Python ext
 
 * Create a VS Code extension for your tool, using our [Python tools extension template](http://python%20tools%20extension%20template/). 
 
-If you’re using Bandit or Pydocstyle, you can use the [Flake8 extension](https://marketplace.visualstudio.com/items?itemName=ms-python.flake8) by installing plugins. For Bandit, install the [flake8-bandit](https://pypi.org/project/flake8-bandit/) plugin. For Pydocstyle, you can install the [flake8-pydocstyle](https://pypi.org/project/flake8-pydocstyle/) plugin.
