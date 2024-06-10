@@ -78,7 +78,7 @@
                 <details>
                 <summary>❌ More...</summary>
                 Best we can get is first two parts of version (e.g. 3.12).<br>
-                However this has been deemed as not deseirable.<br>
+                However this has been deemed as not desirable.<br>
                 </details>
             </td>
             <td>N/A</td>
