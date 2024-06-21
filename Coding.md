@@ -1,6 +1,7 @@
 # Prerequisites
 
 1. [Node.js](https://nodejs.org/) 18.17.0
+1. [Rust](https://www.rust-lang.org/tools/install) 2021
 1. An [upstream-supported version](https://devguide.python.org/#status-of-python-branches) of [Python](https://www.python.org/)
 1. Windows, macOS, or Linux
 1. [Visual Studio Code](https://code.visualstudio.com/)
@@ -32,7 +33,7 @@ Always prefer to write Python code over TypeScript code. Not only does that give
 
 ### Formatting
 
-Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Black extension](https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter).
+Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) and use [Ruff extension](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff).
 
 ### 3rd-party Packages
 
@@ -71,7 +72,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 # The Python code in the extension is formatted using Black.
 python3 -m pip install nox
-nox --session install_python_libs
+nox --session setup_repo
 ```
 
 To build without translations, set the [`DISABLE_TRANSLATIONS` environment variable to `true`](https://github.com/microsoft/vscode-python/blob/b8734a9fded8f2659d9bb17e5763ffa7b0370cfc/build/webpack/common.js#L57).
