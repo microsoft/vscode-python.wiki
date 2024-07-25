@@ -2,19 +2,19 @@
 
 | Area Label | Owner |
 |---|---|
-| area-api | @karrtikr @karthiknadig
+| area-api | @karthiknadig
 | area-repl | @anthonykim1
 | area-linting | @karthiknadig
 | area-testing | @eleanorjboyd
 | area-editor-* | @karrtikr
 | area-internal | @brettcannon
-| area-terminal | @karrtikr
+| area-terminal | @anthonykim1
 | area-debugging | @paulacamargo25
 | area-formatting | @karthiknadig
-| area-diagnostics | @karthiknadig @karrtikr
+| area-diagnostics | @karthiknadig 
 | area-data science | 
 | area-intellisense | @karthiknadig
-| area-environments | @karrtikr
+| area-environments | @karthiknadig @anthonykim1
 
 # Repos under ownership across all supported tools:
 * [repo:microsoft/vscode-python](https://github.com/microsoft/vscode-python)
