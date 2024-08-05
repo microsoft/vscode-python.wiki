@@ -74,6 +74,7 @@ source .venv/bin/activate
 python3 -m pip install nox
 nox --session setup_repo
 ```
+- If you run into permission problem when running command "nox --session setup_repo" on MacOS, use sudo.
 
 To build without translations, set the [`DISABLE_TRANSLATIONS` environment variable to `true`](https://github.com/microsoft/vscode-python/blob/b8734a9fded8f2659d9bb17e5763ffa7b0370cfc/build/webpack/common.js#L57).
 
