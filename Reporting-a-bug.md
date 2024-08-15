@@ -1,5 +1,8 @@
 # Choose your own 🐜 adventure!
 
+This page outlines how to file a bug on the Python extension. If you are facing an issue with the [Python Debugger](https://github.com/microsoft/vscode-python-debugger), you can follow the same steps outlined below, but use "Python Debugger" as the extension name in the `Report Issue` command (`Python Debugger: Report Issue...`). 
+
+ 
 - VS Code on the desktop?
   - Does the Python extension at least load?
     - [Yes](#the-extension-loads)
