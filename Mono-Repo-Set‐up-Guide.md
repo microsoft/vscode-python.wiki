@@ -49,6 +49,7 @@ If the root folder contains files or metadata you need for your development, you
 
 
 If for some reason multi-root workspaces aren't a good fit for your use case, there are a few helpful extensions that may offer a suitable workaround for your workflow if you open the root folder of your mono repo as a folder in VS Code:
+- Try the new [Python Environments extension in preview](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs)
 - If you are using the [Pylint extension](https://marketplace.visualstudio.com/items?itemName=ms-python.pylint) in VS Code,  you can set the `pylint.cwd` directory to `${fileDirname}` so it can dynamically set the linter's currently working directory to the parent folder of the current file you have open in VS Code.  
 - You can install a few extensions built and maintained by the community:
    - [Suspenders](https://marketplace.visualstudio.com/items?itemName=robotpajamas.vscode-suspenders): this extension an be helpful if you are using [Pants](https://github.com/pantsbuild/pants) as your mono repo build system.
