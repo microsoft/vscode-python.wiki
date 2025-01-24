@@ -109,3 +109,15 @@ npx gulp webpack
 
 Sometimes you will need to run `npm run clean` and even `rm -r out`.
 This is especially true if you have added or removed files.
+
+## Using a Proposed API
+
+Follow these steps to incorporate a proposed API into your extension:
+
+1. **Enable the Proposed API in Your Extension**: Refer to the official guide for enabling proposed APIs in a VS Code extension: [Using Proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api).
+
+2. **Add Your Extension's Dependency to the Proposed API**: Update the `vscode-distro` repository to include your extension's dependency on the proposed API. Use this example PR as a reference: [Example PR in vscode-distro](https://github.com/microsoft/vscode-distro/pull/1065).
+
+3. **Wait for the `vscode-distro` PR to Be Merged**: Once the `vscode-distro` PR is merged, note the new hash generated from the merged changes.
+
+4. **Update VS Code to Pull the Latest Distro Changes**: Update the `distro` field in the `package.json` file in the vscode repository to use the new hash. Use this example PR as a reference: [Example PR in vscode](https://github.com/microsoft/vscode/pull/228159/files).
