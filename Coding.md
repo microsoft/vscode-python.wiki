@@ -71,7 +71,7 @@ python3 -m venv .venv
 # On bash/zsh it's ...
 source .venv/bin/activate
 # The Python code in the extension is formatted using Black.
-python3 -m pip install nox
+.venv/bin/python -m pip install nox
 nox --session setup_repo
 ```
 - If you run into permission problem when running command "nox --session setup_repo" on MacOS, use sudo.
