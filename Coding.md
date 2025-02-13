@@ -76,11 +76,30 @@ python3 -m venv .venv
 # Linux/Mac:
 # bash/zsh: source .venv/bin/activate
 # PS: & ".venv/bin/Activate.ps1"
-source .venv/bin/activate
+```
 
+Linux/Mac (sh/bash):
+```shell
+source .venv/bin/activate
 .venv/bin/python -m pip install nox
 nox --session setup_repo
 ```
+
+Linux/Mac (PS):
+```shell
+& ".venv/bin/Activate.ps1"
+.venv/bin/python -m pip install nox
+nox --session setup_repo
+```
+
+Windows (PS):
+```shell
+& ".venv/Scripts/Activate.ps1"
+.venv/Scripts/python -m pip install nox
+nox --session setup_repo
+```
+
+
 - If you run into permission problem when running command "nox --session setup_repo" on MacOS, use sudo.
 
 To build without translations, set the [`DISABLE_TRANSLATIONS` environment variable to `true`](https://github.com/microsoft/vscode-python/blob/b8734a9fded8f2659d9bb17e5763ffa7b0370cfc/build/webpack/common.js#L57).
