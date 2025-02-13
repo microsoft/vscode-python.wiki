@@ -66,11 +66,18 @@ git clone https://github.com/microsoft/vscode-python
 cd vscode-python
 npm ci
 python3 -m venv .venv
-# Activate the virtual environment as appropriate for your shell, For example, If you're on cmd, you can use...
-# ".venv/Scripts/activate.bat"
-# On bash/zsh it's ...
+
+# Activate the virtual environment as appropriate for your shell
+# Windows:
+# cmd: ".venv/Scripts/activate.bat"
+# PS: & ".venv/Scripts/Activate.ps1"
+# gitbash/bash: source .venv/Scripts/activate
+
+# Linux/Mac:
+# bash/zsh: source .venv/bin/activate
+# PS: & ".venv/bin/Activate.ps1"
 source .venv/bin/activate
-# The Python code in the extension is formatted using Black.
+
 .venv/bin/python -m pip install nox
 nox --session setup_repo
 ```
