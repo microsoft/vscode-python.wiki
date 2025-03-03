@@ -4,15 +4,15 @@
 |---|---|
 | area-api | @karthiknadig
 | area-repl | @anthonykim1
-| area-linting | @karthiknadig
+| area-linting | @eleanorjboyd
 | area-testing | @eleanorjboyd
-| area-editor-* | @karrtikr
-| area-internal | @brettcannon
+| area-editor-* | @karthiknadig
+| area-internal | @karthiknadig
 | area-terminal | @anthonykim1
-| area-debugging | @paulacamargo25
+| area-debugging | @eleanorjboyd
 | area-formatting | @karthiknadig
 | area-diagnostics | @karthiknadig 
-| area-data science | 
+| area-data science | @eleanorjboyd
 | area-intellisense | @karthiknadig
 | area-environments | @karthiknadig @anthonykim1
 
@@ -27,3 +27,4 @@
 * [repo:microsoft/vscode-python-tools-extension-template](https://github.com/microsoft/vscode-python-tools-extension-template)
 * [repo:microsoft/vscode-python-debugger](https://github.com/microsoft/vscode-python-debugger)
 * [repo:microsoft/vscode-mypy](https://github.com/microsoft/vscode-mypy)
+* [repo:microsoft/vscode-python-environments](https://github.com/microsoft/vscode-python-environments)
