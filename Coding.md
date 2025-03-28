@@ -1,6 +1,6 @@
 # Prerequisites
 
-1. [Node.js](https://nodejs.org/) 18.17.0
+1. [Node.js](https://nodejs.org/) 20.18.1
 1. [Rust](https://www.rust-lang.org/tools/install) 2021
 1. An [upstream-supported version](https://devguide.python.org/#status-of-python-branches) of [Python](https://www.python.org/)
 1. Windows, macOS, or Linux
