@@ -1,4 +1,4 @@
-# The Python Ecosystem in Visual Studio Code Roadmap - 2023/24
+# The Python Ecosystem in Visual Studio Code Roadmap
 
 Our roadmap typically looks out 12-18 months and we establish topics we want to work on. We don't start with our roadmap on a blank sheet. We develop it based on our work from last year <!-- link to previous roadmap when there is an old one -->, the findings we made over the course of the last year, and of course what we heard from you in [issues](https://github.com/microsoft/vscode-python/issues), [discussions](https://github.com/microsoft/vscode-python/discussions), [conferences](https://www.python.org/events/), [Discord](https://aka.ms/python-discord), and [Twitter](https://twitter.com/pythonvscode).
 
