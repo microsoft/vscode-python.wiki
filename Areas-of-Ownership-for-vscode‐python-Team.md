@@ -14,7 +14,7 @@
 | area-diagnostics | @karthiknadig 
 | area-data science | @eleanorjboyd
 | area-intellisense | @karthiknadig
-| area-environments | @karthiknadig @anthonykim1
+| area-environments | @eleanorjboyd @karthiknadig @anthonykim1
 
 # Repos under ownership across all supported tools:
 * [repo:microsoft/vscode-python](https://github.com/microsoft/vscode-python)
