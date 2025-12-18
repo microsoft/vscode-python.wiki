@@ -1,20 +1,21 @@
-# Help/Support
+## Help / support
 
-* [VS Code Marketplace listing](https://aka.ms/pvsc-marketplace)
-* [Documentation](https://aka.ms/pvsc-docs)
-* [Help/Support](https://github.com/microsoft/vscode-python/discussions/categories/q-a)
-* [Report an issue](https://github.com/microsoft/vscode-python/issues) ([instructions on bug reporting](https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug))
+- VS Code Marketplace listing: https://aka.ms/pvsc-marketplace
+- Documentation: https://aka.ms/pvsc-docs
+- Q&A / Help: https://github.com/microsoft/vscode-python/discussions/categories/q-a
+- Report an issue: https://github.com/microsoft/vscode-python/issues
+  - Bug reporting guide: https://github.com/microsoft/vscode-python/wiki/Reporting-a-bug
 
-# Development
+## Contributing / development
 
-This wiki is focused on documenting the development of the extension. It is broken down into sections that cover different aspects of maintaining this project. You are expected to have read the section's main page before reading any sub-pages.
+If you want to contribute code, start here:
 
-If a wiki page cannot be reached via links from this page then it should be considered orphaned and thus out-of-date.
+1. How to open a PR (end-to-end guide): https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request
+2. How to build and run the extension locally: https://github.com/microsoft/vscode-python/wiki/Coding
+3. How to add and run tests: https://github.com/microsoft/vscode-python/wiki/Testing
 
-## Contributing
+Other useful pages:
 
-Pages in this section of the sidebar pertain to someone contributing to the extension, both internal and external to the team. If you want to create a [pull request](https://github.com/microsoft/vscode-python/pulls) for the extension, read the pages and particularly these [guidelines](https://github.com/microsoft/vscode-python/wiki/Submitting-a-pull-request#creating-a-pull-requestg).
-
-## Building/Coding
-
-If you are wondering how to get started making changes, see the [Coding](https://github.com/microsoft/vscode-python/wiki/Coding) page with directions on how to get started.
+- Issue workflow (labels, triage, etc): https://github.com/microsoft/vscode-python/wiki/Issue-Management
+- Design docs: https://github.com/microsoft/vscode-python/wiki/Design-Docs
+- Tooling version updates: https://github.com/microsoft/vscode-python/wiki/Updating-tooling-versions
