@@ -24,6 +24,21 @@ This page outlines how to file a bug on the Python extension. If you are facing 
 5. Attach any screenshots or GIFs to help explain the bug you are experiencing.
 6. Submit the issue on GitHub.
 
+
+### Gathering Detailed Logs
+
+1. Run `Developer: Set Log Level...` from the Command Palette.
+2. Select `Trace`.
+3. Run `Developer: Reload Window`.
+4. Reproduce the problem.
+5. Open the Output panel (`View` → `Output`) and select `Python` in the dropdown.
+6. Copy the output and attach it to the issue.
+
+Tip: Logs can contain file paths or environment details. Please review/redact secrets before sharing.
+
+After collecting logs, you can set the log level back to `Info` (or your preferred level).
+
+
 ### Performance issue
 
 Please attach a [CPU profile of your running extensions](https://github.com/Microsoft/vscode/wiki/Performance-Issues#profile-the-running-extensions) to the issue after you create it.
