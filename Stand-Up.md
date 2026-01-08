@@ -1,5 +1,5 @@
 # Always
-- [Triage issues](https://github.com/issues?q=is%3Aissue%20AND%20is%3Aopen%20AND%20label%3Atriage-needed%20AND%20no%3Aassignee%20AND%20(repo%3Amicrosoft%2Fvscode-python%20OR%20repo%3Amicrosoft%2Fvscode-python-environments%20OR%20repo%3Amicrosoft%2Fvscode-python-debugger))
+- [Triage issues](https://github.com/issues?q=is%3Aissue%20AND%20is%3Aopen%20AND%20label%3Atriage-needed%20AND%20no%3Aassignee%20AND%20(repo%3Amicrosoft%2Fvscode-python%20OR%20repo%3Amicrosoft%2Fvscode-python-environments))
 - [PRs with no assignee](https://github.com/microsoft/vscode-python/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee)
 
 # Week-dependent
