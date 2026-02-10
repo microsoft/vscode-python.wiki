@@ -21,7 +21,7 @@ my-workspace/
 
 With multi-project testing, each project appears as a **separate root** in the Test Explorer, using its own Python interpreter and test configuration. 
 
-> ** Note **: To see additional documentation on Projects see https://github.com/microsoft/vscode-python-environments/wiki/Making-and-Managing-Python-Projects.
+> **Note**: To see additional documentation on Projects see https://github.com/microsoft/vscode-python-environments/wiki/Making-and-Managing-Python-Projects.
 
 ## How tests appear in Test Explorer
 <table>
